@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.eesppj.sistemareportesapp.controller.PatrimonioController" fitToHeight="true" fitToWidth="true" styleClass="page-scroll">
+<content><VBox styleClass="page">
+    <HBox alignment="CENTER_LEFT" styleClass="page-header">
+        <VBox HBox.hgrow="ALWAYS" spacing="5"><Label text="Inventario - Bienes Patrimoniales" wrapText="true" styleClass="page-title"/>
+            <Label text="Bienes por oficina, importación y fichas de asignación." wrapText="true" styleClass="page-subtitle"/></VBox>
+        <Button text="Dashboard" onAction="#dashboard" styleClass="secondary-button"><graphic><FontIcon iconLiteral="fth-home"/></graphic></Button>
+                    <Button text="Exportar Excel" onAction="#exportarExcel" styleClass="secondary-button"><graphic><FontIcon iconLiteral="fth-download" /></graphic></Button>
+        <Button fx:id="btnNuevo" text="Nuevo registro" onAction="#nuevo" styleClass="primary-button"><graphic><FontIcon iconLiteral="fth-plus"/></graphic></Button>
+    </HBox>
+    <FlowPane hgap="10" vgap="10" styleClass="card,toolbar">
+        <Label text="Oficina:" styleClass="field-label"/>
+        <ComboBox fx:id="cmbOficina" prefWidth="460" promptText="Seleccione una oficina"/>
+        <Button text="Agregar oficina" onAction="#agregarOficina" styleClass="secondary-button"/>
+        <Button fx:id="btnRenombrar" text="Editar nombre" onAction="#renombrarOficina" styleClass="secondary-button"/>
+        <Button fx:id="btnEliminar" text="Eliminar oficina" onAction="#eliminarOficina" styleClass="danger-button"/>
+    </FlowPane>
+    <FlowPane hgap="10" vgap="10">
+        <Button fx:id="btnImportar" text="Importar desde Excel" onAction="#importar" styleClass="secondary-button"><graphic><FontIcon iconLiteral="fth-upload"/></graphic></Button>
+        <Button fx:id="btnFicha" text="Generar ficha de asignación" onAction="#ficha" styleClass="primary-button"><graphic><FontIcon iconLiteral="fth-file-text"/></graphic></Button>
+        <Button fx:id="btnTrasladar" text="Trasladar bienes a otra oficina" onAction="#trasladar" styleClass="secondary-button"><graphic><FontIcon iconLiteral="fth-arrow-right"/></graphic></Button>
+    </FlowPane>
+    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="card,toolbar"><Label text="Buscar bien:" styleClass="field-label"/>
+        <TextField fx:id="txtBuscador" promptText="Busque en cualquiera de las columnas de esta oficina..." HBox.hgrow="ALWAYS"/></HBox>
+    <Label text="Haga doble clic en un registro para editarlo. Desplace la tabla horizontalmente para ver todas las columnas." wrapText="true" styleClass="page-subtitle"/>
+    <TableView fx:id="tablaBienes" prefHeight="430" minHeight="300" VBox.vgrow="ALWAYS" onMouseClicked="#editar"/>
+</VBox></content></ScrollPane>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<TabPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.eesppj.sistemareportesapp.controller.InventariosController"
+         fx:id="inventarios" tabClosingPolicy="UNAVAILABLE" styleClass="inventory-tabs">
+    <tabs>
+        <Tab text="Inventario - Artículos"><content><fx:include fx:id="articulos" source="crud-inventario.fxml" /></content></Tab>
+        <Tab text="Inventario - Banda Sinfónica"><content><fx:include fx:id="banda" source="crud-banda-sinfonica.fxml" /></content></Tab>
+        <Tab text="Inventario - Bienes Patrimoniales"><content><fx:include fx:id="patrimonio" source="crud-patrimonio.fxml" /></content></Tab>
+    </tabs>
+</TabPane>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.eesppj.sistemareportesapp.controller.EncargosHistorialController" spacing="12" styleClass="app,encargos-formulario" stylesheets="@css/app.css,@css/encargos.css">
+    <Label text="Reportes de todos los encargos internos" styleClass="grafico-titulo" wrapText="true"/>
+    <TextField fx:id="txtBuscar" promptText="Buscar número de encargo, formato o fecha del archivo"/>
+    <TabPane fx:id="tabReportes" tabClosingPolicy="UNAVAILABLE" prefHeight="420" minHeight="250">
+        <tabs>
+            <Tab text="PDF"><content><ListView fx:id="listaPDF"/></content></Tab>
+            <Tab text="Excel (.xlsx)"><content><ListView fx:id="listaExcel"/></content></Tab>
+        </tabs>
+    </TabPane>
+    <Label fx:id="lblInfo" wrapText="true"/>
+    <FlowPane hgap="8" vgap="8">
+        <Button fx:id="btnAbrir" text="Ver / imprimir" onAction="#abrirSeleccionado" styleClass="accent"/>
+        <Button text="Actualizar" onAction="#refrescar"/>
+    </FlowPane>
+</VBox>

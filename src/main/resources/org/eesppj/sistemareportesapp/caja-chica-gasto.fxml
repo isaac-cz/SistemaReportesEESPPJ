@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.chart.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" prefHeight="650.0" prefWidth="650.0" spacing="15.0" fx:controller="org.eesppj.sistemareportesapp.controller.CajaChicaGastoController" styleClass="app,dialog-page" stylesheets="@css/app.css" xmlns="http://javafx.com/javafx/20">
+    <HBox alignment="CENTER_LEFT" styleClass="tarjeta">
+        <Label text="REGISTRAR GASTO DE CAJA CHICA" styleClass="grafico-titulo,seccion-form">
+            </Label>
+    </HBox>
+    <GridPane hgap="15.0" vgap="12.0" styleClass="form-grid">
+        <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="190.0" minWidth="150.0" prefWidth="180.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="250.0" prefWidth="380.0" />
+        </columnConstraints>
+        <children>
+            <Label text="Indicador:" GridPane.rowIndex="0" styleClass="campo-label" />
+            <ComboBox fx:id="cmbIndicador" prefHeight="30.0" prefWidth="400.0" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="form-field" />
+            <Label text="Situación (Opcional):" GridPane.rowIndex="1" styleClass="campo-label" />
+            <TextField fx:id="txtSituacion" prefHeight="30.0" promptText="Ej. Bolsa de obra / Contratados" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="form-field" />
+            <Label fx:id="lblProveedor" text="RUC / Proveedor (Opc.):" GridPane.rowIndex="2" styleClass="campo-label" />
+            <TextField fx:id="txtProveedor" prefHeight="30.0" promptText="Buscar o escribir proveedor..." GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="form-field" />
+            <Label fx:id="lblTrabajador" text="Trabajador (Personal):" managed="false" visible="false" GridPane.rowIndex="2" styleClass="campo-label" />
+            <ComboBox fx:id="cmbPersonal" prefHeight="30.0" prefWidth="400.0" promptText="Seleccione Trabajador..." managed="false" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="form-field" />
+            <Label fx:id="lblTipoComprobante" text="Tipo Comprobante:" GridPane.rowIndex="3" styleClass="campo-label" />
+            <ComboBox fx:id="cmbTipoComprobante" prefHeight="30.0" prefWidth="400.0" GridPane.columnIndex="1" GridPane.rowIndex="3" styleClass="form-field" />
+            <Label fx:id="lblCargoOficina" text="Cargo y Área:" managed="false" visible="false" GridPane.rowIndex="3" styleClass="campo-label" />
+            <HBox fx:id="boxCargoOficina" spacing="10.0" managed="false" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                <TextField fx:id="txtCargo" prefHeight="30.0" HBox.hgrow="ALWAYS" editable="false" promptText="Cargo (Centro Costo)" styleClass="form-field" />
+                <TextField fx:id="txtOficina" prefHeight="30.0" HBox.hgrow="ALWAYS" editable="false" promptText="Área / Oficina" styleClass="form-field" />
+            </HBox>
+            <Label fx:id="lblNaturaleza" text="Naturaleza:" GridPane.rowIndex="4" styleClass="campo-label" />
+            <ComboBox fx:id="cmbNaturaleza" prefHeight="30.0" prefWidth="400.0" GridPane.columnIndex="1" GridPane.rowIndex="4" styleClass="form-field" />
+            <Label fx:id="lblNroComprobante" text="N° Comprobante:" GridPane.rowIndex="5" styleClass="campo-label" />
+            <TextField fx:id="txtNroComprobante" prefHeight="30.0" promptText="Ej. F001-00045" GridPane.columnIndex="1" GridPane.rowIndex="5" styleClass="form-field" />
+            <Label fx:id="lblFecha" text="Fecha Comprobante:" GridPane.rowIndex="6" styleClass="campo-label" />
+            <DatePicker fx:id="dateFecha" prefHeight="30.0" prefWidth="400.0" GridPane.columnIndex="1" GridPane.rowIndex="6" styleClass="form-field" />
+            <Label text="Fecha de Registro:" GridPane.rowIndex="7" styleClass="campo-label" />
+            <DatePicker fx:id="dateFechaRegistro" prefHeight="30.0" prefWidth="400.0" GridPane.columnIndex="1" GridPane.rowIndex="7" styleClass="form-field" />
+            <Label text="Descripción:" GridPane.rowIndex="8" styleClass="campo-label" />
+            <TextField fx:id="txtDescripcion" prefHeight="30.0" promptText="Motivo o concepto del gasto" GridPane.columnIndex="1" GridPane.rowIndex="8" styleClass="form-field" />
+        </children>
+    </GridPane>
+    <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="tarjeta">
+        <VBox spacing="5.0">
+            <Label text="Op. Gravada (S/)" styleClass="campo-label" />
+            <TextField fx:id="txtOpGravada" prefHeight="32.0" prefWidth="120.0" promptText="0.00" styleClass="form-field" />
+        </VBox>
+        <VBox spacing="5.0">
+            <Label text="IGV (18%) (S/)" styleClass="campo-label,seccion-form" />
+            <TextField fx:id="txtIgv" prefHeight="32.0" prefWidth="120.0" promptText="0.00" styleClass="form-field" />
+        </VBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <VBox alignment="CENTER_RIGHT" spacing="5.0">
+            <Label text="IMPORTE TOTAL" styleClass="campo-label,seccion-form" />
+            <TextField fx:id="txtImporteTotal" alignment="CENTER_RIGHT" editable="false" prefHeight="35.0" prefWidth="150.0" text="0.00" styleClass="form-field" />
+        </VBox>
+    </HBox>
+    <HBox alignment="CENTER_RIGHT" spacing="15.0">
+        <VBox.margin>
+            <Insets top="5.0" />
+        </VBox.margin>
+        <Button mnemonicParsing="false" onAction="#cancelar" prefHeight="38" prefWidth="110.0" text="Cancelar">
+            <graphic>
+                <FontIcon iconLiteral="fth-x" iconSize="16" />
+            </graphic>
+        </Button>
+        <Button mnemonicParsing="false" onAction="#guardarGasto" prefHeight="38" prefWidth="140.0" text="Guardar Gasto" styleClass="accent,boton-principal">
+            <graphic>
+                <FontIcon iconLiteral="fth-save" iconSize="16" />
+            </graphic>
+        </Button>
+    </HBox>
+</VBox>

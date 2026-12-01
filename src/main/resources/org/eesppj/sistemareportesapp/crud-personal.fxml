@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.shape.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<StackPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.eesppj.sistemareportesapp.controller.PersonalController" styleClass="app">
+    <fx:define>
+        <VBox spacing="12.0" fx:id="editorFormulario" styleClass="editor-form">
+            <Label text="DATOS DEL COLABORADOR" styleClass="field-label" wrapText="true">
+                    </Label>
+            <GridPane hgap="18" vgap="16">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50" hgrow="ALWAYS" />
+                    <ColumnConstraints percentWidth="50" hgrow="ALWAYS" />
+                </columnConstraints>
+                <VBox GridPane.rowIndex="0" GridPane.columnIndex="0" spacing="7">
+                    <Label text="DNI (*):" styleClass="field-label" wrapText="true" />
+                    <TextField fx:id="txtDni" promptText="Ingrese 8 dígitos..." styleClass="form-field" />
+                </VBox>
+                <VBox GridPane.rowIndex="0" GridPane.columnIndex="1" spacing="7">
+                    <Label text="Nombres y Apellidos (*):" styleClass="field-label" wrapText="true" />
+                    <TextField fx:id="txtNombres" promptText="Nombres completos..." styleClass="form-field" />
+                </VBox>
+                <VBox GridPane.rowIndex="1" GridPane.columnIndex="0" spacing="7">
+                    <Label text="Cargo :" styleClass="field-label" wrapText="true" />
+                    <TextField fx:id="txtCentroCosto" promptText="Ej. Docente, Oficinista..." styleClass="form-field" />
+                </VBox>
+                <VBox GridPane.rowIndex="1" GridPane.columnIndex="1" spacing="7">
+                    <Label text="Área / Oficina :" styleClass="field-label" wrapText="true" />
+                    <TextField fx:id="txtOficina" promptText="Ej. Secretaría, Tesorería... (opcional)" styleClass="form-field" />
+                </VBox>
+                <VBox GridPane.rowIndex="2" GridPane.columnIndex="0" spacing="7">
+                    <Label text="Situación :" styleClass="field-label" wrapText="true" />
+                    <ComboBox fx:id="cmbSituacion" promptText="Seleccione..." styleClass="form-field" />
+                </VBox>
+                <VBox GridPane.rowIndex="2" GridPane.columnIndex="1" spacing="7">
+                    <Label text="Tipo de contrato :" styleClass="field-label" wrapText="true" />
+                    <StackPane alignment="CENTER_LEFT">
+                        <ComboBox fx:id="cmbTipoContrato" maxWidth="Infinity" promptText="Seleccione tipo..." visible="false" styleClass="form-field" />
+                        <TextField fx:id="txtTipoContrato" promptText="Ingrese tipo de contrato..." visible="false" styleClass="form-field" />
+                    </StackPane>
+                </VBox>
+                <VBox GridPane.rowIndex="3" GridPane.columnIndex="0" spacing="7">
+                    <Label text="Año de Ingreso :" styleClass="field-label" wrapText="true" />
+                    <DatePicker fx:id="dpAnioIngreso" promptText="Seleccione fecha..." styleClass="form-field" />
+                </VBox>
+            </GridPane>
+            <FlowPane hgap="8" vgap="8">
+                <Button mnemonicParsing="false" onAction="#guardar" text="Guardar / Actualizar" styleClass="primary-button">
+                    <graphic>
+                        <FontIcon iconLiteral="fth-save" />
+                    </graphic>
+                </Button>
+                <Button mnemonicParsing="false" onAction="#eliminar" text="Eliminar" styleClass="danger-button">
+                    <graphic>
+                        <FontIcon iconLiteral="fth-trash-2" />
+                    </graphic>
+                </Button>
+                <Button mnemonicParsing="false" onAction="#limpiar" text="Limpiar Campos" styleClass="secondary-button">
+                    <graphic>
+                        <FontIcon iconLiteral="fth-rotate-ccw" />
+                    </graphic>
+                </Button>
+            </FlowPane>
+        </VBox>
+    </fx:define>
+    <ScrollPane fitToHeight="true" fitToWidth="true" styleClass="page-scroll">
+        <content>
+            <VBox fx:id="rootPane" spacing="15.0" styleClass="page">
+                <HBox alignment="CENTER_LEFT" styleClass="page-header">
+                    <VBox HBox.hgrow="ALWAYS" spacing="5">
+                        <Label text="Gestión de personal" wrapText="true" styleClass="page-title" />
+                        <Label text="Directorio institucional y datos laborales." wrapText="true" styleClass="page-subtitle" />
+                    </VBox>
+                    <Button text="Dashboard" onAction="#regresarAlMenuPrincipal" styleClass="secondary-button">
+                        <graphic>
+                            <FontIcon iconLiteral="fth-home" />
+                        </graphic>
+                    </Button>
+                    <Button text="Exportar Excel" onAction="#exportarExcel" styleClass="secondary-button"><graphic><FontIcon iconLiteral="fth-download" /></graphic></Button>
+                    <Button text="Nuevo registro" onAction="#abrirFormulario" styleClass="primary-button">
+                        <graphic>
+                            <FontIcon iconLiteral="fth-plus" />
+                        </graphic>
+                    </Button>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="card,toolbar">
+                    <Label text="Buscar Personal:" styleClass="field-label" wrapText="true" />
+                    <TextField fx:id="txtBuscador" promptText="Escriba DNI, nombres, cargo o área para filtrar..." HBox.hgrow="ALWAYS" styleClass="form-field" />
+                </HBox>
+                <Label text="Seleccione un registro para consultar o editar sus datos." wrapText="true" styleClass="page-subtitle" />
+                <TableView fx:id="tablaPersonal" onMouseClicked="#seleccionarRegistro" minHeight="350" VBox.vgrow="ALWAYS" prefHeight="480">
+                    <columns>
+                        <TableColumn fx:id="colDni" maxWidth="100.0" minWidth="80.0" prefWidth="90.0" text="DNI" styleClass="cell-center" />
+                        <TableColumn fx:id="colNombres" minWidth="200.0" prefWidth="250.0" text="NOMBRES Y APELLIDOS" />
+                        <TableColumn fx:id="colCentroCosto" minWidth="150.0" prefWidth="180.0" text="CARGO" />
+                        <TableColumn fx:id="colOficina" minWidth="150.0" prefWidth="180.0" text="ÁREA / OFICINA" />
+                        <TableColumn fx:id="colAnio" maxWidth="120.0" minWidth="90.0" prefWidth="100.0" text="INGRESO" styleClass="cell-center" />
+                        <TableColumn fx:id="colSituacion" maxWidth="130.0" minWidth="90.0" prefWidth="110.0" text="SITUACIÓN" styleClass="cell-center" />
+                        <TableColumn fx:id="colTipoContrato" minWidth="140.0" prefWidth="160.0" text="TIPO CONTRATO" />
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                </TableView>
+            </VBox>
+        </content>
+    </ScrollPane>
+</StackPane>

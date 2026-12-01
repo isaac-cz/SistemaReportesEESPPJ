@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.shape.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1" fitToHeight="true" fitToWidth="true" fx:controller="org.eesppj.sistemareportesapp.controller.CambioCredencialesController" styleClass="page-scroll">
+    <content>
+        <VBox fx:id="rootPane" spacing="15.0" styleClass="page">
+            <HBox alignment="CENTER_LEFT" spacing="15.0">
+                <Button mnemonicParsing="false" onAction="#regresarAlMenuPrincipal" text="Menú Principal" styleClass="secondary-button">
+                    <graphic>
+                        <FontIcon iconLiteral="fth-home" />
+                    </graphic>
+                </Button>
+                <Label text="Cambiar Usuario / Contraseña" styleClass="page-title" wrapText="true">
+                    </Label>
+            </HBox>
+            <VBox maxWidth="600.0" spacing="14.0" styleClass="card">
+                <Label text="Usuario con sesión activa:" styleClass="field-label" wrapText="true">
+                    </Label>
+                <Label fx:id="lblUsuarioActual" text="-" styleClass="field-label" wrapText="true">
+                    </Label>
+                <GridPane hgap="15.0" vgap="12.0">
+                    <VBox.margin>
+                        <Insets top="10.0" />
+                    </VBox.margin>
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="180.0" prefWidth="200.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <Label text="Contraseña actual (*):" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label" wrapText="true" />
+                    <PasswordField fx:id="txtPasswordActual" promptText="Requerida para confirmar los cambios..." GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="form-field" />
+                    <Label text="Nuevo nombre de usuario:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label" wrapText="true" />
+                    <TextField fx:id="txtNuevoUsuario" promptText="Dejar igual si no desea cambiarlo..." GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="form-field" />
+                    <Label text="Nueva contraseña:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label" wrapText="true" />
+                    <PasswordField fx:id="txtNuevaPassword" promptText="Dejar vacío si no desea cambiarla..." GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="form-field" />
+                    <Label text="Confirmar nueva contraseña:" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="field-label" wrapText="true" />
+                    <PasswordField fx:id="txtConfirmarPassword" promptText="Repita la nueva contraseña..." GridPane.columnIndex="1" GridPane.rowIndex="3" styleClass="form-field" />
+                </GridPane>
+                <Label text="(*) Debe ingresar su contraseña actual para poder guardar cualquier cambio." wrapText="true">
+                    </Label>
+                <HBox spacing="10.0">
+                    <Button mnemonicParsing="false" onAction="#guardarCambios" text="Guardar Cambios" styleClass="primary-button" />
+                    <Button mnemonicParsing="false" onAction="#limpiarCampos" text="Limpiar" styleClass="secondary-button">
+                        <graphic>
+                            <FontIcon iconLiteral="fth-rotate-ccw" />
+                        </graphic>
+                    </Button>
+                </HBox>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

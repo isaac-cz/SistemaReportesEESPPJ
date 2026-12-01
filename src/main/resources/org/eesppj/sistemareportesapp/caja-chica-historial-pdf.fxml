@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.chart.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" spacing="15.0" prefHeight="500.0" prefWidth="550.0" fx:controller="org.eesppj.sistemareportesapp.controller.CajaChicaHistorialPdfController" styleClass="app,dialog-page" stylesheets="@css/app.css" xmlns="http://javafx.com/javafx/20">
+    <children>
+        <Label text="Historial de Reportes Generados" styleClass="pagina-titulo">
+            </Label>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="" />
+            <TextField fx:id="txtBuscar" promptText="Buscar reporte por nombre o periodo..." HBox.hgrow="ALWAYS" styleClass="form-field" />
+        </HBox>
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+            <tabs>
+                <Tab text="📄 Reportes PDF">
+                    <content>
+                        <VBox>
+                            <ListView fx:id="listaPdfs" VBox.vgrow="ALWAYS" />
+                        </VBox>
+                    </content>
+                </Tab>
+                <Tab text="📊 Reportes Excel">
+                    <content>
+                        <VBox>
+                            <ListView fx:id="listaExcels" VBox.vgrow="ALWAYS" />
+                        </VBox>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+        <HBox spacing="15.0" alignment="CENTER_RIGHT">
+            <Button mnemonicParsing="false" onAction="#cerrarVentana" text="Cerrar" />
+            <Button mnemonicParsing="false" onAction="#abrirArchivoSeleccionado" text="Abrir Seleccionado" />
+        </HBox>
+    </children>
+</VBox>

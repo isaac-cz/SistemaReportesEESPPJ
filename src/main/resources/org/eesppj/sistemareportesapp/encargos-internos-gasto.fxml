@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.eesppj.sistemareportesapp.controller.EncargoGastoController" spacing="9" styleClass="app,encargos-formulario" stylesheets="@css/app.css,@css/encargos.css">
+    <Label fx:id="lblDisponible" wrapText="true" styleClass="campo-ayuda"/>
+    <Label text="Registro por *"/><ComboBox fx:id="cbRegistro" maxWidth="Infinity"/>
+    <VBox fx:id="boxComprobante" spacing="9">
+        <Label text="Tipo de comprobante *"/><ComboBox fx:id="cbComprobante" maxWidth="Infinity"/>
+        <Label text="Naturaleza del comprobante *"/><ComboBox fx:id="cbNaturaleza" maxWidth="Infinity"/>
+        <Label text="Número de comprobante *"/><TextField fx:id="txtNumero" promptText="Serie y número, por ejemplo B001-000123"/>
+        <Label text="Elegir proveedor registrado (opcional)"/><ComboBox fx:id="cbProveedor" maxWidth="Infinity" promptText="Proveedor del catálogo general"/>
+        <Label text="Nombre del proveedor *"/><TextField fx:id="txtProveedor" promptText="Nombre o razón social"/>
+        <Label text="RUC / DNI del proveedor"/><TextField fx:id="txtProveedorDocumento"/>
+        <HBox spacing="10">
+            <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Operación gravada S/ *"/><TextField fx:id="txtGravada"/></VBox>
+            <VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="IGV S/ *"/><TextField fx:id="txtIgv"/></VBox>
+        </HBox>
+    </VBox>
+    <Label text="Fecha del comprobante / gasto *"/><DatePicker fx:id="dpFecha" maxWidth="Infinity" editable="false"/>
+    <Label text="Fecha de registro *"/><DatePicker fx:id="dpRegistro" maxWidth="Infinity" editable="false"/>
+    <Label text="Tipo de gasto"/>
+    <TextField fx:id="txtTipoGasto" promptText="Escriba el tipo de gasto, por ejemplo Bienes corrientes"/>
+    <Label fx:id="lblDescripcion" text="Descripción *"/><TextArea fx:id="txtDescripcion" prefRowCount="2" wrapText="true"/>
+    <Label fx:id="lblMonto" text="Importe total"/><TextField fx:id="txtMonto"/>
+    <VBox fx:id="boxObservaciones" spacing="9"><Label text="Observaciones"/><TextArea fx:id="txtObservaciones" prefRowCount="3" wrapText="true"/></VBox>
+    <Label text="Situación *"/><TextField fx:id="txtSituacion"/>
+    <Label fx:id="lblError" wrapText="true" styleClass="peligro"/>
+    <HBox spacing="10"><Button fx:id="btnGuardar" text="Guardar gasto" onAction="#guardar" styleClass="accent"/><Button text="Cancelar" onAction="#cancelar"/></HBox>
+</VBox>

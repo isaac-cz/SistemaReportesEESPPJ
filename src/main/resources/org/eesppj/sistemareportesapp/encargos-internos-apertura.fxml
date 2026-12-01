@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.eesppj.sistemareportesapp.controller.EncargoAperturaController" spacing="9" styleClass="app,encargos-formulario" stylesheets="@css/app.css,@css/encargos.css">
+    <Label text="Complete los datos antes de abrir el encargo. Cada actividad puede tener varios encargos independientes." wrapText="true" styleClass="campo-ayuda"/>
+    <Label text="Responsable del encargo *"/><ComboBox fx:id="cbResponsable" maxWidth="Infinity" promptText="Seleccione desde el catálogo Personal"/>
+    <Label text="DNI"/><TextField fx:id="txtDni" editable="false"/>
+    <Label text="Cargo"/><TextField fx:id="txtCargo" editable="false"/>
+    <Label text="Oficina"/><TextField fx:id="txtOficina" editable="false"/>
+    <Button text="Completar oficina del responsable" onAction="#completarOficina"/>
+    <Label text="Nombre de la actividad y/o evento *"/><TextField fx:id="txtActividad" promptText="Actividad que motiva el encargo"/>
+    <Label text="Fecha de la actividad y/o evento *"/><DatePicker fx:id="dpActividad" maxWidth="Infinity" editable="false"/>
+    <Label text="Monto total recibido S/ *"/><TextField fx:id="txtMonto" promptText="Ejemplo: 1500.00"/>
+    <Label text="Fecha de rendición *"/><DatePicker fx:id="dpRendicion" maxWidth="Infinity" editable="false"/>
+    <Label text="Documento que otorga el encargo (opcional)"/><TextField fx:id="txtDocumento" promptText="Resolución / memorando / autorización"/>
+    <Label text="Los datos del responsable se conservarán en este encargo. El 10 % del monto recibido se utilizará como referencia: si se supera, se mostrará una advertencia sin bloquear el registro." wrapText="true" styleClass="campo-ayuda"/>
+    <Label fx:id="lblError" wrapText="true" styleClass="peligro"/>
+    <HBox spacing="10"><Button fx:id="btnGuardar" text="Abrir encargo" onAction="#guardar" styleClass="accent"/><Button text="Cancelar" onAction="#cancelar"/></HBox>
+</VBox>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.chart.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" spacing="15.0" fx:controller="org.eesppj.sistemareportesapp.controller.CajaChicaReposicionController" styleClass="app,dialog-page" stylesheets="@css/app.css" xmlns="http://javafx.com/javafx/20">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <Label text="Rendición y Reposición de Caja Chica" />
+    <Label text="Registre la información de la rendición y la reposición de fondos." />
+    <GridPane vgap="12" hgap="12">
+        <columnConstraints>
+            <ColumnConstraints minWidth="180" />
+            <ColumnConstraints minWidth="280" hgrow="ALWAYS" />
+        </columnConstraints>
+        <Label text="Período seleccionado:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+        <TextField fx:id="txtPeriodo" editable="false" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="form-field" />
+        <Label text="N° de documento de rendición:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+        <TextField fx:id="txtChequeRendicion" promptText="Ej. Cheque N° 17501116" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="form-field" />
+        <Label text="Tipo de pago de reposición:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+        <ComboBox fx:id="cmbTipoPago" prefWidth="280.0" promptText="Seleccione tipo de pago" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="form-field" />
+        <Label fx:id="lblNumeroOperacion" text="N° Operación / Documento:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+        <TextField fx:id="txtNumeroOperacion" promptText="Seleccione primero el tipo de pago" GridPane.rowIndex="3" GridPane.columnIndex="1" styleClass="form-field" />
+        <Label text="N° Comprobante de Pago:" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+        <TextField fx:id="txtNumeroComprobante" promptText="Ej. 132" GridPane.rowIndex="4" GridPane.columnIndex="1" styleClass="form-field" />
+        <Label text="Fecha de reposición:" GridPane.rowIndex="5" GridPane.columnIndex="0" />
+        <DatePicker fx:id="dateFechaReposicion" prefWidth="280.0" GridPane.rowIndex="5" GridPane.columnIndex="1" styleClass="form-field" />
+        <Label text="Monto repuesto:" GridPane.rowIndex="6" GridPane.columnIndex="0" />
+        <TextField fx:id="txtMonto" promptText="Ej. 700.00" GridPane.rowIndex="6" GridPane.columnIndex="1" styleClass="form-field" />
+        <Label text="Observaciones:" GridPane.rowIndex="7" GridPane.columnIndex="0" GridPane.valignment="TOP" />
+        <TextArea fx:id="txtObservaciones" prefRowCount="4" wrapText="true" promptText="Ingrese alguna observación adicional..." GridPane.rowIndex="7" GridPane.columnIndex="1" />
+    </GridPane>
+    <Label text="* El tipo de pago y el número de operación/documento son obligatorios." />
+    <HBox spacing="10.0" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#cancelar">
+            <graphic>
+                <FontIcon iconLiteral="fth-x" iconSize="16" />
+            </graphic>
+        </Button>
+        <Button fx:id="btnGuardar" text="Guardar Reposición" onAction="#guardarReposicion" styleClass="accent,boton-principal">
+            <graphic>
+                <FontIcon iconLiteral="fth-save" iconSize="16" />
+            </graphic>
+        </Button>
+    </HBox>
+</VBox>

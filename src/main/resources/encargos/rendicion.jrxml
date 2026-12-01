@@ -1,0 +1,224 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="encargo_rendicion" pageWidth="595" pageHeight="842" columnWidth="439" leftMargin="85" rightMargin="71" topMargin="35" bottomMargin="71" whenNoDataType="AllSectionsNoDetail" isSummaryWithPageHeaderAndFooter="true">
+<style name="Normal" isDefault="true" fontName="Aptos" fontSize="11"/>
+<style name="Negrita" style="Normal" isBold="true" fontName="Aptos" fontSize="11"/>
+<parameter name="RESPONSABLE" class="java.lang.String"/>
+<parameter name="DNI" class="java.lang.String"/>
+<parameter name="ACTIVIDAD" class="java.lang.String"/>
+<parameter name="FECHA_ACTIVIDAD" class="java.lang.String"/>
+<parameter name="DIA" class="java.lang.String"/>
+<parameter name="MES" class="java.lang.String"/>
+<parameter name="ANIO" class="java.lang.String"/>
+<parameter name="GASTO" class="java.lang.String"/>
+<parameter name="RECIBIDO" class="java.lang.String"/>
+<parameter name="SALDO" class="java.lang.String"/>
+<parameter name="COMPROBANTES" class="java.lang.String"/>
+<parameter name="TOTAL_DJ" class="java.lang.String"/>
+<parameter name="LETRAS" class="java.lang.String"/>
+<parameter name="LEGAL" class="java.lang.String"/><parameter name="LOGO" class="java.awt.Image"/><field name="ITEM" class="java.lang.String"/>
+<field name="COMPROBANTE" class="java.lang.String"/>
+<field name="FECHA" class="java.lang.String"/>
+<field name="PROVEEDOR" class="java.lang.String"/>
+<field name="CONCEPTO" class="java.lang.String"/>
+<field name="MONTO" class="java.lang.String"/>
+<field name="OBSERVACIONES" class="java.lang.String"/><background><band height="736" splitType="Stretch"><image scaleImage="RetainShape"><reportElement x="326" y="0" width="99" height="35"/><imageExpression>$P{LOGO}</imageExpression></image></band></background><title>
+    <band height="270" splitType="Stretch">
+
+        <textField textAdjust="StretchHeight">
+            <reportElement style="Negrita"
+                           x="0" y="57"
+                           width="439" height="18"/>
+            <textElement textAlignment="Center"
+                         verticalAlignment="Top">
+                <font size="11"/>
+            </textElement>
+            <textFieldExpression><![CDATA[
+                "ANEXO N° 1"
+            ]]></textFieldExpression>
+        </textField>
+
+        <textField textAdjust="StretchHeight">
+            <reportElement style="Negrita"
+                           x="0" y="78"
+                           width="439" height="24"/>
+            <textElement textAlignment="Center"
+                         verticalAlignment="Top">
+                <font size="11"/>
+            </textElement>
+            <textFieldExpression><![CDATA[
+                "FORMATO No 1 RENDICIÓN DE CUENTAS POR ENCARGO INTERNOS"
+            ]]></textFieldExpression>
+        </textField>
+
+        <!-- Cuadro de fecha: borde exterior único -->
+        <frame>
+            <reportElement x="0" y="108"
+                           width="126" height="40"/>
+
+            <box>
+                <pen lineWidth="0.5" lineColor="#000000"/>
+            </box>
+
+            <!-- Única línea horizontal entre encabezados y valores -->
+            <line>
+                <reportElement x="0" y="20"
+                               width="126" height="0"/>
+                <graphicElement>
+                    <pen lineWidth="0.5" lineColor="#000000"/>
+                </graphicElement>
+            </line>
+
+            <!-- Separadores verticales -->
+            <line>
+                <reportElement x="42" y="0"
+                               width="0" height="40"/>
+                <graphicElement>
+                    <pen lineWidth="0.5" lineColor="#000000"/>
+                </graphicElement>
+            </line>
+
+            <line>
+                <reportElement x="84" y="0"
+                               width="0" height="40"/>
+                <graphicElement>
+                    <pen lineWidth="0.5" lineColor="#000000"/>
+                </graphicElement>
+            </line>
+
+            <!-- Encabezados sin bordes individuales ni estiramiento -->
+            <staticText>
+                <reportElement style="Negrita"
+                               x="0" y="0"
+                               width="42" height="20"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font size="11"/>
+                </textElement>
+                <text><![CDATA[DÍA]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement style="Negrita"
+                               x="42" y="0"
+                               width="42" height="20"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font size="11"/>
+                </textElement>
+                <text><![CDATA[MES]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement style="Negrita"
+                               x="84" y="0"
+                               width="42" height="20"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font size="11"/>
+                </textElement>
+                <text><![CDATA[AÑO]]></text>
+            </staticText>
+
+            <!-- Valores obtenidos de los parámetros existentes -->
+            <textField>
+                <reportElement style="Normal"
+                               x="0" y="20"
+                               width="42" height="20"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font size="11"/>
+                </textElement>
+                <textFieldExpression><![CDATA[
+                    $P{DIA}
+                ]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement style="Normal"
+                               x="42" y="20"
+                               width="42" height="20"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font size="11"/>
+                </textElement>
+                <textFieldExpression><![CDATA[
+                    $P{MES}
+                ]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement style="Normal"
+                               x="84" y="20"
+                               width="42" height="20"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font size="11"/>
+                </textElement>
+                <textFieldExpression><![CDATA[
+                    $P{ANIO}
+                ]]></textFieldExpression>
+            </textField>
+        </frame>
+
+        <!-- Espacio de 20 puntos después del cuadro -->
+        <textField textAdjust="StretchHeight">
+            <reportElement style="Negrita"
+                           positionType="Float"
+                           x="0" y="168"
+                           width="439" height="22"/>
+            <textElement textAlignment="Center"
+                         verticalAlignment="Top">
+                <font size="11"/>
+            </textElement>
+            <textFieldExpression><![CDATA[
+                "RENDICIÓN DE CUENTA DEL ENCARGO INTERNO OTORGADO"
+            ]]></textFieldExpression>
+        </textField>
+
+        <textField textAdjust="StretchHeight">
+            <reportElement style="Normal"
+                           positionType="Float"
+                           x="0" y="195"
+                           width="439" height="25"/>
+            <textElement textAlignment="Left"
+                         verticalAlignment="Top">
+                <font size="11"/>
+            </textElement>
+            <textFieldExpression><![CDATA[
+                "APELLIDOS Y NOMBRES DEL RESPONSABLE DEL ENCARGO: "
+                + $P{RESPONSABLE}
+            ]]></textFieldExpression>
+        </textField>
+
+        <textField textAdjust="StretchHeight">
+            <reportElement style="Normal"
+                           positionType="Float"
+                           x="0" y="222"
+                           width="439" height="25"/>
+            <textElement textAlignment="Left"
+                         verticalAlignment="Top">
+                <font size="11"/>
+            </textElement>
+            <textFieldExpression><![CDATA[
+                "NOMBRE DE LA ACTIVIDAD Y/O EVENTO: "
+                + $P{ACTIVIDAD}
+            ]]></textFieldExpression>
+        </textField>
+
+        <textField textAdjust="StretchHeight">
+            <reportElement style="Normal"
+                           positionType="Float"
+                           x="0" y="249"
+                           width="439" height="18"/>
+            <textElement textAlignment="Left"
+                         verticalAlignment="Top">
+                <font size="11"/>
+            </textElement>
+            <textFieldExpression><![CDATA[
+                "FECHA DE LA ACTIVIDAD Y/O EVENTO: "
+                + $P{FECHA_ACTIVIDAD}
+            ]]></textFieldExpression>
+        </textField>
+
+    </band>
+</title><pageHeader><band height="48" splitType="Prevent"><printWhenExpression><![CDATA[$V{PAGE_NUMBER}.intValue() > 1]]></printWhenExpression></band></pageHeader><columnHeader><band height="30" splitType="Stretch"><textField textAdjust="StretchHeight"><reportElement style="Negrita" positionType="FixRelativeToTop" stretchType="RelativeToTallestObject" x="0" y="0" width="35" height="30"/><box leftPadding="4" rightPadding="4" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font size="11"/></textElement><textFieldExpression>"ITEM"</textFieldExpression></textField><textField textAdjust="StretchHeight"><reportElement style="Negrita" positionType="FixRelativeToTop" stretchType="RelativeToTallestObject" x="35" y="0" width="107" height="30"/><box leftPadding="4" rightPadding="4" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font size="11"/></textElement><textFieldExpression>"COMPROBANTE"</textFieldExpression></textField><textField textAdjust="StretchHeight"><reportElement style="Negrita" positionType="FixRelativeToTop" stretchType="RelativeToTallestObject" x="142" y="0" width="66" height="30"/><box leftPadding="4" rightPadding="4" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font size="11"/></textElement><textFieldExpression>"FECHA"</textFieldExpression></textField><textField textAdjust="StretchHeight"><reportElement style="Negrita" positionType="FixRelativeToTop" stretchType="RelativeToTallestObject" x="208" y="0" width="154" height="30"/><box leftPadding="4" rightPadding="4" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font size="11"/></textElement><textFieldExpression>"    NOMBRE PROVEEDOR"</textFieldExpression></textField><textField textAdjust="StretchHeight"><reportElement style="Negrita" positionType="FixRelativeToTop" stretchType="RelativeToTallestObject" x="362" y="0" width="77" height="30"/><box leftPadding="4" rightPadding="4" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font size="11"/></textElement><textFieldExpression>"IMPORTE S/"</textFieldExpression></textField></band></columnHeader><detail><band height="35" splitType="Stretch"><textField textAdjust="StretchHeight"><reportElement style="Normal" positionType="FixRelativeToTop" stretchType="RelativeToTallestObject" x="0" y="0" width="35" height="35"/><box leftPadding="4" rightPadding="4" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font size="11"/></textElement><textFieldExpression>$F{ITEM}</textFieldExpression></textField><textField textAdjust="StretchHeight"><reportElement style="Normal" positionType="FixRelativeToTop" stretchType="RelativeToTallestObject" x="35" y="0" width="107" height="35"/><box leftPadding="4" rightPadding="4" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font size="11"/></textElement><textFieldExpression>$F{COMPROBANTE}</textFieldExpression></textField><textField textAdjust="StretchHeight"><reportElement style="Normal" positionType="FixRelativeToTop" stretchType="RelativeToTallestObject" x="142" y="0" width="66" height="35"/><box leftPadding="4" rightPadding="4" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font size="11"/></textElement><textFieldExpression>$F{FECHA}</textFieldExpression></textField><textField textAdjust="StretchHeight"><reportElement style="Normal" positionType="FixRelativeToTop" stretchType="RelativeToTallestObject" x="208" y="0" width="154" height="35"/><box leftPadding="4" rightPadding="4" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font size="11"/></textElement><textFieldExpression>$F{PROVEEDOR}</textFieldExpression></textField><textField textAdjust="StretchHeight"><reportElement style="Normal" positionType="FixRelativeToTop" stretchType="RelativeToTallestObject" x="362" y="0" width="77" height="35"/><box leftPadding="4" rightPadding="4" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font size="11"/></textElement><textFieldExpression>$F{MONTO}</textFieldExpression></textField></band></detail><summary><band height="209" splitType="Prevent"><textField textAdjust="StretchHeight"><reportElement style="Negrita" positionType="FixRelativeToTop" stretchType="RelativeToTallestObject" x="0" y="0" width="362" height="22"/><box leftPadding="4" rightPadding="4" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font size="11"/></textElement><textFieldExpression>"TOTAL COMPROBANTES"</textFieldExpression></textField><textField textAdjust="StretchHeight"><reportElement style="Negrita" positionType="FixRelativeToTop" stretchType="RelativeToTallestObject" x="362" y="0" width="77" height="22"/><box leftPadding="4" rightPadding="4" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font size="11"/></textElement><textFieldExpression>$P{COMPROBANTES}</textFieldExpression></textField><textField textAdjust="StretchHeight"><reportElement style="Normal" positionType="FixRelativeToTop" stretchType="NoStretch" x="0" y="36" width="439" height="20"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="11"/></textElement><textFieldExpression>"TOTAL GASTO S/   " + $P{GASTO} + " SOLES"</textFieldExpression></textField><textField textAdjust="StretchHeight"><reportElement style="Normal" positionType="FixRelativeToTop" stretchType="NoStretch" x="0" y="64" width="439" height="20"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="11"/></textElement><textFieldExpression>"TOTAL RECIBIDO S/  " + $P{RECIBIDO} + " SOLES"</textFieldExpression></textField><textField textAdjust="StretchHeight"><reportElement style="Normal" positionType="FixRelativeToTop" stretchType="NoStretch" x="0" y="92" width="439" height="20"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="11"/></textElement><textFieldExpression>"SALDO S/   " + $P{SALDO} + " SOLES"</textFieldExpression></textField><textField textAdjust="StretchHeight"><reportElement style="Normal" positionType="Float" stretchType="NoStretch" x="0" y="160" width="210" height="16"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="11"/></textElement><textFieldExpression>"_____________________________"</textFieldExpression></textField><textField textAdjust="StretchHeight"><reportElement style="Normal" positionType="Float" stretchType="NoStretch" x="259" y="160" width="180" height="16"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="11"/></textElement><textFieldExpression>"_____________________________"</textFieldExpression></textField><textField textAdjust="StretchHeight"><reportElement style="Normal" positionType="Float" stretchType="NoStretch" x="0" y="176" width="210" height="16"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="11"/></textElement><textFieldExpression>"FIRMA DEL RINDENTE"</textFieldExpression></textField><textField textAdjust="StretchHeight"><reportElement style="Normal" positionType="Float" stretchType="NoStretch" x="259" y="176" width="180" height="16"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="11"/></textElement><textFieldExpression>"V° B° TESORERÍA"</textFieldExpression></textField><textField textAdjust="StretchHeight"><reportElement style="Normal" positionType="Float" stretchType="NoStretch" x="0" y="193" width="210" height="16"/><textElement textAlignment="Left" verticalAlignment="Top"><font size="11"/></textElement><textFieldExpression>"DNI: " + $P{DNI}</textFieldExpression></textField></band></summary></jasperReport>

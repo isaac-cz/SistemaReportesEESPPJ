@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.shape.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:id="rootPane" prefHeight="700.0" prefWidth="1100.0" fx:controller="org.eesppj.sistemareportesapp.controller.MenuController">
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="page-scroll">
+            <content>
+                <VBox spacing="15.0" styleClass="page">
+                    <FlowPane alignment="CENTER_LEFT" styleClass="card" hgap="12" vgap="12">
+                        <ImageView fx:id="imgLogoMenu" fitHeight="48" fitWidth="150" pickOnBounds="true" preserveRatio="true" />
+                        <VBox>
+                            <Label text="Dashboard" styleClass="field-label,page-title" wrapText="true">
+                        </Label>
+                            <Label fx:id="lblPeriodoActual" text="Periodo actual" styleClass="page-subtitle" wrapText="true"/>
+                            <Label fx:id="lblFechaActual" text="Martes, 18 de Agosto de 2026" wrapText="true">
+                        </Label>
+                        </VBox>
+                        <Button mnemonicParsing="false" onAction="#abrirModalExportarExcel" text="Exportar Reporte Excel" styleClass="secondary-button">
+                            <graphic>
+                                <FontIcon iconLiteral="fth-download" />
+                            </graphic>
+                        </Button>
+                        <Button mnemonicParsing="false" onAction="#abrirModalVisorPdfs" text="Ver Historial de PDFs" styleClass="secondary-button">
+                            <graphic>
+                                <FontIcon iconLiteral="fth-folder" />
+                            </graphic>
+                        </Button>
+                        <Button mnemonicParsing="false" onAction="#actualizarDashboard" text="" styleClass="secondary-button">
+                            <graphic>
+                                <FontIcon iconLiteral="fth-refresh-cw" />
+                            </graphic>
+                        </Button>
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Button text="Copia de seguridad" onAction="#crearBackup" styleClass="secondary-button">
+                            <graphic>
+                                <FontIcon iconLiteral="fth-database" />
+                            </graphic>
+                        </Button>
+                        <Button text="Iniciar nuevo periodo" onAction="#iniciarNuevoPeriodo" styleClass="secondary-button">
+                            <graphic><FontIcon iconLiteral="fth-calendar"/></graphic>
+                        </Button>
+                        </HBox>
+                    </FlowPane>
+                    <GridPane hgap="15.0" vgap="10.0">
+                        <columnConstraints>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+                        </columnConstraints>
+                        <VBox GridPane.columnIndex="0" styleClass="card,metric-card">
+                            <Label text="Órdenes de Servicio" wrapText="true" />
+                            <Label fx:id="lblTotalServicio" text="0" styleClass="page-title,metric-value" wrapText="true" />
+                        </VBox>
+                        <VBox GridPane.columnIndex="1" styleClass="card,metric-card">
+                            <Label text="Órdenes de Compra" wrapText="true" />
+                            <Label fx:id="lblTotalCompra" text="0" styleClass="page-title,metric-value" wrapText="true" />
+                        </VBox>
+                        <VBox GridPane.columnIndex="2" styleClass="card,metric-card">
+                            <Label text="Comprobantes Salida" wrapText="true" />
+                            <Label fx:id="lblTotalPecosa" text="0" styleClass="page-title,metric-value" wrapText="true" />
+                        </VBox>
+                        <VBox GridPane.columnIndex="3" styleClass="card,metric-card">
+                            <Label text="Stock Crítico (≤ 5)" styleClass="field-label" wrapText="true" />
+                            <Label fx:id="lblStockCritico" text="0" styleClass="page-title,metric-value" wrapText="true" />
+                        </VBox>
+                    </GridPane>
+                    <VBox spacing="8.0" VBox.vgrow="ALWAYS" styleClass="card">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label text="MONITOREO Y ALERTAS DE INVENTARIO" styleClass="field-label" wrapText="true">
+                        </Label>
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label text="Artículos con bajo stock requieren abastecimiento vía Orden de Compra" wrapText="true">
+                        </Label>
+                        </HBox>
+                        <TableView fx:id="tablaAlertasStock" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colAlertaId" maxWidth="80.0" minWidth="60.0" prefWidth="70.0" text="CÓDIGO" styleClass="cell-center" />
+                                <TableColumn fx:id="colAlertaDesc" minWidth="250.0" prefWidth="400.0" text="DESCRIPCIÓN DEL ARTÍCULO" />
+                                <TableColumn fx:id="colAlertaUnidad" maxWidth="140.0" minWidth="90.0" prefWidth="110.0" text="UNI. MEDIDA" styleClass="cell-center" />
+                                <TableColumn fx:id="colAlertaStock" maxWidth="140.0" minWidth="90.0" prefWidth="120.0" text="STOCK ACTUAL" styleClass="cell-number" />
+                                <TableColumn fx:id="colAlertaEstado" maxWidth="160.0" minWidth="120.0" prefWidth="140.0" text="ESTADO" styleClass="cell-center" />
+                            </columns>
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                            </columnResizePolicy>
+                        </TableView>
+                    </VBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

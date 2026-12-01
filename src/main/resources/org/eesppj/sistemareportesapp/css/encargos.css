@@ -1,0 +1,9 @@
+/* Reglas limitadas al módulo; el CSS compartido no se modifica. */
+.encargos-pagina { -fx-padding: 20; }
+.encargos-formulario { -fx-padding: 20; }
+.encargos-pagina .tarjeta { -fx-padding: 14; }
+.encargos-acciones .button, .encargos-acciones .menu-button { -fx-alignment: CENTER_LEFT; }
+.encargos-registrar { -fx-font-weight: bold; -fx-padding: 12 10; }
+.encargos-moneda { -fx-alignment: CENTER_RIGHT; }
+.encargos-formulario .combo-box, .encargos-formulario .text-field,
+.encargos-formulario .date-picker { -fx-max-width: infinity; }

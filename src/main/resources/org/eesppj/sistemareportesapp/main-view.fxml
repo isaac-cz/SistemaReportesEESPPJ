@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import atlantafx.base.controls.ModalPane?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<StackPane xmlns:fx="http://javafx.com/fxml/1" fx:id="raiz" fx:controller="org.eesppj.sistemareportesapp.controller.MainController" styleClass="app" prefWidth="1440" prefHeight="900">
+<fx:define><ToggleGroup fx:id="menu"/></fx:define>
+<BorderPane>
+<left><VBox fx:id="sidebar" styleClass="sidebar" prefWidth="248" minWidth="248">
+<HBox styleClass="marca" spacing="12"><StackPane styleClass="marca-logo"><FontIcon iconLiteral="fth-layers"/></StackPane><VBox fx:id="marcaTextos" spacing="3"><Label text="Reportes" styleClass="marca-titulo"/><Label text="EESPP Juliaca" styleClass="marca-subtitulo"/></VBox></HBox>
+<Label fx:id="lblPeriodoActual" text="Periodo actual" wrapText="true" styleClass="nav-seccion"/>
+<ScrollPane fitToWidth="true" styleClass="page-scroll" VBox.vgrow="ALWAYS"><content><VBox fx:id="navegadores" spacing="4"><Label text="GENERAL" styleClass="nav-seccion"/>
+<ToggleButton text="Dashboard" userData="menu-principal.fxml" toggleGroup="$menu" styleClass="nav-item" maxWidth="Infinity"><graphic><FontIcon iconLiteral="fth-grid"/></graphic></ToggleButton>
+<Label text="DOCUMENTOS" styleClass="nav-seccion"/>
+<ToggleButton text="Orden de servicio" userData="generador-orden-servicio.fxml" toggleGroup="$menu" styleClass="nav-item" maxWidth="Infinity"><graphic><FontIcon iconLiteral="fth-file-text"/></graphic></ToggleButton>
+<ToggleButton text="Orden de compra" userData="generador-orden-compra.fxml" toggleGroup="$menu" styleClass="nav-item" maxWidth="Infinity"><graphic><FontIcon iconLiteral="fth-shopping-bag"/></graphic></ToggleButton>
+<ToggleButton text="PECOSA / Pedido de salida" userData="generador-reporte.fxml" toggleGroup="$menu" styleClass="nav-item" maxWidth="Infinity"><graphic><FontIcon iconLiteral="fth-package"/></graphic></ToggleButton>
+<Label text="GESTIÓN" styleClass="nav-seccion"/>
+<ToggleButton text="Inventario" userData="inventarios.fxml" toggleGroup="$menu" styleClass="nav-item" maxWidth="Infinity"><graphic><FontIcon iconLiteral="fth-box"/></graphic></ToggleButton>
+<ToggleButton text="Personal" userData="crud-personal.fxml" toggleGroup="$menu" styleClass="nav-item" maxWidth="Infinity"><graphic><FontIcon iconLiteral="fth-users"/></graphic></ToggleButton>
+<ToggleButton text="Proveedores" userData="proveedores.fxml" toggleGroup="$menu" styleClass="nav-item" maxWidth="Infinity"><graphic><FontIcon iconLiteral="fth-truck"/></graphic></ToggleButton>
+<Label text="SISTEMA" styleClass="nav-seccion"/>
+<ToggleButton text="Credenciales" userData="cambio-credenciales.fxml" toggleGroup="$menu" styleClass="nav-item" maxWidth="Infinity"><graphic><FontIcon iconLiteral="fth-key"/></graphic></ToggleButton>
+<ToggleButton text="Caja Chica" userData="caja-chica-main.fxml" toggleGroup="$menu" styleClass="nav-item" maxWidth="Infinity"><graphic><FontIcon iconLiteral="fth-dollar-sign"/></graphic></ToggleButton>
+<ToggleButton text="Encargos Internos" userData="encargos-internos-main.fxml" toggleGroup="$menu" styleClass="nav-item" maxWidth="Infinity"><graphic><FontIcon iconLiteral="fth-briefcase"/></graphic></ToggleButton>
+</VBox></content></ScrollPane>
+<Separator styleClass="nav-separador"/>
+<Button fx:id="btnTema" text="Modo oscuro" onAction="#cambiarTema" styleClass="nav-item" maxWidth="Infinity"><graphic><FontIcon iconLiteral="fth-moon"/></graphic></Button>
+<Button fx:id="btnContraer" text="Contraer menú" onAction="#contraerMenu" styleClass="nav-item" maxWidth="Infinity"><graphic><FontIcon iconLiteral="fth-chevrons-left"/></graphic></Button>
+<Button fx:id="btnSalir" text="Salir del sistema" onAction="#salir" styleClass="nav-item" maxWidth="Infinity"><graphic><FontIcon iconLiteral="fth-log-out"/></graphic></Button>
+</VBox></left>
+<center><StackPane fx:id="contenido" styleClass="contenido"/></center>
+</BorderPane>
+<ModalPane fx:id="modalPanel"/>
+<VBox fx:id="notificaciones" alignment="BOTTOM_RIGHT" spacing="10" pickOnBounds="false" maxWidth="-Infinity" maxHeight="-Infinity" StackPane.alignment="BOTTOM_RIGHT" styleClass="toast-zone"/>
+</StackPane>

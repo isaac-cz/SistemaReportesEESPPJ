@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.chart.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" prefHeight="550.0" prefWidth="1100.0" spacing="15.0" fx:controller="org.eesppj.sistemareportesapp.controller.CajaChicaPeriodosController" styleClass="app" stylesheets="@css/app.css" xmlns="http://javafx.com/javafx/20" fx:id="listaPanel">
+    <HBox alignment="CENTER_LEFT" styleClass="tarjeta">
+        <Label text="HISTORIAL DE PERIODOS DE CAJA CHICA" styleClass="grafico-titulo,seccion-form">
+            </Label>
+    </HBox>
+    <TableView fx:id="tablaPeriodos" prefHeight="380.0" VBox.vgrow="ALWAYS" styleClass="tabla" fixedCellSize="48">
+        <columns>
+            <TableColumn fx:id="colId" prefWidth="40.0" text="ID" styleClass="celda-centro" />
+            <TableColumn fx:id="colPeriodo" prefWidth="80.0" text="Periodo" styleClass="celda-centro" />
+            <TableColumn fx:id="colEstado" prefWidth="90.0" text="Estado" styleClass="celda-centro" />
+            <TableColumn fx:id="colResponsable" prefWidth="150.0" text="Responsable" />
+            <TableColumn fx:id="colFechaApertura" prefWidth="90.0" text="F. Apertura" styleClass="celda-centro" />
+            <TableColumn fx:id="colFechaCierre" prefWidth="90.0" text="1er Cierre" styleClass="celda-centro" />
+            <TableColumn fx:id="colFechaReapertura" prefWidth="90.0" text="Reapertura" styleClass="celda-centro" />
+            <TableColumn fx:id="colFechaNuevoCierre" prefWidth="90.0" text="Cierre Final" styleClass="celda-centro" />
+            <TableColumn fx:id="colMonto" prefWidth="90.0" text="Fondo Inicial" styleClass="celda-importe" />
+            <TableColumn fx:id="colGastado" prefWidth="90.0" text="Gastado" styleClass="celda-importe" />
+            <TableColumn fx:id="colSaldo" prefWidth="90.0" text="Saldo Actual" styleClass="celda-importe" />
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+        </columnResizePolicy>
+    </TableView>
+    <HBox alignment="CENTER_RIGHT" spacing="15.0">
+        <Button mnemonicParsing="false" onAction="#editarPeriodo" prefHeight="38" prefWidth="110.0" text="Editar">
+            <graphic>
+                <FontIcon iconLiteral="fth-edit-2" iconSize="16" />
+            </graphic>
+        </Button>
+        <Button mnemonicParsing="false" onAction="#reabrirPeriodo" prefHeight="38" prefWidth="120.0" text="Reabrir" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button mnemonicParsing="false" onAction="#seleccionarYVer" prefHeight="38" prefWidth="250.0" text="Ver Detalles (Solo Lectura)" />
+    </HBox>
+</VBox>

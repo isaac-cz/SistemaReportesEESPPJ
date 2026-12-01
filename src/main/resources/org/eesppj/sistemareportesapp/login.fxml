@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<StackPane fx:id="rootPane" alignment="CENTER" prefHeight="720.0" prefWidth="1280.0" styleClass="root-background" stylesheets="@login.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.eesppj.sistemareportesapp.controller.LoginController">
+
+    <!-- 1. CAPA DE FONDO PANTALLA COMPLETA (Usa tu imagen login_lateral.jpg/png) -->
+    <ImageView fx:id="imgLoginLateral" pickOnBounds="true" preserveRatio="false" />
+
+    <!-- Velo oscuro translúcido sobre la imagen de fondo -->
+    <Pane mouseTransparent="true" styleClass="background-dimmer" />
+
+    <!-- 2. CAPA DE LUCES FLOTANTES CACHEADAS EN GPU -->
+    <Pane mouseTransparent="true">
+        <Circle fx:id="orb1" fill="#6366f1" layoutX="220.0" layoutY="160.0" opacity="0.32" radius="150.0">
+            <effect>
+                <GaussianBlur radius="63.0" />
+            </effect>
+        </Circle>
+        <Circle fx:id="orb2" fill="#ec4899" layoutX="980.0" layoutY="580.0" opacity="0.28" radius="170.0">
+            <effect>
+                <GaussianBlur radius="63.0" />
+            </effect>
+        </Circle>
+    </Pane>
+
+    <!-- 3. TARJETA CENTRAL -->
+    <HBox fx:id="loginCard" maxHeight="560.0" maxWidth="960.0" prefHeight="560.0" prefWidth="960.0" styleClass="login-card-3d">
+
+        <!-- PANEL IZQUIERDO: Escenario del Logo Ampliado con Giro 3D Continuo -->
+        <StackPane fx:id="leftBanner" mouseTransparent="true" prefHeight="560.0" prefWidth="460.0" styleClass="left-banner">
+            <VBox alignment="CENTER" spacing="24.0" styleClass="banner-overlay">
+                <padding>
+                    <Insets bottom="40.0" left="35.0" right="35.0" top="40.0" />
+                </padding>
+
+                <!-- Contenedor del Logo Ampliado (280x280) -->
+                <StackPane fx:id="logo3DContainer" alignment="CENTER" prefHeight="280.0" prefWidth="280.0">
+                    <!-- Halo luminoso detrás del logo (cacheado en GPU) -->
+                    <Circle fx:id="haloLogo" fill="#818cf8" opacity="0.28" radius="115.0">
+                        <effect>
+                            <GaussianBlur radius="40.0" />
+                        </effect>
+                    </Circle>
+                    <!-- Sombra estática de profundidad para no recalcular sombra en el logo al girar -->
+                    <Circle fill="#090d16" opacity="0.45" radius="95.0">
+                        <effect>
+                            <GaussianBlur radius="25.0" />
+                        </effect>
+                    </Circle>
+
+                    <!-- Anillo orbital externo ampliado -->
+                    <Circle fx:id="ringOuter" fill="TRANSPARENT" opacity="0.6" radius="135.0" stroke="#a5b4fc" strokeDashArray="22.0, 14.0" strokeWidth="2.2" />
+                    <!-- Anillo orbital interno ampliado -->
+                    <Circle fx:id="ringInner" fill="TRANSPARENT" opacity="0.5" radius="112.0" stroke="#f472b6" strokeDashArray="12.0, 16.0" strokeWidth="1.8" />
+
+                    <!-- IMAGEN DEL LOGO AMPLIADA (210x210) QUE ROTA EN 3D -->
+                    <ImageView fx:id="imgLogo" fitHeight="210.0" fitWidth="210.0" pickOnBounds="true" preserveRatio="true" smooth="true" />
+                </StackPane>
+
+                <VBox alignment="CENTER" spacing="8.0">
+                    <Label alignment="CENTER" styleClass="banner-title" text="SISTEMA DE REPORTES" textAlignment="CENTER" wrapText="true" />
+                    <Label alignment="CENTER" styleClass="banner-subtitle" text="ESCUELA DE EDUCACIÓN SUPERIOR PEDAGÓGICA PÚBLICA JULIACA" textAlignment="CENTER" wrapText="true" />
+                </VBox>
+            </VBox>
+        </StackPane>
+
+        <!-- PANEL DERECHO: Formulario de Acceso -->
+        <VBox fx:id="formContainer" alignment="CENTER_LEFT" prefHeight="560.0" prefWidth="500.0" spacing="16.0" styleClass="right-card">
+            <padding>
+                <Insets bottom="50.0" left="55.0" right="55.0" top="50.0" />
+            </padding>
+
+            <VBox spacing="6.0">
+                <Label styleClass="welcome-tag" text="ACCESO INSTITUCIONAL" />
+                <Label styleClass="page-title" text="Iniciar Sesión" wrapText="true" />
+                <Label styleClass="page-subtitle" text="Ingrese sus credenciales para acceder al panel" wrapText="true" />
+            </VBox>
+
+            <VBox spacing="16.0">
+                <VBox.margin>
+                    <Insets top="12.0" />
+                </VBox.margin>
+
+                <!-- Campo Usuario -->
+                <VBox spacing="7.0">
+                    <Label styleClass="field-label" text="USUARIO" wrapText="true" />
+                    <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="input-group">
+                        <FontIcon iconLiteral="fth-user" iconSize="18" styleClass="input-icon" />
+                        <TextField fx:id="txtUsuario" promptText="Ingrese su usuario..." styleClass="form-field" HBox.hgrow="ALWAYS" />
+                    </HBox>
+                </VBox>
+
+                <!-- Campo Contraseña con Ojito (Mostrar/Ocultar) -->
+                <VBox spacing="7.0">
+                    <Label styleClass="field-label" text="CONTRASEÑA" wrapText="true" />
+                    <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="input-group">
+                        <FontIcon iconLiteral="fth-lock" iconSize="18" styleClass="input-icon" />
+
+                        <StackPane alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                            <PasswordField fx:id="txtPassword" promptText="Ingrese su contraseña..." styleClass="form-field" />
+                            <TextField fx:id="txtPasswordVisible" managed="false" promptText="Ingrese su contraseña..." styleClass="form-field" visible="false" />
+                        </StackPane>
+
+                        <!-- Botón del Ojito -->
+                        <Button fx:id="btnVerPassword" focusTraversable="false" mnemonicParsing="false" onAction="#alternarVisibilidadPassword" styleClass="eye-button">
+                            <graphic>
+                                <FontIcon fx:id="iconEye" iconLiteral="fth-eye" iconSize="18" styleClass="eye-icon" />
+                            </graphic>
+                        </Button>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <!-- Mensaje de Error -->
+            <Label fx:id="lblError" minHeight="20.0" styleClass="validation-error" wrapText="true" />
+
+            <!-- Botón de Acción -->
+            <Button fx:id="btnIngresar" defaultButton="true" maxWidth="Infinity" mnemonicParsing="false" onAction="#iniciarSesion" styleClass="primary-button" text="INGRESAR AL SISTEMA">
+                <VBox.margin>
+                    <Insets top="6.0" />
+                </VBox.margin>
+                <graphic>
+                    <FontIcon iconLiteral="fth-log-in" iconSize="18" styleClass="btn-icon" />
+                </graphic>
+            </Button>
+        </VBox>
+    </HBox>
+</StackPane>

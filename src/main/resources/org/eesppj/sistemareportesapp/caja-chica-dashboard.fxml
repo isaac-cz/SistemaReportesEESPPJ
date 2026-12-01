@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.chart.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" prefHeight="650.0" prefWidth="900.0" fx:controller="org.eesppj.sistemareportesapp.controller.CajaChicaDashboardController" styleClass="app,dialog-page" stylesheets="@css/app.css" xmlns="http://javafx.com/javafx/20">
+    <children>
+        <TabPane fx:id="tabPanePrincipal" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+            <tabs>
+                <Tab text="📊 Estadísticas">
+                    <VBox spacing="20">
+                        <Label text="Resumen Analítico de Gastos" styleClass="pagina-titulo" />
+                        <HBox spacing="15" VBox.vgrow="ALWAYS">
+                            <BarChart fx:id="barChartPeriodos" title="Evolución de Gastos por Periodo" HBox.hgrow="ALWAYS" styleClass="grafico">
+                                <xAxis>
+                                    <CategoryAxis label="Periodos" />
+                                </xAxis>
+                                <yAxis>
+                                    <NumberAxis label="Gasto Total (S/)" />
+                                </yAxis>
+                            </BarChart>
+                            <PieChart fx:id="pieChartIndicadores" title="Distribución por Indicador" HBox.hgrow="ALWAYS" styleClass="grafico" />
+                        </HBox>
+                    </VBox>
+                </Tab>
+                <Tab text="💳 Gestión de Caja">
+                    <VBox spacing="15">
+                        <Label text="Administración de Indicadores de Caja" styleClass="pagina-titulo" />
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="tarjeta">
+                            <TextField fx:id="txtCodigo" promptText="Código (Ej: G)" prefWidth="120" styleClass="form-field" />
+                            <TextField fx:id="txtDesc" promptText="Descripción del Nuevo Indicador" HBox.hgrow="ALWAYS" styleClass="form-field" />
+                            <Button onAction="#guardarIndicador" text="Guardar" styleClass="accent,boton-principal">
+                                <graphic>
+                                    <FontIcon iconLiteral="fth-save" iconSize="16" />
+                                </graphic>
+                            </Button>
+                            <Button onAction="#eliminarIndicador" text="Eliminar" styleClass="danger">
+                                <graphic>
+                                    <FontIcon iconLiteral="fth-trash-2" iconSize="16" />
+                                </graphic>
+                            </Button>
+                        </HBox>
+                        <TableView fx:id="tablaIndicadores" VBox.vgrow="ALWAYS" styleClass="tabla" fixedCellSize="48">
+                            <columns>
+                                <TableColumn fx:id="colCodigo" text="Código" prefWidth="120" styleClass="celda-centro" />
+                                <TableColumn fx:id="colDesc" text="Descripción del Indicador" prefWidth="650" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+                <Tab text="⚙️ Configuración">
+                    <VBox spacing="20" alignment="TOP_CENTER">
+                        <Label text="Personalización de la Interfaz" styleClass="pagina-titulo" />
+                        <VBox spacing="15" alignment="CENTER" styleClass="tarjeta">
+                            <Label text="Color de Fondo del Área de Trabajo:" styleClass="grafico-titulo" />
+                            <ColorPicker fx:id="colorPickerFondo" />
+                            <Label text="ELIJA UN COLOR DE FONDO DE SU PREFERENCIA" textAlignment="CENTER" wrapText="true" styleClass="seccion-form" />
+                        </VBox>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </children>
+</VBox>

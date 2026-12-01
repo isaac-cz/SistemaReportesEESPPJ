@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<StackPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.eesppj.sistemareportesapp.controller.InventarioBandaController" styleClass="app">
+    <fx:define>
+        <VBox fx:id="editorFormulario" styleClass="editor-form">
+            <Label text="DATOS DE BANDA SINFÓNICA" styleClass="field-label" />
+            <Label text="Todos los campos son opcionales." styleClass="page-subtitle" />
+            <VBox spacing="7">
+                <Label text="Cantidad:" styleClass="field-label" />
+                <TextField fx:id="txtCantidad" promptText="Cantidad (opcional)" styleClass="form-field" />
+            </VBox>
+            <VBox spacing="7">
+                <Label text="Detalle:" styleClass="field-label" />
+                <TextArea fx:id="txtDetalle" promptText="Detalle (opcional)" wrapText="true" prefRowCount="4" styleClass="form-field" />
+            </VBox>
+            <VBox spacing="7">
+                <Label text="Observaciones:" styleClass="field-label" />
+                <TextArea fx:id="txtObservaciones" promptText="Observaciones (opcional)" wrapText="true" prefRowCount="3" styleClass="form-field" />
+            </VBox>
+            <FlowPane hgap="8" vgap="8">
+                <Button text="Guardar / Actualizar" onAction="#guardar" styleClass="primary-button"><graphic><FontIcon iconLiteral="fth-save" /></graphic></Button>
+                <Button text="Eliminar" onAction="#eliminar" styleClass="danger-button"><graphic><FontIcon iconLiteral="fth-trash-2" /></graphic></Button>
+                <Button text="Limpiar Campos" onAction="#limpiar" styleClass="secondary-button"><graphic><FontIcon iconLiteral="fth-rotate-ccw" /></graphic></Button>
+            </FlowPane>
+        </VBox>
+    </fx:define>
+    <ScrollPane fitToHeight="true" fitToWidth="true" styleClass="page-scroll"><content>
+        <VBox styleClass="page">
+            <HBox alignment="CENTER_LEFT" styleClass="page-header">
+                <VBox HBox.hgrow="ALWAYS" spacing="5">
+                    <Label text="Inventario - Banda Sinfónica" wrapText="true" styleClass="page-title" />
+                    <Label text="Cantidad, detalle y observaciones de los registros de Banda Sinfónica." wrapText="true" styleClass="page-subtitle" />
+                </VBox>
+                <Button text="Dashboard" onAction="#regresarAlMenuPrincipal" styleClass="secondary-button"><graphic><FontIcon iconLiteral="fth-home" /></graphic></Button>
+                    <Button text="Exportar Excel" onAction="#exportarExcel" styleClass="secondary-button"><graphic><FontIcon iconLiteral="fth-download" /></graphic></Button>
+                <Button text="Nuevo registro" onAction="#abrirFormulario" styleClass="primary-button"><graphic><FontIcon iconLiteral="fth-plus" /></graphic></Button>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="card,toolbar">
+                <Label text="Buscar Registro:" styleClass="field-label" />
+                <TextField fx:id="txtBuscador" promptText="Escriba detalle, observaciones, cantidad o ID para filtrar..." HBox.hgrow="ALWAYS" styleClass="form-field" />
+            </HBox>
+            <Label text="Seleccione un registro para consultar o editar sus datos." wrapText="true" styleClass="page-subtitle" />
+            <TableView fx:id="tablaInventario" onMouseClicked="#seleccionarRegistro" minHeight="350" prefHeight="480" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="80" minWidth="60" maxWidth="120" styleClass="cell-center" />
+                    <TableColumn fx:id="colCantidad" text="CANTIDAD" prefWidth="160" minWidth="120" maxWidth="240" styleClass="cell-center" />
+                    <TableColumn fx:id="colDetalle" text="DETALLE" prefWidth="500" minWidth="200" />
+                    <TableColumn fx:id="colObservaciones" text="OBSERVACIONES" prefWidth="400" minWidth="200" />
+                </columns>
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+            </TableView>
+        </VBox>
+    </content></ScrollPane>
+</StackPane>

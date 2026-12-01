@@ -1,0 +1,753 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+
+              name="pecosa_horizontal" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+
+
+
+    <!-- Fuente por defecto para todo el reporte -->
+
+    <style name="Base" isDefault="true" fontName="Arial" fontSize="10"/>
+
+
+
+    <parameter name="filasFijas" class="java.lang.Integer" isForPrompting="false">
+
+        <defaultValueExpression><![CDATA[15]]></defaultValueExpression>
+
+    </parameter>
+
+
+
+    <!-- ==================== LOGO INSTITUCIONAL ==================== -->
+
+    <parameter name="LOGO_PATH" class="java.awt.Image" isForPrompting="false"/>
+
+
+
+    <!-- ==================== PARÁMETROS DE CABECERA ==================== -->
+
+    <parameter name="numeroPecosa" class="java.lang.String"/>
+
+    <parameter name="centroCosto" class="java.lang.String"/>
+
+    <parameter name="entregarA" class="java.lang.String"/>
+
+    <parameter name="destino" class="java.lang.String"/>
+
+    <parameter name="justificacion" class="java.lang.String"/>
+
+    <parameter name="fecha" class="java.lang.String"/>
+
+    <parameter name="lugar" class="java.lang.String"/>
+
+
+
+    <!-- ==================== CAMPOS DE LA TABLA ==================== -->
+
+    <field name="numero" class="java.lang.Integer"/>
+
+    <field name="cantidadSolicitada" class="java.lang.String"/>
+
+    <field name="unidadMedida" class="java.lang.String"/>
+
+    <field name="descripcionArticulo" class="java.lang.String"/>
+
+    <field name="marca" class="java.lang.String"/>
+
+    <field name="cantidadDespachada" class="java.lang.String"/>
+
+    <field name="precioUnitario" class="java.lang.Double"/>
+
+    <field name="total" class="java.lang.Double"/>
+
+    <field name="documentoFuente" class="java.lang.String"/>
+
+
+
+    <!-- La tabla se dibuja por filas; no se superpone una cuadrícula fija. -->
+
+
+
+    <!-- ==================== ENCABEZADO DE PÁGINA (SE REPITE EN CADA HOJA) ==================== -->
+
+    <pageHeader>
+
+        <band height="132">
+
+            <!-- LOGO INSTITUCIONAL -->
+
+            <image scaleImage="RetainShape" vAlign="Middle" hAlign="Left" onErrorType="Blank">
+
+                <reportElement x="0" y="0" width="220" height="28"/>
+
+                <imageExpression><![CDATA[$P{LOGO_PATH}]]></imageExpression>
+
+            </image>
+
+
+
+            <!-- TÍTULO PRINCIPAL -->
+
+            <textField isBlankWhenNull="true">
+
+                <reportElement x="0" y="0" width="802" height="28"/>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+
+                    <font fontName="Arial" size="16" isBold="true"/>
+
+                </textElement>
+
+                <textFieldExpression><![CDATA["PEDIDO-COMPROBANTE DE SALIDA N°  " + $P{numeroPecosa}]]></textFieldExpression>
+
+            </textField>
+
+
+
+            <!-- ==================== RECUADRO 1: DATOS DE PERSONAL Y SOLICITUD ==================== -->
+
+            <rectangle>
+
+                <reportElement x="0" y="35" width="610" height="92"/>
+
+                <graphicElement><pen lineWidth="0.75"/></graphicElement>
+
+            </rectangle>
+
+
+
+            <!-- Centro de costo/oficina -->
+
+            <staticText>
+
+                <reportElement x="8" y="40" width="145" height="15"/>
+
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+
+                <text><![CDATA[Centro de costo/oficina]]></text>
+
+            </staticText>
+
+            <staticText>
+
+                <reportElement x="153" y="40" width="8" height="15"/>
+
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+
+                <text><![CDATA[:]]></text>
+
+            </staticText>
+
+            <textField isBlankWhenNull="true">
+
+                <reportElement x="165" y="40" width="435" height="15"/>
+
+                <textElement verticalAlignment="Middle"><font fontName="Arial" size="9"/></textElement>
+
+                <textFieldExpression><![CDATA[$P{centroCosto}]]></textFieldExpression>
+
+            </textField>
+
+
+
+            <!-- Entregar a -->
+
+            <staticText>
+
+                <reportElement x="8" y="57" width="145" height="15"/>
+
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+
+                <text><![CDATA[Entregar a]]></text>
+
+            </staticText>
+
+            <staticText>
+
+                <reportElement x="153" y="57" width="8" height="15"/>
+
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+
+                <text><![CDATA[:]]></text>
+
+            </staticText>
+
+            <textField isBlankWhenNull="true">
+
+                <reportElement x="165" y="57" width="435" height="15"/>
+
+                <textElement verticalAlignment="Middle"><font fontName="Arial" size="9"/></textElement>
+
+                <textFieldExpression><![CDATA[$P{entregarA}]]></textFieldExpression>
+
+            </textField>
+
+
+
+            <!-- Almacén -->
+
+            <staticText>
+
+                <reportElement x="8" y="74" width="145" height="15"/>
+
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+
+                <text><![CDATA[Almacén]]></text>
+
+            </staticText>
+
+            <staticText>
+
+                <reportElement x="153" y="74" width="8" height="15"/>
+
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+
+                <text><![CDATA[:]]></text>
+
+            </staticText>
+
+            <staticText>
+
+                <reportElement x="165" y="74" width="435" height="15"/>
+
+                <textElement verticalAlignment="Middle"><font fontName="Arial" size="9"/></textElement>
+
+                <text><![CDATA[EESPPJ]]></text>
+
+            </staticText>
+
+
+
+            <!-- Destino -->
+
+            <staticText>
+
+                <reportElement x="8" y="91" width="145" height="15"/>
+
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+
+                <text><![CDATA[Destino]]></text>
+
+            </staticText>
+
+            <staticText>
+
+                <reportElement x="153" y="91" width="8" height="15"/>
+
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+
+                <text><![CDATA[:]]></text>
+
+            </staticText>
+
+            <textField isBlankWhenNull="true">
+
+                <reportElement x="165" y="91" width="435" height="15"/>
+
+                <textElement verticalAlignment="Middle"><font fontName="Arial" size="9"/></textElement>
+
+                <textFieldExpression><![CDATA[$P{destino}]]></textFieldExpression>
+
+            </textField>
+
+
+
+            <!-- Justificación -->
+
+            <staticText>
+
+                <reportElement x="8" y="108" width="145" height="15"/>
+
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+
+                <text><![CDATA[Justificación]]></text>
+
+            </staticText>
+
+            <staticText>
+
+                <reportElement x="153" y="108" width="8" height="15"/>
+
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+
+                <text><![CDATA[:]]></text>
+
+            </staticText>
+
+            <textField isBlankWhenNull="true">
+
+                <reportElement x="165" y="108" width="435" height="15"/>
+
+                <textElement verticalAlignment="Middle"><font fontName="Arial" size="9"/></textElement>
+
+                <textFieldExpression><![CDATA[$P{justificacion}]]></textFieldExpression>
+
+            </textField>
+
+
+
+            <!-- ==================== RECUADRO 2: FECHA Y LUGAR ==================== -->
+
+            <rectangle>
+
+                <reportElement x="620" y="35" width="182" height="92"/>
+
+                <graphicElement><pen lineWidth="0.75"/></graphicElement>
+
+            </rectangle>
+
+            <staticText>
+
+                <reportElement x="630" y="55" width="50" height="16"/>
+
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+
+                <text><![CDATA[Fecha:]]></text>
+
+            </staticText>
+
+            <textField isBlankWhenNull="true">
+
+                <reportElement x="682" y="55" width="112" height="16"/>
+
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+
+                <textFieldExpression><![CDATA[$P{fecha}]]></textFieldExpression>
+
+            </textField>
+
+
+
+            <staticText>
+
+                <reportElement x="630" y="78" width="50" height="16"/>
+
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+
+                <text><![CDATA[Lugar:]]></text>
+
+            </staticText>
+
+            <textField isBlankWhenNull="true">
+
+                <reportElement x="682" y="78" width="112" height="16"/>
+
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+
+                <textFieldExpression><![CDATA[$P{lugar}]]></textFieldExpression>
+
+            </textField>
+
+        </band>
+
+    </pageHeader>
+
+
+
+    <!-- ==================== CABECERA DE TABLA (SE REPITE EN CADA HOJA) ==================== -->
+
+    <columnHeader>
+
+        <band height="40">
+
+            <rectangle>
+
+                <reportElement x="0" y="0" width="420" height="20" backcolor="#E0E0E0"/>
+
+            </rectangle>
+
+            <rectangle>
+
+                <reportElement x="420" y="0" width="382" height="20" backcolor="#E0E0E0"/>
+
+            </rectangle>
+
+            <staticText>
+
+                <reportElement x="0" y="0" width="420" height="20"/>
+
+                <box><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+
+                <text><![CDATA[ARTÍCULOS SOLICITADOS]]></text>
+
+            </staticText>
+
+            <staticText>
+
+                <reportElement x="420" y="0" width="382" height="20"/>
+
+                <box><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+
+                <text><![CDATA[ORDEN DE DESPACHO]]></text>
+
+            </staticText>
+
+
+
+            <staticText>
+
+                <reportElement x="0" y="20" width="40" height="20"/>
+
+                <box><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
+
+                <text><![CDATA[N°]]></text>
+
+            </staticText>
+
+            <staticText>
+
+                <reportElement x="40" y="20" width="60" height="20"/>
+
+                <box><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
+
+                <text><![CDATA[CANTIDAD]]></text>
+
+            </staticText>
+
+            <staticText>
+
+                <reportElement x="100" y="20" width="80" height="20"/>
+
+                <box><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
+
+                <text><![CDATA[UNI. MEDIDA]]></text>
+
+            </staticText>
+
+            <staticText>
+
+                <reportElement x="180" y="20" width="240" height="20"/>
+
+                <box><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
+
+                <text><![CDATA[DESCRIPCIÓN]]></text>
+
+            </staticText>
+
+            <staticText>
+
+                <reportElement x="420" y="20" width="70" height="20"/>
+
+                <box><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
+
+                <text><![CDATA[MARCA]]></text>
+
+            </staticText>
+
+            <staticText>
+
+                <reportElement x="490" y="20" width="60" height="20"/>
+
+                <box><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
+
+                <text><![CDATA[CANTIDAD]]></text>
+
+            </staticText>
+
+            <staticText>
+
+                <reportElement x="550" y="20" width="80" height="20"/>
+
+                <box><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
+
+                <text><![CDATA[PRECIO UNIT.]]></text>
+
+            </staticText>
+
+            <staticText>
+
+                <reportElement x="630" y="20" width="80" height="20"/>
+
+                <box><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
+
+                <text><![CDATA[TOTAL S/]]></text>
+
+            </staticText>
+
+            <staticText>
+
+                <reportElement x="710" y="20" width="92" height="20"/>
+
+                <box><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
+
+                <text><![CDATA[DOC. FUENTE]]></text>
+
+            </staticText>
+
+        </band>
+
+    </columnHeader>
+
+
+
+    <!-- ==================== DETALLE DE FILAS ==================== -->
+
+    <detail>
+
+        <!-- splitType="Prevent" evita que una fila alta se corte por la mitad entre dos páginas -->
+
+        <band height="18" splitType="Prevent">
+
+            <!-- Las celdas comparten la altura de la fila más alta. -->
+
+            <textField textAdjust="StretchHeight" isBlankWhenNull="true">
+
+                <reportElement mode="Opaque" backcolor="#FFFFFF" stretchType="RelativeToTallestObject" x="0" y="0" width="40" height="18"/>
+
+                <box><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="9"/></textElement>
+
+                <textFieldExpression><![CDATA[($F{numero} == null || $F{numero} == 0) ? "" : $F{numero}.toString()]]></textFieldExpression>
+
+            </textField>
+
+            <textField textAdjust="StretchHeight" isBlankWhenNull="true">
+
+                <reportElement mode="Opaque" backcolor="#FFFFFF" stretchType="RelativeToTallestObject" x="40" y="0" width="60" height="18"/>
+
+                <box><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="9"/></textElement>
+
+                <textFieldExpression><![CDATA[$F{cantidadSolicitada}]]></textFieldExpression>
+
+            </textField>
+
+            <textField textAdjust="StretchHeight" isBlankWhenNull="true">
+
+                <reportElement mode="Opaque" backcolor="#FFFFFF" stretchType="RelativeToTallestObject" x="100" y="0" width="80" height="18"/>
+
+                <box><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="9"/></textElement>
+
+                <textFieldExpression><![CDATA[$F{unidadMedida}]]></textFieldExpression>
+
+            </textField>
+
+            <textField textAdjust="StretchHeight" isBlankWhenNull="true">
+
+                <reportElement mode="Opaque" backcolor="#FFFFFF" stretchType="RelativeToTallestObject" x="180" y="0" width="240" height="18"/>
+
+                <box leftPadding="5"><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="9"/></textElement>
+
+                <textFieldExpression><![CDATA[$F{descripcionArticulo}]]></textFieldExpression>
+
+            </textField>
+
+            <textField textAdjust="StretchHeight" isBlankWhenNull="true">
+
+                <reportElement mode="Opaque" backcolor="#FFFFFF" stretchType="RelativeToTallestObject" x="420" y="0" width="70" height="18"/>
+
+                <box><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="9"/></textElement>
+
+                <textFieldExpression><![CDATA[$F{marca}]]></textFieldExpression>
+
+            </textField>
+
+            <textField textAdjust="StretchHeight" isBlankWhenNull="true">
+
+                <reportElement mode="Opaque" backcolor="#FFFFFF" stretchType="RelativeToTallestObject" x="490" y="0" width="60" height="18"/>
+
+                <box><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="9"/></textElement>
+
+                <textFieldExpression><![CDATA[$F{cantidadDespachada}]]></textFieldExpression>
+
+            </textField>
+
+            <textField pattern="#,##0.00" textAdjust="StretchHeight" isBlankWhenNull="true">
+
+                <reportElement mode="Opaque" backcolor="#FFFFFF" stretchType="RelativeToTallestObject" x="550" y="0" width="80" height="18"/>
+
+                <box rightPadding="5"><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9"/></textElement>
+
+                <textFieldExpression><![CDATA[($F{precioUnitario} == null || $F{precioUnitario} == 0.0) ? null : $F{precioUnitario}]]></textFieldExpression>
+
+            </textField>
+
+            <textField pattern="#,##0.00" textAdjust="StretchHeight" isBlankWhenNull="true">
+
+                <reportElement mode="Opaque" backcolor="#FFFFFF" stretchType="RelativeToTallestObject" x="630" y="0" width="80" height="18"/>
+
+                <box rightPadding="5"><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9"/></textElement>
+
+                <textFieldExpression><![CDATA[($F{total} == null || $F{total} == 0.0) ? null : $F{total}]]></textFieldExpression>
+
+            </textField>
+
+            <textField textAdjust="StretchHeight" isBlankWhenNull="true">
+
+                <reportElement mode="Opaque" backcolor="#FFFFFF" stretchType="RelativeToTallestObject" x="710" y="0" width="92" height="18"/>
+
+                <box><pen lineWidth="0.5"/></box>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="9"/></textElement>
+
+                <textFieldExpression><![CDATA[$F{documentoFuente}]]></textFieldExpression>
+
+            </textField>
+
+        </band>
+
+    </detail>
+
+
+
+    <!-- ==================== GRUPO DE CORTE ESTRICTO CADA 15 FILAS ==================== -->
+
+    <pageFooter>
+
+        <band height="110">
+
+            <staticText>
+
+                <reportElement x="0" y="0" width="120" height="15"/>
+
+                <text><![CDATA[Observaciones:]]></text>
+
+            </staticText>
+
+            <line>
+
+                <reportElement x="120" y="14" width="682" height="1"/>
+
+            </line>
+
+
+
+            <rectangle>
+
+                <reportElement x="0" y="30" width="190" height="75"/>
+
+            </rectangle>
+
+            <rectangle>
+
+                <reportElement x="200" y="30" width="190" height="75"/>
+
+            </rectangle>
+
+            <rectangle>
+
+                <reportElement x="400" y="30" width="190" height="75"/>
+
+            </rectangle>
+
+            <rectangle>
+
+                <reportElement x="600" y="30" width="202" height="75"/>
+
+            </rectangle>
+
+
+
+            <staticText>
+
+                <reportElement x="0" y="85" width="190" height="18"/>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+
+                    <font size="10" isBold="true"/>
+
+                </textElement>
+
+                <text><![CDATA[SOLICITANTE]]></text>
+
+            </staticText>
+
+            <staticText>
+
+                <reportElement x="200" y="85" width="190" height="18"/>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+
+                    <font size="10" isBold="true"/>
+
+                </textElement>
+
+                <text><![CDATA[ENCARG. DE ALMACÉN]]></text>
+
+            </staticText>
+
+            <staticText>
+
+                <reportElement x="400" y="85" width="190" height="18"/>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+
+                    <font size="10" isBold="true"/>
+
+                </textElement>
+
+                <text><![CDATA[FECHA]]></text>
+
+            </staticText>
+
+            <textField isBlankWhenNull="true">
+
+                <reportElement x="400" y="60" width="190" height="16"/>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+
+                <textFieldExpression><![CDATA[$P{fecha}]]></textFieldExpression>
+
+            </textField>
+
+            <staticText>
+
+                <reportElement x="600" y="85" width="202" height="18"/>
+
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+
+                    <font size="10" isBold="true"/>
+
+                </textElement>
+
+                <text><![CDATA[RECIBÍ CONFORME]]></text>
+
+            </staticText>
+
+        </band>
+
+    </pageFooter>
+
+</jasperReport>

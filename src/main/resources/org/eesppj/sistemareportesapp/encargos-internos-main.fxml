@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.eesppj.sistemareportesapp.controller.EncargosInternosController"
+      fx:id="rootPane"
+      minHeight="0"
+      styleClass="app,encargos-pagina"
+      stylesheets="@css/app.css,@css/encargos.css"
+      style="-fx-padding: 16; -fx-spacing: 10;">
+
+    <!-- TÍTULO CENTRADO -->
+    <StackPane minHeight="54" prefHeight="54">
+
+        <VBox alignment="CENTER"
+              mouseTransparent="true"
+              style="-fx-spacing: 2;">
+
+            <Label text="ENCARGOS INTERNOS"
+                   alignment="CENTER"
+                   style="-fx-font-size: 25;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #1565C0;"/>
+
+            <Label text="Rendición de cuentas por actividad o evento"
+                   style="-fx-font-size: 12;
+                          -fx-text-fill: -color-fg-muted;"/>
+        </VBox>
+
+        <Button text="Actualizar"
+                onAction="#refrescar"
+                StackPane.alignment="CENTER_RIGHT">
+            <graphic>
+                <FontIcon iconLiteral="fth-refresh-cw"
+                          iconSize="16"/>
+            </graphic>
+        </Button>
+    </StackPane>
+
+    <HBox spacing="14"
+          fillHeight="true"
+          minHeight="0"
+          VBox.vgrow="ALWAYS">
+
+        <!-- COLUMNA PRINCIPAL -->
+        <VBox minWidth="0"
+              minHeight="0"
+              maxWidth="Infinity"
+              HBox.hgrow="ALWAYS"
+              style="-fx-spacing: 6;">
+
+            <!-- DATOS DEL ENCARGO -->
+            <VBox styleClass="tarjeta"
+                  style="-fx-padding: 10; -fx-spacing: 6;">
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <TextField fx:id="txtBuscarEncargo"
+                               promptText="Buscar actividad, responsable o número"
+                               minWidth="0"
+                               HBox.hgrow="ALWAYS"/>
+
+                    <ComboBox fx:id="cbEstado"
+                              minWidth="125"
+                              prefWidth="145"/>
+                </HBox>
+
+                <ComboBox fx:id="cbEncargo"
+                          maxWidth="Infinity"
+                          promptText="Seleccionar encargo · historial de actividades"/>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="fth-calendar"
+                              iconSize="17"/>
+
+                    <Label fx:id="lblActividad"
+                           wrapText="true"
+                           minWidth="0"
+                           minHeight="-Infinity"
+                           maxWidth="Infinity"
+                           HBox.hgrow="ALWAYS"
+                           styleClass="grafico-titulo"/>
+
+                    <Label fx:id="lblEstado"
+                           styleClass="estado-celda"/>
+                </HBox>
+
+                <HBox spacing="10"
+                      alignment="CENTER_LEFT"
+                      style="-fx-padding: 6 8;
+                             -fx-background-color: -color-bg-subtle;
+                             -fx-background-radius: 8;">
+
+                    <FontIcon iconLiteral="fth-user"
+                              iconSize="22"/>
+
+                    <VBox minWidth="0"
+                          HBox.hgrow="ALWAYS"
+                          style="-fx-spacing: 2;">
+
+                        <Label text="RESPONSABLE DEL ENCARGO"
+                               styleClass="seccion-form"
+                               style="-fx-font-size: 10;"/>
+
+                        <Label fx:id="lblResponsable"
+                               wrapText="true"
+                               minHeight="-Infinity"
+                               maxWidth="Infinity"
+                               style="-fx-font-size: 12;
+                                      -fx-font-weight: bold;"/>
+                    </VBox>
+                </HBox>
+
+                <Label fx:id="lblFecha"
+                       wrapText="true"
+                       minHeight="-Infinity"
+                       maxWidth="Infinity"
+                       styleClass="campo-ayuda"/>
+            </VBox>
+
+            <!-- REGISTRO DE MOVIMIENTOS -->
+            <VBox fx:id="gastosPanel"
+                  minWidth="0"
+                  minHeight="0"
+                  maxHeight="Infinity"
+                  VBox.vgrow="ALWAYS"
+                  styleClass="tarjeta"
+                  style="-fx-padding: 10; -fx-spacing: 6;">
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Registro de movimientos"
+                           styleClass="grafico-titulo"/>
+
+                    <TextField fx:id="txtBuscarGasto"
+                               promptText="Filtrar tipo de gasto, comprobante o concepto"
+                               minWidth="80"
+                               HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <TableView fx:id="tablaGastos"
+                           minHeight="60"
+                           maxHeight="Infinity"
+                           VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colItem"
+                                     text="ITEM"
+                                     prefWidth="48"/>
+
+                        <TableColumn fx:id="colTipoGasto"
+                                     text="Tipo de gasto"
+                                     prefWidth="155"/>
+
+                        <TableColumn fx:id="colComprobante"
+                                     text="Comprobante / N°"
+                                     prefWidth="200"/>
+
+                        <TableColumn fx:id="colFecha"
+                                     text="Fecha"
+                                     prefWidth="90"/>
+
+                        <TableColumn fx:id="colProveedor"
+                                     text="Proveedor"
+                                     prefWidth="150"/>
+
+                        <TableColumn fx:id="colImporte"
+                                     text="Importe S/"
+                                     prefWidth="100"
+                                     styleClass="encargos-moneda"/>
+
+                        <TableColumn fx:id="colDescripcion"
+                                     text="Descripción / Concepto"
+                                     prefWidth="180"/>
+
+                        <TableColumn fx:id="colObservaciones"
+                                     text="Observaciones (DJ)"
+                                     prefWidth="155"/>
+
+                        <TableColumn fx:id="colSituacion"
+                                     text="Situación"
+                                     prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- TOTALES CON COLORES -->
+            <GridPane hgap="10">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="33.333"
+                                       fillWidth="true"/>
+                    <ColumnConstraints percentWidth="33.333"
+                                       fillWidth="true"/>
+                    <ColumnConstraints percentWidth="33.334"
+                                       fillWidth="true"/>
+                </columnConstraints>
+
+                <VBox GridPane.columnIndex="0"
+                      minWidth="0"
+                      style="-fx-padding: 8;
+                             -fx-spacing: 3;
+                             -fx-background-color: #FFF1F2;
+                             -fx-background-radius: 10;
+                             -fx-border-color: #FDA4AF;
+                             -fx-border-radius: 10;">
+
+                    <Label text="TOTAL GASTO"
+                           styleClass="seccion-form"
+                           style="-fx-text-fill: #BE123C;
+                                  -fx-font-weight: bold;"/>
+
+                    <Label fx:id="lblGasto"
+                           text="S/ 0.00"
+                           styleClass="kpi-valor"
+                           style="-fx-text-fill: #BE123C;
+                                  -fx-font-size: 22;
+                                  -fx-font-weight: bold;"/>
+                </VBox>
+
+                <VBox GridPane.columnIndex="1"
+                      minWidth="0"
+                      style="-fx-padding: 8;
+                             -fx-spacing: 3;
+                             -fx-background-color: #EFF6FF;
+                             -fx-background-radius: 10;
+                             -fx-border-color: #93C5FD;
+                             -fx-border-radius: 10;">
+
+                    <Label text="TOTAL RECIBIDO"
+                           styleClass="seccion-form"
+                           style="-fx-text-fill: #1D4ED8;
+                                  -fx-font-weight: bold;"/>
+
+                    <Label fx:id="lblRecibido"
+                           text="S/ 0.00"
+                           styleClass="kpi-valor"
+                           style="-fx-text-fill: #1D4ED8;
+                                  -fx-font-size: 22;
+                                  -fx-font-weight: bold;"/>
+                </VBox>
+
+                <VBox GridPane.columnIndex="2"
+                      minWidth="0"
+                      style="-fx-padding: 8;
+                             -fx-spacing: 3;
+                             -fx-background-color: #ECFDF5;
+                             -fx-background-radius: 10;
+                             -fx-border-color: #6EE7B7;
+                             -fx-border-radius: 10;">
+
+                    <Label text="SALDO"
+                           styleClass="seccion-form"
+                           style="-fx-text-fill: #047857;
+                                  -fx-font-weight: bold;"/>
+
+                    <Label fx:id="lblSaldo"
+                           text="S/ 0.00"
+                           styleClass="kpi-valor"
+                           style="-fx-text-fill: #047857;
+                                  -fx-font-size: 22;
+                                  -fx-font-weight: bold;"/>
+                </VBox>
+            </GridPane>
+
+            <!-- REFERENCIA DEL 10 % EN UNA SOLA LÍNEA -->
+            <Label fx:id="lblDJ"
+                   text="RECOMENDACIÓN 10 % del monto: S/ 0.00 DJ"
+                   wrapText="false"
+                   minHeight="24"
+                   prefHeight="24"
+                   maxHeight="24"
+                   maxWidth="Infinity"
+                   style="-fx-padding: 2 8;
+                          -fx-font-size: 12;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #854D0E;
+                          -fx-background-color: #FEF9C3;
+                          -fx-background-radius: 6;"/>
+
+            <Label fx:id="lblMensaje"
+                   wrapText="true"
+                   minHeight="-Infinity"
+                   maxWidth="Infinity"
+                   prefWidth="0"
+                   styleClass="campo-ayuda"/>
+        </VBox>
+
+        <!-- COLUMNA DE GESTIÓN COMPLETA -->
+        <VBox fx:id="gestionPanel"
+              minWidth="235"
+              prefWidth="235"
+              maxWidth="235"
+              minHeight="0"
+              maxHeight="Infinity"
+              styleClass="tarjeta,encargos-acciones"
+              style="-fx-padding: 12; -fx-spacing: 8;">
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <FontIcon iconLiteral="fth-grid"
+                          iconSize="18"/>
+                <Label text="Gestión de encargos"
+                       styleClass="grafico-titulo"/>
+            </HBox>
+
+            <VBox minHeight="0"
+                  VBox.vgrow="ALWAYS"
+                  style="-fx-spacing: 6;">
+
+                <Label text="DATOS DEL ENCARGO"
+                       styleClass="seccion-form"/>
+
+                <Button text="Abrir nuevo encargo"
+                        onAction="#nuevoEncargo"
+                        minHeight="30"
+                        prefHeight="34"
+                        maxHeight="Infinity"
+                        maxWidth="Infinity"
+                        VBox.vgrow="ALWAYS"
+                        alignment="CENTER_LEFT">
+                    <graphic>
+                        <FontIcon iconLiteral="fth-folder-plus"
+                                  iconSize="16"/>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="btnDatos"
+                        text="Editar datos generales"
+                        onAction="#editarDatos"
+                        minHeight="30"
+                        prefHeight="34"
+                        maxHeight="Infinity"
+                        maxWidth="Infinity"
+                        VBox.vgrow="ALWAYS"
+                        alignment="CENTER_LEFT">
+                    <graphic>
+                        <FontIcon iconLiteral="fth-edit-2"
+                                  iconSize="16"/>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="btnEstado"
+                        text="Cerrar encargo"
+                        onAction="#cambiarEstado"
+                        minHeight="30"
+                        prefHeight="34"
+                        maxHeight="Infinity"
+                        maxWidth="Infinity"
+                        VBox.vgrow="ALWAYS"
+                        alignment="CENTER_LEFT">
+                    <graphic>
+                        <FontIcon iconLiteral="fth-lock"
+                                  iconSize="16"/>
+                    </graphic>
+                </Button>
+            </VBox>
+
+            <Separator/>
+
+            <VBox minHeight="0"
+                  VBox.vgrow="ALWAYS"
+                  style="-fx-spacing: 6;">
+
+                <Label text="GESTIÓN DE GASTOS"
+                       styleClass="seccion-form"/>
+
+                <Button fx:id="btnRegistrar"
+                        text="Registrar gasto"
+                        onAction="#registrarGasto"
+                        minHeight="30"
+                        prefHeight="34"
+                        maxHeight="Infinity"
+                        maxWidth="Infinity"
+                        VBox.vgrow="ALWAYS"
+                        styleClass="accent,encargos-registrar"
+                        style="-fx-alignment: CENTER_LEFT;
+                               -fx-padding: 6 10;
+                               -fx-font-weight: bold;">
+                    <graphic>
+                        <FontIcon iconLiteral="fth-plus-circle"
+                                  iconSize="17"/>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="btnEditar"
+                        text="Editar gasto"
+                        onAction="#editarGasto"
+                        minHeight="30"
+                        prefHeight="34"
+                        maxHeight="Infinity"
+                        maxWidth="Infinity"
+                        VBox.vgrow="ALWAYS"
+                        alignment="CENTER_LEFT">
+                    <graphic>
+                        <FontIcon iconLiteral="fth-edit-2"
+                                  iconSize="16"/>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="btnEliminar"
+                        text="Eliminar gasto"
+                        onAction="#eliminarGasto"
+                        minHeight="30"
+                        prefHeight="34"
+                        maxHeight="Infinity"
+                        maxWidth="Infinity"
+                        VBox.vgrow="ALWAYS"
+                        alignment="CENTER_LEFT"
+                        styleClass="danger">
+                    <graphic>
+                        <FontIcon iconLiteral="fth-trash-2"
+                                  iconSize="16"/>
+                    </graphic>
+                </Button>
+            </VBox>
+
+            <Separator/>
+
+            <VBox minHeight="0"
+                  VBox.vgrow="ALWAYS"
+                  style="-fx-spacing: 6;">
+
+                <Label text="REPORTES Y ANEXOS"
+                       styleClass="seccion-form"/>
+
+                <Button fx:id="btnPDF"
+                        text="Generar PDF"
+                        onAction="#pdfEncargo"
+                        minHeight="30"
+                        prefHeight="34"
+                        maxHeight="Infinity"
+                        maxWidth="Infinity"
+                        VBox.vgrow="ALWAYS"
+                        alignment="CENTER_LEFT">
+                    <graphic>
+                        <FontIcon iconLiteral="fth-file-text"
+                                  iconSize="16"/>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="btnExcel"
+                        text="Generar Excel (todos)"
+                        onAction="#excelEncargos"
+                        minHeight="30"
+                        prefHeight="34"
+                        maxHeight="Infinity"
+                        maxWidth="Infinity"
+                        VBox.vgrow="ALWAYS"
+                        alignment="CENTER_LEFT">
+                    <graphic>
+                        <FontIcon iconLiteral="fth-download"
+                                  iconSize="16"/>
+                    </graphic>
+                </Button>
+
+                <Button text="Ver historial de reportes"
+                        onAction="#verHistorialReportes"
+                        minHeight="30"
+                        prefHeight="34"
+                        maxHeight="Infinity"
+                        maxWidth="Infinity"
+                        VBox.vgrow="ALWAYS"
+                        alignment="CENTER_LEFT">
+                    <graphic>
+                        <FontIcon iconLiteral="fth-folder"
+                                  iconSize="16"/>
+                    </graphic>
+                </Button>
+            </VBox>
+        </VBox>
+    </HBox>
+</VBox>

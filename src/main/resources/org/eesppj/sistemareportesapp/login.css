@@ -1,0 +1,159 @@
+/* Fondo de respaldo si no hay imagen */
+.root-background {
+    -fx-background-color: linear-gradient(to bottom right, #0f172a, #1e1b4b, #090d16);
+}
+
+/* Capa oscura sobre la imagen de fondo para que el login resalte */
+.background-dimmer {
+    -fx-background-color: linear-gradient(to bottom right, rgba(9, 13, 22, 0.72), rgba(30, 27, 75, 0.65), rgba(9, 13, 22, 0.82));
+}
+
+/* Tarjeta central tipo Glassmorphism */
+.login-card-3d {
+    -fx-background-color: rgba(15, 23, 42, 0.65);
+    -fx-background-radius: 24px;
+    -fx-border-radius: 24px;
+    -fx-border-color: rgba(255, 255, 255, 0.18);
+    -fx-border-width: 1.5px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.7), 35, 0.12, 0, 16);
+}
+
+/* Panel izquierdo donde gira el logo en 3D */
+.left-banner {
+    -fx-background-color: linear-gradient(to bottom right, rgba(79, 70, 229, 0.85), rgba(124, 58, 237, 0.85), rgba(219, 39, 119, 0.80));
+    -fx-background-radius: 24px 0 0 24px;
+}
+
+.banner-overlay {
+    -fx-background-color: radial-gradient(center 50% 42%, radius 75%, rgba(255, 255, 255, 0.10), rgba(15, 23, 42, 0.80));
+    -fx-background-radius: 24px 0 0 24px;
+}
+
+.banner-title {
+    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.banner-subtitle {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 13.5px;
+    -fx-text-fill: rgba(255, 255, 255, 0.85);
+    -fx-line-spacing: 3px;
+}
+
+/* Panel derecho del formulario */
+.right-card {
+    -fx-background-color: rgba(15, 23, 42, 0.90);
+    -fx-background-radius: 0 24px 24px 0;
+}
+
+.welcome-tag {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #818cf8;
+    -fx-letter-spacing: 1.5px;
+}
+
+.page-title {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f8fafc;
+}
+
+.page-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #94a3b8;
+}
+
+.field-label {
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #cbd5e1;
+}
+
+/* Campos de texto optimizados sin dropshadow dinámico para 0% lag */
+.input-group {
+    -fx-background-color: rgba(30, 41, 59, 0.92);
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-border-color: #334155;
+    -fx-border-width: 1.5px;
+    -fx-padding: 4px 12px 4px 14px;
+}
+
+.input-group:hover {
+    -fx-border-color: #6366f1;
+    -fx-background-color: rgba(36, 49, 70, 1.0);
+}
+
+.input-group:focused-within {
+    -fx-border-color: #818cf8;
+    -fx-background-color: rgba(38, 52, 75, 1.0);
+}
+
+.input-icon {
+    -fx-icon-color: #64748b;
+}
+
+.form-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: #f8fafc;
+    -fx-prompt-text-fill: #475569;
+    -fx-font-size: 14px;
+    -fx-padding: 10px 4px 10px 4px;
+}
+
+/* Botón del Ojito (Mostrar/Ocultar contraseña) */
+.eye-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8px;
+    -fx-padding: 6px;
+    -fx-cursor: hand;
+}
+
+.eye-button:hover {
+    -fx-background-color: rgba(99, 102, 241, 0.20);
+}
+
+.eye-icon {
+    -fx-icon-color: #94a3b8;
+}
+
+.eye-button:hover .eye-icon {
+    -fx-icon-color: #c7d2fe;
+}
+
+.validation-error {
+    -fx-text-fill: #fb7185;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+}
+
+/* Botón Principal */
+.primary-button {
+    -fx-background-color: linear-gradient(to right, #6366f1, #8b5cf6, #ec4899);
+    -fx-background-radius: 12px;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 14px 24px 14px 24px;
+    -fx-cursor: hand;
+    -fx-content-display: RIGHT;
+    -fx-graphic-text-gap: 10px;
+}
+
+.primary-button:hover {
+    -fx-background-color: linear-gradient(to right, #4f46e5, #7c3aed, #db2777);
+}
+
+.primary-button:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.btn-icon {
+    -fx-icon-color: #ffffff;
+}

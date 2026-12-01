@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fontFamilies>
+    <fontFamily name="Aptos">
+        <normal>META-INF/encargos-fonts/Aptos.ttf</normal>
+        <bold>META-INF/encargos-fonts/Aptos-Bold.ttf</bold>
+        <italic>META-INF/encargos-fonts/Aptos-Italic.ttf</italic>
+        <boldItalic>META-INF/encargos-fonts/Aptos-Bold-Italic.ttf</boldItalic>
+        <pdfEncoding>Identity-H</pdfEncoding>
+        <pdfEmbedded>true</pdfEmbedded>
+    </fontFamily>
+</fontFamilies>
