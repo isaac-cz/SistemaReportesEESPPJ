@@ -1,15 +1,15 @@
-/* =====================================================================
-   Tema de la aplicacion (sobre AtlantaFX Primer Light / Dark).
-   Todos los colores de interfaz usan los tokens -color-* del tema, por lo
-   que el modo oscuro funciona sin reglas duplicadas. Solo la paleta de los
-   graficos (-serie-*) se redefine en modo oscuro.
-   ===================================================================== */
+
+
+
+
+
+
 
 .app {
     -fx-background-color: -color-bg-subtle;
     -fx-font-size: 13px;
 
-    /* Paleta categorica validada (modo claro) */
+
     -serie-1: #2a78d6;
     -serie-2: #eb6834;
     -serie-3: #1baf7a;
@@ -31,7 +31,7 @@
     -serie-principal: #3987e5;
 }
 
-/* ============================ MENU LATERAL ============================ */
+
 
 .sidebar {
     -fx-background-color: -color-bg-default;
@@ -129,7 +129,7 @@
     -fx-padding: 6 0 6 0;
 }
 
-/* ============================== PAGINAS =============================== */
+
 
 .contenido {
     -fx-background-color: -color-bg-subtle;
@@ -203,7 +203,7 @@
     -fx-icon-color: -color-fg-subtle;
 }
 
-/* =============================== TABLAS =============================== */
+
 
 .tabla {
     -color-cell-bg: -color-bg-default;
@@ -318,7 +318,7 @@
     -fx-text-fill: -color-fg-muted;
 }
 
-/* ============================= PAGINADOR ============================== */
+
 
 .paginador {
     -fx-padding: 4 0 0 0;
@@ -370,7 +370,7 @@
     -fx-opacity: 0.35;
 }
 
-/* ====================== FORMULARIO (panel lateral) ===================== */
+
 
 .drawer {
     -fx-background-color: -color-bg-default;
@@ -495,7 +495,7 @@
     -fx-wrap-text: true;
 }
 
-/* ====================== DIALOGOS Y NOTIFICACIONES ===================== */
+
 
 .dialogo {
     -fx-background-color: -color-bg-default;
@@ -547,7 +547,7 @@
     -fx-background-radius: 12;
 }
 
-/* ============================== DASHBOARD ============================= */
+
 
 .kpi {
     -fx-spacing: 8;
@@ -605,7 +605,7 @@
     -fx-padding: 0 0 10 0;
 }
 
-/* --- Ejes y fondo de los graficos: recesivos --- */
+
 
 .grafico .chart {
     -fx-padding: 4 0 0 0;
@@ -652,7 +652,7 @@
     -fx-stroke: transparent;
 }
 
-/* --- Barras: finas, extremo redondeado, un solo tono --- */
+
 
 .grafico .chart-bar {
     -fx-bar-fill: -serie-principal;
@@ -668,7 +668,7 @@
     -fx-opacity: 0.78;
 }
 
-/* --- Dona --- */
+
 
 .dona {
     -fx-padding: 0;
@@ -741,7 +741,7 @@
     -fx-alignment: CENTER_RIGHT;
 }
 
-/* --- Ranking y medidores --- */
+
 
 .ranking {
     -fx-spacing: 14;
@@ -811,7 +811,7 @@
     -fx-pref-height: 6;
 }
 
-/* ============================ COMPARTIDOS ============================= */
+
 
 .chip.exito {
     -fx-background-color: -color-success-subtle;
@@ -867,7 +867,7 @@
     -fx-cell-size: 40;
 }
 
-/* =========================== AUTOCOMPLETAR ============================ */
+
 
 .autocompletar {
     -fx-background-color: -color-bg-default;
@@ -954,7 +954,7 @@
     -fx-padding: 12;
 }
 
-/* ============================ PUNTO DE VENTA =========================== */
+
 
 .pv-tarjeta {
     -fx-spacing: 14;
@@ -1164,7 +1164,7 @@
     -fx-graphic-text-gap: 10;
 }
 
-/* ================================ VENTAS ================================ */
+
 
 .resumen-filtro {
     -fx-spacing: 16;
@@ -1194,7 +1194,7 @@
     -fx-text-fill: -color-accent-fg;
 }
 
-/* ======================== DASHBOARD: VENTAS ============================ */
+
 
 .dashboard-seccion {
     -fx-font-size: 11px;
@@ -1279,7 +1279,7 @@
     -fx-icon-size: 16px;
 }
 
-/* ======================== COMPRAS E INVENTARIO ========================= */
+
 
 .chip.advertencia {
     -fx-background-color: -color-warning-subtle;
@@ -1384,7 +1384,7 @@
     -fx-alignment: CENTER_RIGHT;
 }
 
-/* Adaptación de presentación para SistemaReportesApp. */
+
 .sidebar-scroll, .sidebar-scroll > .viewport { -fx-background-color: -color-bg-default; -fx-border-width: 0; -fx-padding: 0; }
 .sidebar .nav-item:selected { -fx-background-color: -color-accent-subtle; }
 .sidebar .nav-item { -fx-min-height: 38; -fx-font-size: 12.5px; }

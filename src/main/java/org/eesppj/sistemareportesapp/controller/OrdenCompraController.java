@@ -61,19 +61,19 @@ public class OrdenCompraController implements Initializable, VistaModulo {
     @FXML private DatePicker dpFechaEmision;
     @FXML private TextField txtRuc, txtSenores, txtDireccion, txtCiudad, txtTelefono, txtConcepto;
 
-    // --- TABLA DE ARTÍCULOS ---
+
     @FXML private TableView<FilaOrdenCompra> tablaArticulos;
     @FXML private TableColumn<FilaOrdenCompra, String> colCodArt, colCantArt, colUniMedArt, colMarcaArt;
     @FXML private TableColumn<FilaOrdenCompra, Articulo> colDescArt;
     @FXML private TableColumn<FilaOrdenCompra, Double> colUnitArt, colTotalArt;
 
-    // --- TABLA DE PRESUPUESTO ---
+
     @FXML private TableView<FilaPresupuesto> tablaPresupuesto;
     @FXML private TableColumn<FilaPresupuesto, String> colMnemonico, colCadena, colFfRb;
     @FXML private TableColumn<FilaPresupuesto, CreditoPresupuestario> colClasif;
     @FXML private TableColumn<FilaPresupuesto, Double> colMonto;
 
-    // --- TOTALES Y COMPROBANTE ---
+
     @FXML private ComboBox<String> cmbTipoComprobante;
     @FXML private TextField txtNumeroComprobante;
     @FXML private ComboBox<String> cmbTipoEmision;
@@ -95,7 +95,7 @@ public class OrdenCompraController implements Initializable, VistaModulo {
     private ObservableList<Articulo> listaInventario = FXCollections.observableArrayList();
     private Proveedor proveedorActual = new Proveedor();
 
-    /** Si es null, estamos generando una orden NUEVA. Si tiene valor, estamos EDITANDO esa orden (mismo número). */
+
     private Integer ordenEnEdicionId = null;
 
     @Override
@@ -105,17 +105,17 @@ public class OrdenCompraController implements Initializable, VistaModulo {
 
         forzarMayusculas(txtRuc, txtSenores, txtDireccion, txtTelefono, txtConcepto);
 
-        // Configuración Tipo de Comprobante (reemplaza al antiguo ¿Aplicar IGV?)
+
         cmbTipoComprobante.setItems(FXCollections.observableArrayList("BOLETA", "FACTURA", "TICKET"));
         cmbTipoComprobante.setValue("FACTURA");
         cmbTipoComprobante.setTooltip(new Tooltip("FACTURA: valores sin IGV; se añade 18%. BOLETA/TICKET: ingrese el importe final del comprobante, sin IGV adicional."));
         cmbTipoComprobante.valueProperty().addListener((obs, oldVal, newVal) -> { restablecerImportesManuales(); recalcularTotalesGenerales(); });
 
-        // Configuración Tipo de Emisión
+
         cmbTipoEmision.setItems(FXCollections.observableArrayList("ELECTRÓNICO", "FÍSICO"));
         cmbTipoEmision.setValue("ELECTRÓNICO");
 
-        // Búsqueda directa con Enter en RUC
+
         txtRuc.setOnAction(e -> buscarProveedor(null));
 
         listaCreditos.setAll(presupuestoDAO.obtenerTodos());
@@ -151,7 +151,7 @@ public class OrdenCompraController implements Initializable, VistaModulo {
         }
     }
 
-    // ================== MODO EDICIÓN: BUSCAR Y CARGAR ORDEN EXISTENTE ==================
+
     @FXML
     void abrirBuscadorEditar(ActionEvent event) {
         try {
@@ -185,7 +185,7 @@ public class OrdenCompraController implements Initializable, VistaModulo {
         }
     }
 
-    /** Precarga el formulario con los datos de una orden ya guardada y entra en modo edición. */
+
     private void cargarOrdenParaEditar(int ordenId) {
         OrdenCompraData data = ordenCompraDAO.obtenerPorId(ordenId);
         if (data == null) {
@@ -242,7 +242,7 @@ public class OrdenCompraController implements Initializable, VistaModulo {
                 Alert.AlertType.INFORMATION);
     }
 
-    // ================== LOGICA DEL PROVEEDOR (MODAL IDÉNTICO A ORDEN DE SERVICIO) ==================
+
     @FXML
     void buscarProveedor(ActionEvent event) {
         try {
@@ -287,7 +287,7 @@ public class OrdenCompraController implements Initializable, VistaModulo {
         }
     }
 
-    // ================== TABLA DE ARTÍCULOS ==================
+
     private void configurarTablaArticulos() {
         colCodArt.setCellValueFactory(cellData -> cellData.getValue().codigoProperty());
         colCodArt.setCellFactory(tc -> new CeldaTextoAutoCommit<>());
@@ -301,11 +301,11 @@ public class OrdenCompraController implements Initializable, VistaModulo {
         });
 
         colUniMedArt.setCellValueFactory(cellData -> cellData.getValue().unidadMedidaProperty());
-        // --- CAMBIO AQUÍ: Pasamos 'true' para forzar mayúsculas ---
+
         colUniMedArt.setCellFactory(tc -> new CeldaTextoAutoCommit<>(true));
         colUniMedArt.setOnEditCommit(e -> e.getRowValue().setUnidadMedida(e.getNewValue().toUpperCase()));
 
-        // Buscador desplegable inteligente para Artículos (Jala ID de BD si existe)
+
         colDescArt.setCellValueFactory(cellData -> cellData.getValue().articuloProperty());
         colDescArt.setCellFactory(tc -> crearBuscadorArticulo(listaInventario));
         colDescArt.setOnEditCommit(e -> {
@@ -314,23 +314,23 @@ public class OrdenCompraController implements Initializable, VistaModulo {
             Articulo anterior = fila.getArticulo();
             if (seleccionado == null && anterior != null
                     && String.valueOf(anterior.getId()).equals(fila.getCodigo())) {
-                fila.setCodigo(""); // Retirar únicamente el código autocompletado del artículo anterior.
+                fila.setCodigo("");
             }
             fila.setArticulo(seleccionado);
             if (seleccionado != null) {
-                fila.setArticulo(seleccionado); // ya jala la marca del artículo internamente
-                fila.setCodigo(String.valueOf(seleccionado.getId())); // Jala ID de la BD
+                fila.setArticulo(seleccionado);
+                fila.setCodigo(String.valueOf(seleccionado.getId()));
                 fila.setUnidadMedida(seleccionado.getUnidadMedida());
                 fila.setPrecioUnitario(seleccionado.getPrecioUnitario());
                 fila.setDescripcionLibre("");
             }
             recalcularTotalFilaArticulo(fila);
-            // Las propiedades observables actualizan las otras celdas sin cancelar la edición.
+
         });
 
-        // Columna Marca: editable manualmente; opcional (vacío -> guion)
+
         colMarcaArt.setCellValueFactory(cellData -> cellData.getValue().marcaProperty());
-        // --- CAMBIO AQUÍ: Pasamos 'true' para forzar mayúsculas ---
+
         colMarcaArt.setCellFactory(tc -> new CeldaTextoAutoCommit<>(true));
         colMarcaArt.setOnEditCommit(e -> e.getRowValue().setMarca(e.getNewValue()));
 
@@ -380,23 +380,23 @@ public class OrdenCompraController implements Initializable, VistaModulo {
 
         File file = fileChooser.showOpenDialog(rootPane.getScene().getWindow());
         if (file == null) {
-            return; // El usuario canceló
+            return;
         }
 
         try (FileInputStream fis = new FileInputStream(file);
              Workbook workbook = new XSSFWorkbook(fis)) {
 
-            Sheet sheet = workbook.getSheetAt(0); // Leer la primera hoja
+            Sheet sheet = workbook.getSheetAt(0);
             int filasImportadas = 0;
 
-            // Si la tabla solo tiene la fila vacía por defecto, la borramos para que no estorbe
+
             if (listaArticulos.size() == 1 &&
                     (listaArticulos.get(0).getDescripcionLibre() == null || listaArticulos.get(0).getDescripcionLibre().isEmpty()) &&
                     listaArticulos.get(0).getArticulo() == null) {
                 listaArticulos.clear();
             }
 
-            // Empezamos desde la fila 1 (saltando la fila 0 que son los encabezados)
+
             for (int i = 1; i <= sheet.getLastRowNum(); i++) {
                 Row row = sheet.getRow(i);
                 if (row == null) continue;
@@ -407,17 +407,17 @@ public class OrdenCompraController implements Initializable, VistaModulo {
                 String marca = obtenerValorCelda(row.getCell(3));
                 String precioStr = obtenerValorCelda(row.getCell(4));
 
-                // Si la descripción está vacía, ignoramos la fila (puede ser una fila en blanco)
+
                 if (descripcion.isEmpty()) continue;
 
-                // Crear nueva fila
+
                 FilaOrdenCompra nuevaFila = new FilaOrdenCompra();
                 nuevaFila.setCantidad(cantidadStr.isEmpty() ? "1" : cantidadStr.replace(",", "."));
                 nuevaFila.setUnidadMedida(uniMedida.isEmpty() ? "UND" : uniMedida.toUpperCase());
                 nuevaFila.setDescripcionLibre(descripcion.toUpperCase());
                 nuevaFila.setMarca(marca.isEmpty() ? "-" : marca.toUpperCase());
 
-                // Manejo del precio
+
                 double precioUnitario = 0.0;
                 try {
                     if (!precioStr.isEmpty()) {
@@ -427,7 +427,7 @@ public class OrdenCompraController implements Initializable, VistaModulo {
 
                 nuevaFila.setPrecioUnitario(precioUnitario);
 
-                // Calcular total temporal
+
                 double cantDouble = 1.0;
                 try { cantDouble = Double.parseDouble(nuevaFila.getCantidad()); } catch (Exception ignored) {}
                 nuevaFila.setTotal(cantDouble * precioUnitario);
@@ -447,14 +447,14 @@ public class OrdenCompraController implements Initializable, VistaModulo {
         }
     }
 
-    /** Helper para evitar errores si la celda es texto, número o está vacía */
-    private String obtenerValorCelda(org.apache.poi.ss.usermodel.Cell cell) { // <-- CAMBIO AQUÍ (Ruta completa)
+
+    private String obtenerValorCelda(org.apache.poi.ss.usermodel.Cell cell) {
         if (cell == null) return "";
         switch (cell.getCellType()) {
             case STRING:
                 return cell.getStringCellValue().trim();
             case NUMERIC:
-                // Si es un número entero (ej: 10), quitarle el ".0" que pone Java por defecto
+
                 double val = cell.getNumericCellValue();
                 if (val == Math.floor(val)) {
                     return String.valueOf((long) val);
@@ -465,17 +465,17 @@ public class OrdenCompraController implements Initializable, VistaModulo {
         }
     }
 
-    // ================== TABLA DE PRESUPUESTO (SOLO FILA 1 ACTIVA) ==================
+
     private void configurarTablaPresupuesto() {
         colMnemonico.setCellValueFactory(cellData -> cellData.getValue().mnemonicoProperty());
         colCadena.setCellValueFactory(cellData -> cellData.getValue().cadenaFuncionalProperty());
         colFfRb.setCellValueFactory(cellData -> cellData.getValue().ffRbProperty());
 
-        // AQUÍ LLAMAMOS A LA FUNCIÓN EXTERNA BLINDADA
+
         colClasif.setCellValueFactory(cellData -> cellData.getValue().clasificadorProperty());
         colClasif.setCellFactory(tc -> crearBuscadorPresupuesto(listaCreditos));
 
-        // Lógica de Autorellenado
+
         colClasif.setOnEditCommit(e -> {
             FilaPresupuesto fila = e.getRowValue();
             fila.setClasificador(e.getNewValue());
@@ -507,7 +507,7 @@ public class OrdenCompraController implements Initializable, VistaModulo {
         }
     }
 
-    // ================== MATEMÁTICAS Y CÁLCULOS ==================
+
     private void recalcularTotalFilaArticulo(FilaOrdenCompra fila) {
         double cantidad = 0.0;
         try {
@@ -539,7 +539,7 @@ public class OrdenCompraController implements Initializable, VistaModulo {
         double igvAutomatico = "FACTURA".equals(cmbTipoComprobante.getValue()) ? ImporteEditable.porcentaje(subTotal, 18) : 0.0;
         double igv = impuestoEditable == null ? igvAutomatico : impuestoEditable.resolver(igvAutomatico);
         double totalGeneral = subTotal + igv;
-        // El TOTAL manual se conserva aunque no coincida con Valor de venta + IGV.
+
         if (totalEditable != null) totalGeneral = totalEditable.resolver(totalGeneral);
 
         lblSubTotal.setText(String.format("%.2f", subTotal));
@@ -564,7 +564,7 @@ public class OrdenCompraController implements Initializable, VistaModulo {
         }
     }
 
-    // ================== GUARDAR Y GENERAR ==================
+
     @FXML
     void generarYGuardarOrden(ActionEvent event) {
         try { generarYGuardarOrdenValidado(event); }
@@ -590,9 +590,9 @@ public class OrdenCompraController implements Initializable, VistaModulo {
 
         boolean esEdicion = (ordenEnEdicionId != null);
 
-        // Validar duplicados si es una orden nueva
+
         if (!esEdicion) {
-            // Usa ordenCompraDAO u ordenServicioDAO según corresponda
+
             if (ordenCompraDAO.obtenerPorId(nroOrdenManual) != null) {
                 mostrarAlerta("Número Duplicado", "La Orden N° " + String.format("%04d", nroOrdenManual) + " ya existe. Elija otro número.", Alert.AlertType.WARNING);
                 return;
@@ -619,7 +619,7 @@ public class OrdenCompraController implements Initializable, VistaModulo {
             return;
         }
 
-        // --- NUEVA VALIDACIÓN ESTRICTA ---
+
         List<String> erroresArticulos = new ArrayList<>();
 
         for (FilaOrdenCompra fila : filasValidas) {
@@ -633,7 +633,7 @@ public class OrdenCompraController implements Initializable, VistaModulo {
 
             List<String> fallosFila = new ArrayList<>();
 
-            // Verificar Cantidad
+
             if (cant == null || cant.trim().isEmpty()) {
                 fallosFila.add("Falta cantidad");
             } else {
@@ -647,23 +647,23 @@ public class OrdenCompraController implements Initializable, VistaModulo {
                 }
             }
 
-            // Verificar Unidad de Medida
+
             if (uniMedida == null || uniMedida.trim().isEmpty()) {
                 fallosFila.add("Falta Uni. Med.");
             }
 
-            // Verificar Precio Unitario
+
             if (precio == null || precio <= 0) {
                 fallosFila.add("Falta precio unitario");
             }
 
-            // Si esta fila tuvo algún error, lo anotamos en la lista principal
+
             if (!fallosFila.isEmpty()) {
                 erroresArticulos.add("• " + detalleArticulo + " -> (" + String.join(", ", fallosFila) + ")");
             }
         }
 
-        // Si hay errores acumulados, mostramos todos de una vez y bloqueamos el guardado
+
         if (!erroresArticulos.isEmpty()) {
             String mensaje = "Debe corregir los siguientes artículos antes de guardar la orden:\n\n"
                     + String.join("\n", erroresArticulos)
@@ -672,8 +672,7 @@ public class OrdenCompraController implements Initializable, VistaModulo {
             return;
         }
 
-        // Si se escribió un artículo libre sin ID, se asigna código temporal o se registra
-        // Completar códigos internos al guardar no debe descartar los importes manuales.
+
         normalizandoArticulos = true;
         try {
             for (FilaOrdenCompra f : filasValidas) {
@@ -694,7 +693,7 @@ public class OrdenCompraController implements Initializable, VistaModulo {
             return;
         }
 
-        // Diálogo de confirmación previa
+
         Alert confirmacion = Dialogos.alerta(Alert.AlertType.CONFIRMATION);
         confirmacion.setTitle(esEdicion ? "Confirmar Edición" : "Confirmar Generación");
         confirmacion.setHeaderText(esEdicion
@@ -742,7 +741,7 @@ public class OrdenCompraController implements Initializable, VistaModulo {
                 JasperReport jasperReport = JasperCompileManager.compileReport(reporteStream);
                 Map<String, Object> parametros = new HashMap<>();
 
-                // Carga de Logo Institucional
+
                 try {
                     BufferedImage bufferedImage = null;
                     InputStream imgStream = getClass().getResourceAsStream("/org/eesppj/sistemareportesapp/images/logo_eesppj.png");
@@ -797,16 +796,12 @@ public class OrdenCompraController implements Initializable, VistaModulo {
                     parametros.put("P_MON_" + (i+1), fp.getMonto() != null ? fp.getMonto() : null);
                 }
 
-                // =========================================================================
-                // RELLENO DINÁMICO A MÚLTIPLOS EXACTOS DE 15 PARA LA PAGINACIÓN PERFECTA
-                // =========================================================================
+
 
                 JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(filasValidas);
                 JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, parametros, dataSource);
 
-                // =========================================================================
-                // CREACIÓN AUTOMÁTICA DE CARPETAS
-                // =========================================================================
+
                 File directorio = org.eesppj.sistemareportesapp.service.RutasPeriodo.pdf(ordenCompraDAO.periodoId()).resolve("Orden_Compra").toFile();
                 if (!directorio.exists()) {
                     directorio.mkdirs();
@@ -815,7 +810,7 @@ public class OrdenCompraController implements Initializable, VistaModulo {
                 String nombreArchivo = directorio.toPath().resolve("Orden_Compra_N" + nroOrden + ".pdf").toString();
                 File archivoPDFAnterior = new File(nombreArchivo);
                 if (esEdicion && archivoPDFAnterior.exists()) {
-                    archivoPDFAnterior.delete(); // Se borra el PDF defectuoso antes de regenerar con el mismo número
+                    archivoPDFAnterior.delete();
                 }
                 JasperExportManager.exportReportToPdfFile(jasperPrint, nombreArchivo);
 
@@ -895,7 +890,7 @@ public class OrdenCompraController implements Initializable, VistaModulo {
         actualizarNumeroOrdenSiguiente();
     }
 
-    // ================== NAVEGACIÓN MENÚ PRINCIPAL ==================
+
     @FXML
     public void regresarAlMenuPrincipal(ActionEvent event) {
         try {
@@ -936,7 +931,7 @@ public class OrdenCompraController implements Initializable, VistaModulo {
         }
     }
 
-    // ================== BUSCADOR DE ARTÍCULOS CON AUTO-COMMIT CORREGIDO ==================
+
     private TableCell<FilaOrdenCompra, Articulo> crearBuscadorArticulo(ObservableList<Articulo> inventario) {
         return new EdicionTablas.Sugerencias<>(inventario,
                 FilaOrdenCompra::getDescripcionLibre, FilaOrdenCompra::setDescripcionLibre);
@@ -946,7 +941,7 @@ public class OrdenCompraController implements Initializable, VistaModulo {
         return new EdicionTablas.Sugerencias<>(creditos);
     }
 
-    // ================== CLASES AUTO-COMMIT ON FOCUS LOSS ==================
+
     public static class CeldaTextoAutoCommit<T> extends EdicionTablas.Texto<T> {
         public CeldaTextoAutoCommit() { super(); }
         public CeldaTextoAutoCommit(boolean mayusculas) { super(mayusculas); }

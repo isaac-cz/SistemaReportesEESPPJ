@@ -22,7 +22,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Contenedor de interfaz. Los módulos mantienen sus DAO y operaciones originales. */
+
 public class MainController {
     @FXML private StackPane raiz, contenido;
     @FXML private VBox sidebar, marcaTextos, navegadores, notificaciones;
@@ -66,7 +66,7 @@ public class MainController {
                 if (actual.controlador() instanceof Refrescable vista) vista.refrescar();
                 seleccionar(nombre); return;
             }
-            // Solo el dashboard se conserva. Rehacer formularios mantiene su ciclo original.
+
             Vista siguiente = cache.get(nombre);
             if (siguiente == null) {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource(RUTA + nombre));

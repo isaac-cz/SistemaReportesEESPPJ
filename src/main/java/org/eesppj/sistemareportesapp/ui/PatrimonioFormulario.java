@@ -6,7 +6,7 @@ import org.eesppj.sistemareportesapp.dao.PatrimonioDAO;
 import org.eesppj.sistemareportesapp.model.*;
 import java.util.*;
 
-/** Editor en drawer; Otros se preserva al editar las once columnas visibles. */
+
 public final class PatrimonioFormulario {
     private PatrimonioFormulario() { }
     public static void abrir(OficinaPatrimonial oficina,BienPatrimonial bien,PatrimonioDAO dao,Runnable actualizar) {

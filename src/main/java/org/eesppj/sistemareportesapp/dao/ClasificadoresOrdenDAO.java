@@ -5,7 +5,7 @@ import org.eesppj.sistemareportesapp.model.FilaPresupuesto;
 import java.sql.*;
 import java.util.*;
 
-/** Guarda la selección en la misma transacción de la orden, respetando la posición de cada fila. */
+
 final class ClasificadoresOrdenDAO {
     enum Tipo { COMPRA("compra"), SERVICIO("servicio");
         final String tabla;
@@ -14,7 +14,7 @@ final class ClasificadoresOrdenDAO {
     private ClasificadoresOrdenDAO() { }
 
     static void guardar(Connection conexion, Tipo tipo, int orden, List<FilaPresupuesto> filas) throws SQLException {
-        // Las firmas anteriores siguen funcionando sin borrar una selección ya guardada.
+
         if (filas == null) return;
         try (PreparedStatement borrar = conexion.prepareStatement("DELETE FROM " + tipo.tabla + " WHERE orden_id = ?")) {
             borrar.setInt(1, orden); borrar.executeUpdate();

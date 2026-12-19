@@ -16,7 +16,7 @@ public class HelloApplication extends Application {
 
         Apariencia.instalar();
 
-        // Inicializamos la base de datos
+
         try {
             DatabaseManager.inicializarBaseDeDatos();
             org.eesppj.sistemareportesapp.service.CierrePeriodosService.recuperar();
@@ -24,14 +24,14 @@ public class HelloApplication extends Application {
             org.eesppj.sistemareportesapp.ui.Errores.mostrar("No se pudo iniciar el sistema", e);
             javafx.application.Platform.exit(); return;
         }
-        // Última barrera para fallos imprevistos de acciones JavaFX: también se informa en pantalla.
+
         Thread.currentThread().setUncaughtExceptionHandler((hilo, error) ->
             org.eesppj.sistemareportesapp.ui.Errores.mostrar("No se pudo completar la operación", error));
 
-        // Cargamos la pantalla de inicio de sesión (el menú principal solo es accesible tras autenticarse)
+
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("login.fxml"));
 
-        // Ajustamos el tamaño de la ventana al login
+
         Scene scene = new Scene(fxmlLoader.load(), 950, 560);
 
         Apariencia.aplicar(scene);
@@ -40,7 +40,7 @@ public class HelloApplication extends Application {
 
         stage.setTitle("Sistema de Reportes - Iniciar Sesión");
         stage.setScene(scene);
-        // Evitamos que el usuario cambie el tamaño de la ventana del menú para que no se deforme
+
         stage.setResizable(true);
         stage.show();
     }

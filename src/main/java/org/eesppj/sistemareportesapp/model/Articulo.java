@@ -5,7 +5,7 @@ public class Articulo {
     private String descripcion;
     private String unidadMedida;
     private String marca;
-    private Double precioUnitario; // Usamos Double (Wrapper) para permitir nulos
+    private Double precioUnitario;
     private double stock;
 
     public Articulo(int id, String descripcion, String unidadMedida, String marca, Double precioUnitario, double stock) {
@@ -19,7 +19,7 @@ public class Articulo {
 
     public Articulo() {}
 
-    // Getters y Setters
+
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
     public String getDescripcion() { return descripcion; }
@@ -35,7 +35,7 @@ public class Articulo {
 
     @Override
     public String toString() {
-        // Si el artículo tiene marca, la mostramos separada por un guion. Si no, solo la descripción.
+
         if (marca != null && !marca.trim().isEmpty()) {
             return descripcion + " - " + marca;
         }

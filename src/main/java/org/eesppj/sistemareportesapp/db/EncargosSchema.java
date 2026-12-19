@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.sql.*;
 
-/** Migración inicial del módulo, ejecutada al acceder a él; idempotente y atómica. */
+
 public final class EncargosSchema {
     private EncargosSchema() {}
     public static void inicializar() throws SQLException {
@@ -14,7 +14,7 @@ public final class EncargosSchema {
             try (Connection c = conexion(); Statement s = c.createStatement()) {
                 s.execute("BEGIN IMMEDIATE");
                 try {
-                    for (String sentencia : sql.split("-- @statement")) {
+                    for (String sentencia : sql.replace("\r\n", "\n").split("\n[\\t ]*\n+")) {
                         if (!sentencia.isBlank()) s.execute(sentencia.trim());
                     }
                     agregarTipoGasto(c);
@@ -27,7 +27,7 @@ public final class EncargosSchema {
             }
         } catch (IOException e) { throw new SQLException("No se pudo leer la migración.", e); }
     }
-    /** Migración idempotente: conserva todos los registros anteriores. */
+
     private static void agregarTipoGasto(Connection c) throws SQLException {
         boolean existe = false;
         try (Statement s = c.createStatement();

@@ -35,9 +35,9 @@ import java.util.*;
 public class CajaChicaMainController implements Initializable {
     private CajaChicaGasto gastoAEditar = null;
 
-    // Texto usado como cabecera de la columna cuando se muestran gastos normales (con proveedor de Caja Chica)
+
     private static final String TITULO_COL_PROVEEDOR = "Proveedor";
-    // Texto usado como cabecera de la columna cuando la pestaña activa es Declaración Jurada (se muestra el trabajador)
+
     private static final String TITULO_COL_TRABAJADOR = "Trabajador";
 
     @FXML
@@ -102,7 +102,7 @@ public class CajaChicaMainController implements Initializable {
             controller.setMainController(this);
             controller.setPeriodoId(periodoIdActual);
 
-            // ESTA ES LA LÍNEA CLAVE QUE LLENA EL FORMULARIO
+
             controller.cargarDatosParaEdicion(gastoSeleccionado);
 
             Stage stage = new Stage();
@@ -141,7 +141,7 @@ public class CajaChicaMainController implements Initializable {
                 boolean eliminado = CajaChicaDAO.eliminarGasto(gastoSeleccionado.getId());
 
                 if (eliminado) {
-                    // AQUÍ LLAMAMOS AL MÉTODO PARA QUE RECALCULE TODO AL ELIMINAR
+
                     recalcularYActualizarUI();
                     mostrarAlerta("Éxito", "El gasto ha sido eliminado correctamente.", Alert.AlertType.INFORMATION);
                 } else {
@@ -154,14 +154,10 @@ public class CajaChicaMainController implements Initializable {
         }
     }
 
-    // Filtro de indicador actualmente seleccionado en las pestañas ("TODOS", "A".."F", "DJ").
-    // Se usa dentro del cellValueFactory de colProveedor para decidir si esa columna
-    // debe comportarse como "Proveedor" o como "Trabajador".
+
     private String filtroActual = "TODOS";
 
-    // =================================================================================
-    // ARREGLOS PARA CONVERSIÓN DE NÚMEROS A LETRAS
-    // =================================================================================
+
     private static final String[] UNIDADES = {"", "UNO", "DOS", "TRES", "CUATRO", "CINCO", "SEIS", "SIETE", "OCHO", "NUEVE", "DIEZ", "ONCE", "DOCE", "TRECE", "CATORCE", "QUINCE", "DIECISEIS", "DIECISIETE", "DIECIOCHO", "DIECINUEVE", "VEINTE", "VEINTIUNO", "VEINTIDOS", "VEINTITRES", "VEINTICUATRO", "VEINTICINCO", "VEINTISEIS", "VEINTISIETE", "VEINTIOCHO", "VEINTINUEVE"};
     private static final String[] DECENAS = {"", "DIEZ", "VEINTE", "TREINTA", "CUARENTA", "CINCUENTA", "SESENTA", "SETENTA", "OCHENTA", "NOVENTA"};
     private static final String[] CENTENAS = {"", "CIENTO", "DOSCIENTOS", "TRESCIENTOS", "CUATROCIENTOS", "QUINIENTOS", "SEISCIENTOS", "SETECIENTOS", "OCHOCIENTOS", "NOVECIENTOS"};
@@ -177,13 +173,7 @@ public class CajaChicaMainController implements Initializable {
     private void configurarColumnasTabla() {
         colSituacion.setCellValueFactory(new PropertyValueFactory<>("situacion"));
 
-        // ============================================================
-        // COLUMNA "PROVEEDOR / TRABAJADOR" DINÁMICA
-        // - Para gastos normales (indicadores A-F): se jala el proveedor
-        //   registrado en la tabla exclusiva "proveedores_caja_chica".
-        // - Para Declaración Jurada: NO corresponde un proveedor, en su
-        //   lugar se muestra el trabajador (dato de la tabla "personal").
-        // ============================================================
+
         colProveedor.setCellValueFactory(cellData -> {
             CajaChicaGasto gasto = cellData.getValue();
             if (gasto == null) return new SimpleStringProperty("--");
@@ -191,16 +181,14 @@ public class CajaChicaMainController implements Initializable {
             boolean esFilaDJ = "DJ".equals(gasto.getIndicador());
 
             if ("DJ".equals(filtroActual)) {
-                // Estamos viendo la pestaña "Declaración Jurada": la columna es "Trabajador".
+
                 String valor = (gasto.getDjNombres() != null && !gasto.getDjNombres().isEmpty())
                         ? gasto.getDjNombres()
                         : gasto.getProveedorNombre();
                 return new SimpleStringProperty(valor != null ? valor : "--");
             }
 
-            // Estamos viendo "TODOS" o un indicador A-F: la columna es "Proveedor".
-            // Las filas de Declaración Jurada NO tienen proveedor (tienen trabajador,
-            // que es un dato distinto), así que aquí se dejan vacías a propósito.
+
             if (esFilaDJ) {
                 return new SimpleStringProperty("");
             }
@@ -214,7 +202,7 @@ public class CajaChicaMainController implements Initializable {
         colDescripcion.setCellValueFactory(new PropertyValueFactory<>("descripcion"));
         colMonto.setCellValueFactory(new PropertyValueFactory<>("importeTotal"));
 
-        // Insignias de color para la columna "Situación" (solo estilo visual, no cambia el dato real)
+
         colSituacion.setCellFactory(col -> new TableCell<CajaChicaGasto, String>() {
             @Override
             protected void updateItem(String situacion, boolean empty) {
@@ -234,9 +222,7 @@ public class CajaChicaMainController implements Initializable {
             }
         });
     }
-    // =================================================================================
-    // NUEVO: MÉTODO PARA SINCRONIZAR Y RECALCULAR TOTALES DESPUÉS DE UN CAMBIO
-    // =================================================================================
+
     public void recalcularYActualizarUI() {
         if (periodoIdActual != -1) {
             String sql = "UPDATE caja_chica_periodos SET " +
@@ -253,9 +239,9 @@ public class CajaChicaMainController implements Initializable {
                 e.printStackTrace();
             }
         }
-        cargarDatosPeriodoActivo(); // Refresca toda la interfaz con los nuevos saldos
+        cargarDatosPeriodoActivo();
     }
-    // =================================================================================
+
     public void cargarDatosPeriodoActivo() {
         cargarDatosPeriodo(null);
     }
@@ -269,33 +255,31 @@ public class CajaChicaMainController implements Initializable {
             lblEstado.setText(estado);
             Tema.estado(lblEstado, estado.equals("ABIERTA") ? "exito" : "peligro");
 
-            // 1. Extraer los montos
+
             double fondoFijo = (Double) datos.get("monto_apertura");
             double totalGastado = (Double) datos.get("total_gastado");
             double saldoActual = (Double) datos.get("saldo_actual");
 
-            // 2. Asignar los textos
+
             lblFondoFijo.setText("S/ " + String.format(Locale.US, "%.2f", fondoFijo));
             lblTotalGastado.setText("S/ " + String.format(Locale.US, "%.2f", totalGastado));
             lblSaldoActual.setText("S/ " + String.format(Locale.US, "%.2f", saldoActual));
 
-            // =========================================================
-            // 3. LÓGICA DE COLORES DINÁMICOS Y ESTÁTICOS
-            // =========================================================
-            Tema.estado(lblFondoFijo, "acento"); // Fondo fijo: Siempre Azul
-            Tema.estado(lblTotalGastado, "violeta"); // Gasto Periodo: Siempre Morado
+
+            Tema.estado(lblFondoFijo, "acento");
+            Tema.estado(lblTotalGastado, "violeta");
 
             double porcentajeSaldo = (fondoFijo > 0) ? (saldoActual / fondoFijo) * 100 : 0;
 
-            // El semáforo ahora aplica ÚNICAMENTE al Saldo Disponible
+
             if (porcentajeSaldo > 50) {
-                Tema.estado(lblSaldoActual, "exito"); // Saldo > 50%: Verde
+                Tema.estado(lblSaldoActual, "exito");
             } else if (porcentajeSaldo > 15) {
-                Tema.estado(lblSaldoActual, "advertencia"); // Saldo 15%-50%: Naranja
+                Tema.estado(lblSaldoActual, "advertencia");
             } else {
-                Tema.estado(lblSaldoActual, "peligro"); // Saldo < 15%: Rojo
+                Tema.estado(lblSaldoActual, "peligro");
             }
-            // =========================================================
+
 
             lblResponsable.setText((String) datos.get("responsable"));
             lblDocEncargo.setText((String) datos.get("documento_encargo"));
@@ -307,7 +291,7 @@ public class CajaChicaMainController implements Initializable {
 
             cargarTablaSegunPestañaSeleccionada();
 
-            // Alerta visual de caja en 0
+
             if (estado.equals("ABIERTA") && saldoActual <= 0) {
                 Platform.runLater(() -> {
                     Alert alert = Dialogos.alerta(Alert.AlertType.WARNING);
@@ -321,7 +305,7 @@ public class CajaChicaMainController implements Initializable {
                 });
             }
         } else {
-            // Si no hay periodo cargado
+
             periodoIdActual = -1;
             lblPeriodo.setText("SIN PERIODO");
             lblEstado.setText("CERRADA");
@@ -354,14 +338,7 @@ public class CajaChicaMainController implements Initializable {
         String tabTextUpper = tabText.toUpperCase(Locale.ROOT);
         String indicadorFiltro = "TODOS";
 
-        // ============================================================
-        // FIX: antes se comparaba contra la frase completa de cada pestaña
-        // (ej. "D. GASTOS NOTARIALES"). Al acortar los textos de las pestañas
-        // en el FXML (ej. "D. NOTARIALES") esas comparaciones dejaban de
-        // coincidir y el filtro caía siempre en "TODOS" para D y E.
-        // Ahora se usa el PREFIJO fijo "A.".."F." que nunca cambia,
-        // independiente de cómo se acorte o traduzca el resto del texto.
-        // ============================================================
+
         if (tabTextUpper.startsWith("A.")) indicadorFiltro = "A";
         else if (tabTextUpper.startsWith("B.")) indicadorFiltro = "B";
         else if (tabTextUpper.startsWith("C.")) indicadorFiltro = "C";
@@ -370,11 +347,10 @@ public class CajaChicaMainController implements Initializable {
         else if (tabTextUpper.startsWith("F.")) indicadorFiltro = "F";
         else if (tabTextUpper.contains("DECLARA")) indicadorFiltro = "DJ";
 
-        // La columna cambia de rótulo según si estamos viendo Declaración Jurada (Trabajador) u otro indicador (Proveedor)
+
         colProveedor.setText("DJ".equals(indicadorFiltro) ? TITULO_COL_TRABAJADOR : TITULO_COL_PROVEEDOR);
 
-        // Se guarda el filtro activo: la celda de la columna Proveedor/Trabajador
-        // lo usa para decidir qué mostrar (ver configurarColumnasTabla).
+
         this.filtroActual = indicadorFiltro;
 
         List<CajaChicaGasto> gastos = CajaChicaDAO.obtenerGastosPorPeriodo(periodoIdActual, indicadorFiltro);
@@ -384,12 +360,7 @@ public class CajaChicaMainController implements Initializable {
             lblCantidadGastos.setText(String.valueOf(gastos.size()));
         }
     }
-    // =================================================================================
-    // NUEVO: MÉTODO PARA ABRIR LA CARPETA DONDE SE GUARDAN LOS PDFS
-    // =================================================================================
-    // =================================================================================
-    // MÉTODO PARA ABRIR LA VENTANA INTERNA DEL HISTORIAL DE PDF
-    // =================================================================================
+
     @FXML
     private void abrirCarpetaPDF() {
         try {
@@ -399,7 +370,7 @@ public class CajaChicaMainController implements Initializable {
             Stage stage = new Stage();
             stage.setTitle("Historial de PDFs Generados");
             stage.setScene(Vistas.escena(root));
-            stage.initModality(Modality.APPLICATION_MODAL); // Para que no puedan tocar lo de atrás hasta cerrarla
+            stage.initModality(Modality.APPLICATION_MODAL);
             stage.setResizable(false);
             stage.show();
         } catch (Exception e) {
@@ -407,9 +378,7 @@ public class CajaChicaMainController implements Initializable {
             mostrarAlerta("Error", "No se pudo cargar la ventana del historial: " + e.getMessage(), Alert.AlertType.ERROR);
         }
     }
-    // =================================================================================
-    // =================================================================================
-    // =================================================================================
+
     @FXML
     private void generarReportePDF() {
 
@@ -422,12 +391,10 @@ public class CajaChicaMainController implements Initializable {
             Map<String, Object> datosPeriodo = CajaChicaDAO.obtenerPeriodoPorId(periodoIdActual);
             if (datosPeriodo == null) return;
 
-            // Extraemos el periodo temprano para usarlo en el autocompletado del informe
+
             String periodoTexto = datosPeriodo.get("periodo").toString();
 
-            // =================================================================================
-            // CREACIÓN DE VENTANA EMERGENTE (DIALOG) PARA EDITAR CABECERAS DEL PDF
-            // =================================================================================
+
             Dialog<ButtonType> dialog = Dialogos.dialogo();
             dialog.setTitle("Configurar Cabecera del Documento");
             dialog.setHeaderText("Edite los datos del encabezado antes de generar el PDF:");
@@ -440,7 +407,7 @@ public class CajaChicaMainController implements Initializable {
             grid.setVgap(10);
             grid.setPadding(new javafx.geometry.Insets(20, 20, 10, 10));
 
-            // NUEVOS CAMPOS AÑADIDOS
+
             TextField txtNombreAnio = new TextField("\"Año de la Esperanza y el Fortalecimiento de la Democracia\"");
             txtNombreAnio.setPrefWidth(400);
 
@@ -451,13 +418,13 @@ public class CajaChicaMainController implements Initializable {
             TextField txtAlCargo = new TextField("DIRECTOR GENERAL DE LA EESPPJ");
             TextField txtAsunto = new TextField("RENDICIÓN DOCUMENTADA DE CAJA CHICA");
 
-            // Usar el documento de encargo de la BD por defecto
+
             String docEncargoPredeterminado = datosPeriodo.get("documento_encargo") != null
                     ? datosPeriodo.get("documento_encargo").toString()
                     : "EXP-2026-UDAUBDWDUBEIFYBWIYFEW";
             TextField txtReferencia = new TextField(docEncargoPredeterminado);
 
-            // Añadiendo al grid (ordenados verticalmente)
+
             grid.add(new Label("Nombre del Año:"), 0, 0);
             grid.add(txtNombreAnio, 1, 0);
 
@@ -478,14 +445,12 @@ public class CajaChicaMainController implements Initializable {
 
             dialog.getDialogPane().setContent(grid);
 
-            // Mostrar el diálogo y esperar respuesta
+
             Optional<ButtonType> result = dialog.showAndWait();
 
             if (result.isPresent() && result.get() == btnGenerar) {
 
-                // =================================================================================
-                // INICIO DEL PROCESO DE GENERACIÓN DE PDF
-                // =================================================================================
+
                 List<CajaChicaGasto> todosLosGastos = CajaChicaDAO.obtenerGastosPorPeriodo(periodoIdActual, "TODOS");
 
                 List<FilaReporteCaja> listaNormales = new ArrayList<>();
@@ -596,16 +561,14 @@ public class CajaChicaMainController implements Initializable {
                 parametros.put("P_LOGO_1", getClass().getResourceAsStream("/images/logo_region.png"));
                 parametros.put("P_LOGO_2", getClass().getResourceAsStream("/images/logo_minedu.png"));
 
-                // =========================================================================
-                // INYECCIÓN DE LOS PARÁMETROS OBTENIDOS DE LA VENTANA EDITABLE
-                // =========================================================================
-                parametros.put("P_ANIO_NOMBRE", txtNombreAnio.getText()); // Nombre del año
-                parametros.put("P_NUMERO_INFORME", txtNumInforme.getText().toUpperCase()); // Nro de Informe
+
+                parametros.put("P_ANIO_NOMBRE", txtNombreAnio.getText());
+                parametros.put("P_NUMERO_INFORME", txtNumInforme.getText().toUpperCase());
                 parametros.put("P_AL_NOMBRE", txtAlNombre.getText().toUpperCase());
                 parametros.put("P_AL_CARGO", txtAlCargo.getText().toUpperCase());
                 parametros.put("P_ASUNTO", txtAsunto.getText().toUpperCase());
                 parametros.put("P_REFERENCIA", txtReferencia.getText().toUpperCase());
-                // =========================================================================
+
 
                 parametros.put("P_DE_NOMBRE", datosPeriodo.get("responsable").toString().toUpperCase());
                 parametros.put("P_DE_CARGO", "JEFE DEL ÁREA DE ADMINISTRACIÓN");
@@ -693,9 +656,7 @@ public class CajaChicaMainController implements Initializable {
             mostrarAlerta("Error de JasperReports", "Fallo al generar el PDF:\n" + e.getMessage(), Alert.AlertType.ERROR);
         }
     }
-    // =================================================================================
-    // MÉTODOS PARA EL NUEVO DASHBOARD (ESTADÍSTICAS, GESTIÓN Y CONFIGURACIÓN)
-    // =================================================================================
+
     @FXML
     private void abrirEstadisticas() { abrirPanelDashboard(0); }
 
@@ -711,7 +672,7 @@ public class CajaChicaMainController implements Initializable {
             javafx.scene.Parent root = loader.load();
 
             CajaChicaDashboardController controller = loader.getController();
-            // Le pasamos el rootPane principal para que la pestaña de Configuración pueda cambiarle el color
+
             controller.setMainRootPane(this.rootPane);
             controller.seleccionarPestana(pestanaIndex);
 
@@ -725,20 +686,20 @@ public class CajaChicaMainController implements Initializable {
             mostrarAlerta("Error", "No se pudo cargar el panel de control: " + e.getMessage(), Alert.AlertType.ERROR);
         }
     }
-    /**
-     * Define el orden fijo (A -> F) en el que deben aparecer las tablas de
-     * indicadores en el PDF. Se usa para ordenar listaNormales antes de
-     * crear el datasource y así evitar que JasperReports genere una tabla
-     * duplicada cuando las filas de un mismo indicador no están contiguas.
-     */
+
+
+
+
+
+
     private int ordenIndicador(String tituloIndicador) {
         if (tituloIndicador == null) return 99;
-        if (tituloIndicador.startsWith("COMBUSTIBLE")) return 1;          // A
-        if (tituloIndicador.startsWith("ALIMENTOS")) return 2;            // B
-        if (tituloIndicador.startsWith("BIENES CORRIENTES")) return 3;    // C
-        if (tituloIndicador.startsWith("GASTOS NOTARIALES")) return 4;    // D
-        if (tituloIndicador.startsWith("SERVICIOS DE MENSAJERIA")) return 5; // E
-        if (tituloIndicador.startsWith("OTROS SERVICIOS")) return 6;      // F
+        if (tituloIndicador.startsWith("COMBUSTIBLE")) return 1;
+        if (tituloIndicador.startsWith("ALIMENTOS")) return 2;
+        if (tituloIndicador.startsWith("BIENES CORRIENTES")) return 3;
+        if (tituloIndicador.startsWith("GASTOS NOTARIALES")) return 4;
+        if (tituloIndicador.startsWith("SERVICIOS DE MENSAJERIA")) return 5;
+        if (tituloIndicador.startsWith("OTROS SERVICIOS")) return 6;
         return 99;
     }
 
@@ -782,9 +743,7 @@ public class CajaChicaMainController implements Initializable {
         return resultado.toUpperCase();
     }
 
-    // =================================================================================
-    // MÉTODOS PARA SEPARAR NOMBRES/APELLIDOS, OBTENER DNI Y CONVERSIÓN A LETRAS
-    // =================================================================================
+
     private String[] separarNombresYApellidos(String nombreCompleto) {
         if (nombreCompleto == null || nombreCompleto.trim().isEmpty()) return new String[]{"", ""};
         String[] partes = nombreCompleto.trim().split("\\s+");
@@ -962,7 +921,7 @@ public class CajaChicaMainController implements Initializable {
 
     @FXML
     private void abrirVentanaReposicion() {
-        // Usando la variable exacta "periodoIdActual" y verificando si es -1
+
         if (periodoIdActual == -1) {
             mostrarAlerta("Advertencia", "Debe seleccionar o aperturar un periodo primero.", Alert.AlertType.WARNING);
             return;
@@ -1142,24 +1101,13 @@ public class CajaChicaMainController implements Initializable {
         }
 
     }
-    // =================================================================================
-    // GENERACIÓN DE REPORTE EXCEL DIRECTO DE LA BD
-    // =================================================================================
-// =================================================================================
-    // GENERACIÓN DE REPORTE EXCEL (COMPLETO CON NATURALEZA Y DATOS DE PERSONAL)
-    // =================================================================================
-// =================================================================================
-    // GENERACIÓN DE REPORTE EXCEL (COMPLETO CON NATURALEZA Y DATOS DE PERSONAL)
-    // =================================================================================
-// =================================================================================
-    // GENERACIÓN DE REPORTE EXCEL (COMPLETO CON NATURALEZA Y DATOS DE PERSONAL)
-    // =================================================================================
+
     @FXML
     private void generarReporteExcel() {
         try {
             org.apache.poi.xssf.usermodel.XSSFWorkbook workbook = new org.apache.poi.xssf.usermodel.XSSFWorkbook();
 
-            // --- FUENTES (TODO EN Bahnschrift Condensed) ---
+
             String tipoLetra = "Bahnschrift Condensed";
 
             org.apache.poi.ss.usermodel.Font fontGeneral = workbook.createFont();
@@ -1179,7 +1127,7 @@ public class CajaChicaMainController implements Initializable {
             fontNegrita.setFontName(tipoLetra);
             fontNegrita.setBold(true);
 
-            // --- ESTILOS VISUALES GENERALES ---
+
             org.apache.poi.ss.usermodel.CellStyle estiloTitulo = workbook.createCellStyle();
             estiloTitulo.setFillForegroundColor(org.apache.poi.ss.usermodel.IndexedColors.DARK_BLUE.getIndex());
             estiloTitulo.setFillPattern(org.apache.poi.ss.usermodel.FillPatternType.SOLID_FOREGROUND);
@@ -1188,7 +1136,7 @@ public class CajaChicaMainController implements Initializable {
             estiloTitulo.setFont(fontTitulo);
             estiloTitulo.setWrapText(true);
 
-            // Estilo para las cabeceras de tablas (Gris claro - menos colorido)
+
             org.apache.poi.ss.usermodel.CellStyle estiloCabecera = workbook.createCellStyle();
             estiloCabecera.setFillForegroundColor(org.apache.poi.ss.usermodel.IndexedColors.GREY_25_PERCENT.getIndex());
             estiloCabecera.setFillPattern(org.apache.poi.ss.usermodel.FillPatternType.SOLID_FOREGROUND);
@@ -1201,7 +1149,7 @@ public class CajaChicaMainController implements Initializable {
             estiloCabecera.setBorderRight(org.apache.poi.ss.usermodel.BorderStyle.THIN);
             estiloCabecera.setWrapText(true);
 
-            // Estilo para los datos de la tabla
+
             org.apache.poi.ss.usermodel.CellStyle estiloCelda = workbook.createCellStyle();
             estiloCelda.setFont(fontGeneral);
             estiloCelda.setBorderBottom(org.apache.poi.ss.usermodel.BorderStyle.THIN);
@@ -1217,7 +1165,7 @@ public class CajaChicaMainController implements Initializable {
             estiloMoneda.cloneStyleFrom(estiloCelda);
             estiloMoneda.setDataFormat(format.getFormat("#,##0.00"));
 
-            // --- ESTILOS PARA RESUMEN FINANCIERO (COLORES ESPECÍFICOS) ---
+
             org.apache.poi.ss.usermodel.CellStyle estiloFondoFijo = workbook.createCellStyle();
             estiloFondoFijo.setFillForegroundColor(org.apache.poi.ss.usermodel.IndexedColors.PALE_BLUE.getIndex());
             estiloFondoFijo.setFillPattern(org.apache.poi.ss.usermodel.FillPatternType.SOLID_FOREGROUND);
@@ -1266,7 +1214,7 @@ public class CajaChicaMainController implements Initializable {
             estiloSaldoMoneda.cloneStyleFrom(estiloSaldo);
             estiloSaldoMoneda.setDataFormat(format.getFormat("\"S/\" #,##0.00"));
 
-            // Estilos para totales al pie de tabla
+
             org.apache.poi.ss.usermodel.CellStyle estiloTotalesL = workbook.createCellStyle();
             estiloTotalesL.cloneStyleFrom(estiloCelda);
             estiloTotalesL.setFont(fontNegrita);
@@ -1277,7 +1225,7 @@ public class CajaChicaMainController implements Initializable {
             estiloTotalesV.setDataFormat(format.getFormat("#,##0.00"));
             estiloTotalesV.setAlignment(org.apache.poi.ss.usermodel.HorizontalAlignment.RIGHT);
 
-            // 2. Extraer TODOS los periodos
+
             String sqlPeriodos = "SELECT id, periodo, responsable, monto_apertura, total_gastado, saldo_actual, fecha_emision, documento_encargo FROM caja_chica_periodos ORDER BY id ASC";
 
             try (java.sql.Connection conn = DatabaseManager.getConnection();
@@ -1304,7 +1252,7 @@ public class CajaChicaMainController implements Initializable {
                     org.apache.poi.ss.usermodel.Sheet sheet = workbook.createSheet(nombreHoja);
                     int rowNum = 0;
 
-                    // Título Principal
+
                     org.apache.poi.ss.usermodel.Row rowT = sheet.createRow(rowNum++);
                     rowT.setHeightInPoints(25);
                     org.apache.poi.ss.usermodel.Cell cellT = rowT.createCell(0);
@@ -1315,7 +1263,7 @@ public class CajaChicaMainController implements Initializable {
                     org.apache.poi.ss.usermodel.CellStyle estiloNegritaDato = workbook.createCellStyle();
                     estiloNegritaDato.setFont(fontNegrita);
 
-                    // Datos generales
+
                     org.apache.poi.ss.usermodel.Row rowR = sheet.createRow(rowNum++);
                     rowR.createCell(0).setCellValue("RESPONSABLE:"); rowR.getCell(0).setCellStyle(estiloNegritaDato);
                     org.apache.poi.ss.usermodel.Cell cResp = rowR.createCell(1); cResp.setCellValue(responsable != null ? responsable : "-"); cResp.setCellStyle(workbook.createCellStyle()); cResp.getCellStyle().setFont(fontGeneral);
@@ -1328,31 +1276,29 @@ public class CajaChicaMainController implements Initializable {
                     rowDE.createCell(0).setCellValue("DOC. ENCARGO:"); rowDE.getCell(0).setCellStyle(estiloNegritaDato);
                     org.apache.poi.ss.usermodel.Cell cEnc = rowDE.createCell(1); cEnc.setCellValue(docEncargo != null ? docEncargo : "-"); cEnc.setCellStyle(workbook.createCellStyle()); cEnc.getCellStyle().setFont(fontGeneral);
 
-                    rowNum++; // Fila vacía
+                    rowNum++;
 
-                    // =====================================================================
-                    // BLOQUE RESUMEN FINANCIERO (CON SEPARACIONES DE 1 CASILLA)
-                    // =====================================================================
+
                     org.apache.poi.ss.usermodel.Row rowFondo = sheet.createRow(rowNum++);
                     rowFondo.setHeightInPoints(30);
 
-                    // 1. Fondo Fijo (Celdas 0 y 1)
+
                     org.apache.poi.ss.usermodel.Cell cFF_L = rowFondo.createCell(0); cFF_L.setCellValue("FONDO FIJO:"); cFF_L.setCellStyle(estiloFondoFijo);
                     org.apache.poi.ss.usermodel.Cell cFF_V = rowFondo.createCell(1); cFF_V.setCellValue(fondoFijo); cFF_V.setCellStyle(estiloFondoFijoMoneda);
-                    // Celda 2: ESPACIO VACÍO
 
-                    // 2. Gasto Periodo (Celdas 3 y 4)
+
+
                     org.apache.poi.ss.usermodel.Cell cGP_L = rowFondo.createCell(3); cGP_L.setCellValue("GASTO PERIODO:"); cGP_L.setCellStyle(estiloGasto);
                     org.apache.poi.ss.usermodel.Cell cGP_V = rowFondo.createCell(4); cGP_V.setCellValue(gastoPeriodo); cGP_V.setCellStyle(estiloGastoMoneda);
-                    // Celda 5: ESPACIO VACÍO
 
-                    // 3. Saldo Disponible (Celdas 6 y 7)
+
+
                     org.apache.poi.ss.usermodel.Cell cSD_L = rowFondo.createCell(6); cSD_L.setCellValue("SALDO\nDISPONIBLE:"); cSD_L.setCellStyle(estiloSaldo);
                     org.apache.poi.ss.usermodel.Cell cSD_V = rowFondo.createCell(7); cSD_V.setCellValue(saldoActual); cSD_V.setCellStyle(estiloSaldoMoneda);
 
-                    rowNum++; // Fila vacía antes de las tablas
+                    rowNum++;
 
-                    // 3. Extraer Gastos
+
                     String sqlGastos = "SELECT g.indicador, g.fecha_registro, g.fecha_emision, g.tipo_comprobante, g.naturaleza_comprobante, g.numero_comprobante, " +
                             "g.descripcion, g.op_gravada, g.igv, g.importe_total, g.situacion, g.es_declaracion_jurada, " +
                             "g.dj_dni, g.dj_nombres, p.ruc, p.senores " +
@@ -1372,7 +1318,7 @@ public class CajaChicaMainController implements Initializable {
                                 String ind = rsG.getString("indicador");
 
                                 if (!ind.equals(indicadorActual)) {
-                                    // Poner totales de la tabla anterior
+
                                     if (!indicadorActual.isEmpty()) {
                                         org.apache.poi.ss.usermodel.Row rowTot = sheet.createRow(rowNum++);
                                         org.apache.poi.ss.usermodel.Cell cellTotL = rowTot.createCell(10);
@@ -1380,7 +1326,7 @@ public class CajaChicaMainController implements Initializable {
 
                                         org.apache.poi.ss.usermodel.Cell cellTotV = rowTot.createCell(11);
                                         cellTotV.setCellValue(totalIndicador); cellTotV.setCellStyle(estiloTotalesV);
-                                        rowNum++; // Fila vacía entre secciones
+                                        rowNum++;
                                     }
 
                                     indicadorActual = ind;
@@ -1389,7 +1335,7 @@ public class CajaChicaMainController implements Initializable {
                                     String tituloInd = ind.equals("DJ") ? "DECLARACIÓN JURADA" : getTituloIndicador(ind);
                                     if (tituloInd == null) tituloInd = "OTROS GASTOS";
 
-                                    // Cabecera de la Sección
+
                                     org.apache.poi.ss.usermodel.Row rowInd = sheet.createRow(rowNum++);
                                     for (int colComb = 0; colComb <= 11; colComb++) {
                                         org.apache.poi.ss.usermodel.Cell cAux = rowInd.createCell(colComb);
@@ -1398,7 +1344,7 @@ public class CajaChicaMainController implements Initializable {
                                     }
                                     sheet.addMergedRegion(new org.apache.poi.ss.util.CellRangeAddress(rowNum - 1, rowNum - 1, 0, 11));
 
-                                    // Columnas
+
                                     org.apache.poi.ss.usermodel.Row rowCab = sheet.createRow(rowNum++);
                                     for (int i = 0; i < cabeceras.length; i++) {
                                         org.apache.poi.ss.usermodel.Cell c = rowCab.createCell(i);
@@ -1459,7 +1405,7 @@ public class CajaChicaMainController implements Initializable {
                                 totalIndicador += totalG;
                             }
 
-                            // Total de la última tabla procesada
+
                             if (!indicadorActual.isEmpty()) {
                                 org.apache.poi.ss.usermodel.Row rowTot = sheet.createRow(rowNum++);
                                 org.apache.poi.ss.usermodel.Cell cellTotL = rowTot.createCell(10);
@@ -1471,19 +1417,19 @@ public class CajaChicaMainController implements Initializable {
                         }
                     }
 
-                    // --- AJUSTE ESTÉTICO Y FIJO DE COLUMNAS (Para trabajar con Wrap Text) ---
-                    sheet.setColumnWidth(0, 12 * 256); // SITUACIÓN (Fondo Fijo Label)
-                    sheet.setColumnWidth(1, 12 * 256); // F. REGISTRO (Fondo Fijo Valor)
-                    sheet.setColumnWidth(2,  4 * 256); // F. EMISIÓN (Espacio vacío, columna más angosta)
-                    sheet.setColumnWidth(3, 16 * 256); // TIPO COMP. (Gasto Periodo Label)
-                    sheet.setColumnWidth(4, 15 * 256); // NATURALEZA (Gasto Periodo Valor)
-                    sheet.setColumnWidth(5,  4 * 256); // NRO COMP. (Espacio vacío, columna más angosta)
-                    sheet.setColumnWidth(6, 12 * 256); // RUC/DNI (Saldo Disponible Label)
-                    sheet.setColumnWidth(7, 24 * 256); // PROVEEDOR/TRABAJADOR (Saldo Disponible Valor)
-                    sheet.setColumnWidth(8, 35 * 256); // DESCRIPCIÓN
-                    sheet.setColumnWidth(9, 11 * 256); // OP. GRAV
-                    sheet.setColumnWidth(10, 11 * 256); // IGV
-                    sheet.setColumnWidth(11, 13 * 256); // TOTAL
+
+                    sheet.setColumnWidth(0, 12 * 256);
+                    sheet.setColumnWidth(1, 12 * 256);
+                    sheet.setColumnWidth(2,  4 * 256);
+                    sheet.setColumnWidth(3, 16 * 256);
+                    sheet.setColumnWidth(4, 15 * 256);
+                    sheet.setColumnWidth(5,  4 * 256);
+                    sheet.setColumnWidth(6, 12 * 256);
+                    sheet.setColumnWidth(7, 24 * 256);
+                    sheet.setColumnWidth(8, 35 * 256);
+                    sheet.setColumnWidth(9, 11 * 256);
+                    sheet.setColumnWidth(10, 11 * 256);
+                    sheet.setColumnWidth(11, 13 * 256);
                 }
 
                 if (!hayPeriodos) {
@@ -1512,8 +1458,7 @@ public class CajaChicaMainController implements Initializable {
             mostrarAlerta("Error", "Ocurrió un error al generar el archivo Excel: " + e.getMessage(), javafx.scene.control.Alert.AlertType.ERROR);
         }
     }
-    // =================================================================================
-    // DTO Exclusivo para la tabla de Excel
+
     public static class FilaExcelDTO {
         private String indicador;
         private String fechaRegistro;

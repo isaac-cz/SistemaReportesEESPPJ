@@ -36,13 +36,13 @@ public class CajaChicaReposicionController implements Initializable {
     private CajaChicaMainController mainController;
     private int periodoId;
 
-    // Indica si ya existe una reposición para este período
+
     private boolean modoEdicion = false;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-        // Tipos de pago disponibles
+
         cmbTipoPago.setItems(FXCollections.observableArrayList(
                 "Cheque",
                 "Transferencia",
@@ -51,16 +51,16 @@ public class CajaChicaReposicionController implements Initializable {
                 "Otro"
         ));
 
-        // Fecha actual por defecto
+
         dateFechaReposicion.setValue(LocalDate.now());
 
-        // Evento cuando cambia el tipo de pago
+
         cmbTipoPago.setOnAction(event -> actualizarCamposSegunTipoPago());
 
-        // Estado inicial
+
         actualizarCamposSegunTipoPago();
 
-        // Validación básica del monto
+
         txtMonto.textProperty().addListener((observable, oldValue, newValue) -> {
 
             if (!newValue.matches("\\d*(\\.\\d*)?")) {
@@ -69,17 +69,13 @@ public class CajaChicaReposicionController implements Initializable {
         });
     }
 
-    // =========================================================================
-    // RECIBIR CONTROLADOR PRINCIPAL
-    // =========================================================================
+
 
     public void setMainController(CajaChicaMainController mainController) {
         this.mainController = mainController;
     }
 
-    // =========================================================================
-    // CARGAR DATOS DEL PERÍODO
-    // =========================================================================
+
 
     public void cargarDatosPeriodo(int id, String periodoStr) {
 
@@ -87,18 +83,16 @@ public class CajaChicaReposicionController implements Initializable {
 
         txtPeriodo.setText(periodoStr);
 
-        // Limpiar formulario
+
         limpiarFormulario();
 
-        // Buscar si ya existe una reposición
+
         String[] reposicionExistente =
                 CajaChicaDAO.obtenerReposicionPorPeriodo(id);
 
         if (reposicionExistente != null) {
 
-            // ================================================================
-            // MODO EDICIÓN
-            // ================================================================
+
 
             modoEdicion = true;
 
@@ -150,14 +144,12 @@ public class CajaChicaReposicionController implements Initializable {
                             : ""
             );
 
-            // Cambiar botón
+
             btnGuardar.setText("Actualizar Reposición");
 
         } else {
 
-            // ================================================================
-            // MODO NUEVO
-            // ================================================================
+
 
             modoEdicion = false;
 
@@ -167,9 +159,7 @@ public class CajaChicaReposicionController implements Initializable {
         actualizarCamposSegunTipoPago();
     }
 
-    // =========================================================================
-    // CAMBIAR CAMPOS SEGÚN TIPO DE PAGO
-    // =========================================================================
+
 
     private void actualizarCamposSegunTipoPago() {
 
@@ -247,16 +237,12 @@ public class CajaChicaReposicionController implements Initializable {
         }
     }
 
-    // =========================================================================
-    // GUARDAR / ACTUALIZAR
-    // =========================================================================
+
 
     @FXML
     private void guardarReposicion() {
 
-        // ================================================================
-        // 1. VALIDAR PERÍODO
-        // ================================================================
+
 
         if (periodoId <= 0) {
 
@@ -268,9 +254,7 @@ public class CajaChicaReposicionController implements Initializable {
             return;
         }
 
-        // ================================================================
-        // 2. VALIDAR TIPO DE PAGO
-        // ================================================================
+
 
         String tipoPago = cmbTipoPago.getValue();
 
@@ -286,9 +270,7 @@ public class CajaChicaReposicionController implements Initializable {
             return;
         }
 
-        // ================================================================
-        // 3. VALIDAR CHEQUE DE RENDICIÓN
-        // ================================================================
+
 
         String chequeRendicion =
                 txtChequeRendicion.getText() != null
@@ -307,9 +289,7 @@ public class CajaChicaReposicionController implements Initializable {
             return;
         }
 
-        // ================================================================
-        // 4. VALIDAR NÚMERO DE OPERACIÓN
-        // ================================================================
+
 
         String numOperacion =
                 txtNumeroOperacion.getText() != null
@@ -328,9 +308,7 @@ public class CajaChicaReposicionController implements Initializable {
             return;
         }
 
-        // ================================================================
-        // 5. VALIDAR FECHA
-        // ================================================================
+
 
         if (dateFechaReposicion.getValue() == null) {
 
@@ -344,9 +322,7 @@ public class CajaChicaReposicionController implements Initializable {
             return;
         }
 
-        // ================================================================
-        // 6. VALIDAR MONTO
-        // ================================================================
+
 
         String montoTexto =
                 txtMonto.getText() != null
@@ -395,9 +371,7 @@ public class CajaChicaReposicionController implements Initializable {
             return;
         }
 
-        // ================================================================
-        // 7. OBTENER RESTO DE DATOS
-        // ================================================================
+
 
         String numComprobante =
                 txtNumeroComprobante.getText() != null
@@ -412,9 +386,7 @@ public class CajaChicaReposicionController implements Initializable {
                         ? txtObservaciones.getText().trim()
                         : "";
 
-        // ================================================================
-        // 8. CONFIRMACIÓN
-        // ================================================================
+
 
         String accion = modoEdicion
                 ? "actualizar"
@@ -455,9 +427,7 @@ public class CajaChicaReposicionController implements Initializable {
             return;
         }
 
-        // ================================================================
-        // 9. GUARDAR O ACTUALIZAR EN LA BD
-        // ================================================================
+
 
         boolean exito = CajaChicaDAO.guardarReposicion(
                 periodoId,
@@ -492,12 +462,12 @@ public class CajaChicaReposicionController implements Initializable {
 
             info.showAndWait();
 
-            // Cambiar el estado a edición después de guardar
+
             modoEdicion = true;
 
             btnGuardar.setText("Actualizar Reposición");
 
-            // Cerrar formulario
+
             cancelar();
 
         } else {
@@ -510,9 +480,7 @@ public class CajaChicaReposicionController implements Initializable {
         }
     }
 
-    // =========================================================================
-    // LIMPIAR FORMULARIO
-    // =========================================================================
+
 
     private void limpiarFormulario() {
 
@@ -531,9 +499,7 @@ public class CajaChicaReposicionController implements Initializable {
         txtObservaciones.clear();
     }
 
-    // =========================================================================
-    // CANCELAR
-    // =========================================================================
+
 
     @FXML
     private void cancelar() {
@@ -547,9 +513,7 @@ public class CajaChicaReposicionController implements Initializable {
         }
     }
 
-    // =========================================================================
-    // ALERTA
-    // =========================================================================
+
 
     private void mostrarAlerta(
             String titulo,

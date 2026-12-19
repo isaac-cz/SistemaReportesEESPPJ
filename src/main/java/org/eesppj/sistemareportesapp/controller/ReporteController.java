@@ -54,7 +54,7 @@ public class ReporteController implements Initializable, VistaModulo {
 
     @FXML private VBox rootPane;
 
-    // 1. CAMBIADO: De Label a TextField
+
     @FXML private TextField txtNroReporteSiguiente;
 
     @FXML private TextField txtDni, txtEntregarA, txtCentroCosto, txtJustificacion;
@@ -104,7 +104,7 @@ public class ReporteController implements Initializable, VistaModulo {
             for (FilaReporte fila : listaFilas) {
                 fila.documentoFuenteProperty().set(texto);
             }
-            // Actualización por propiedades; no recrear celdas mientras se confirma.
+
         });
 
         configurarColumnasTabla();
@@ -195,7 +195,7 @@ public class ReporteController implements Initializable, VistaModulo {
 
         recalcularNumeracion();
 
-        // 2. BLOQUEO: Desactivar la caja de texto al editar para evitar conflictos
+
         if (txtNroReporteSiguiente != null) {
             txtNroReporteSiguiente.setText(String.format("%04d", reporteId));
             txtNroReporteSiguiente.setDisable(true);
@@ -337,7 +337,7 @@ public class ReporteController implements Initializable, VistaModulo {
             fila.cantidadDespachadaProperty().set(nuevaCantidad);
 
             recalcularTotal(fila);
-            // Actualización por propiedades; no recrear celdas mientras se confirma.
+
         });
 
         colCantDespachada.setCellValueFactory(cellData -> cellData.getValue().cantidadDespachadaProperty());
@@ -345,7 +345,7 @@ public class ReporteController implements Initializable, VistaModulo {
         colCantDespachada.setOnEditCommit(event -> {
             event.getRowValue().cantidadDespachadaProperty().set(event.getNewValue());
             recalcularTotal(event.getRowValue());
-            // Actualización por propiedades; no recrear celdas mientras se confirma.
+
         });
 
         colMarca.setCellValueFactory(cellData -> cellData.getValue().marcaProperty());
@@ -466,18 +466,18 @@ public class ReporteController implements Initializable, VistaModulo {
             return;
         }
 
-        // --- VALIDACIÓN DE CANTIDAD SOLICITADA ---
+
         List<String> articulosSinCantidad = new ArrayList<>();
 
         for (FilaReporte fila : filasCompletas) {
             String cant = fila.cantidadSolicitadaProperty().get();
             String nombreArticulo = fila.getArticulo().getDescripcion();
 
-            // Extraemos la marca
+
             String marca = fila.marcaProperty().get();
             String detalleArticulo = nombreArticulo + (marca != null && !marca.trim().isEmpty() ? " - " + marca.trim() : "");
 
-            // Verificamos si está vacío o si es menor o igual a cero
+
             if (cant == null || cant.trim().isEmpty()) {
                 articulosSinCantidad.add("• " + detalleArticulo);
             } else {
@@ -488,18 +488,18 @@ public class ReporteController implements Initializable, VistaModulo {
             }
         }
 
-        // Si la lista de errores no está vacía, mostramos todos los artículos juntos y detenemos la generación
+
         if (!articulosSinCantidad.isEmpty()) {
             String mensaje = "Falta ingresar una cantidad válida para los siguientes artículos:\n\n"
                     + String.join("\n", articulosSinCantidad);
             mostrarAlerta("Validación", mensaje, Alert.AlertType.WARNING);
             return;
         }
-        // ---------------------------------------------------------
+
 
         boolean esEdicion = reporteEnEdicionId != null;
 
-        // 1. CONSOLIDAR DESTINATARIOS (Principal + Múltiples) sin duplicados
+
         List<Personal> destinatariosFinales = new ArrayList<>();
         Personal principal = new Personal();
         principal.setNombresApellidos(org.eesppj.sistemareportesapp.util.ValidacionDatos.texto(txtEntregarA.getText()));
@@ -515,7 +515,7 @@ public class ReporteController implements Initializable, VistaModulo {
         }
         int cantidadPecosas = destinatariosFinales.size();
 
-        // 2. VALIDACIÓN DE STOCK GLOBAL
+
         List<String> erroresStock = new ArrayList<>();
         Map<Integer, Double> cantidadesYaDescontadas = new HashMap<>();
 
@@ -549,7 +549,7 @@ public class ReporteController implements Initializable, VistaModulo {
             return;
         }
 
-        // 3. CONFIRMACIÓN Y BUCLE DE GENERACIÓN
+
         Alert confirmacion = Dialogos.alerta(Alert.AlertType.CONFIRMATION);
         confirmacion.setTitle(esEdicion ? "Confirmar Edición" : "Confirmar Generación Lote");
         confirmacion.setHeaderText(esEdicion ? "Actualizar PECOSA N° " + String.format("%04d", nroReporteManual) : "Se generarán " + cantidadPecosas + " PECOSAS a partir de la N° " + String.format("%04d", nroReporteManual));
@@ -564,17 +564,17 @@ public class ReporteController implements Initializable, VistaModulo {
         File ultimoPdf = null;
         List<ResultadoPecosas.Pecosa> generadas = new ArrayList<>();
 
-        // CAMBIO AQUÍ: Usamos un for clásico para saber quién es el primero (i == 0)
+
         for (int i = 0; i < destinatariosFinales.size(); i++) {
             Personal p = destinatariosFinales.get(i);
 
-            // LÓGICA CORREGIDA PARA EL DESTINO
+
             String destPersona;
             if (i == 0 && !destinoUI.isEmpty()) {
-                // El primer destinatario (el de la pantalla) respeta lo que se seleccionó en el ComboBox
+
                 destPersona = destinoUI;
             } else {
-                // Los destinatarios adicionales usan su propio Centro de Costo (o su nombre si no tienen)
+
                 destPersona = (p.getCentroCostoOficina() != null && !p.getCentroCostoOficina().trim().isEmpty())
                         ? p.getCentroCostoOficina()
                         : p.getNombresApellidos();
@@ -615,7 +615,7 @@ public class ReporteController implements Initializable, VistaModulo {
                 + plantilla.getPageHeader().getHeight()
                 + plantilla.getColumnHeader().getHeight();
 
-        // Conserva el espacio original: 15 filas de 18 puntos.
+
         int limiteTabla = Math.min(
                 inicioTabla + 15 * altoFila,
                 plantilla.getPageHeight() - plantilla.getBottomMargin()
@@ -625,7 +625,7 @@ public class ReporteController implements Initializable, VistaModulo {
         for (JRPrintPage pagina : impresion.getPages()) {
             int siguienteFila = inicioTabla;
 
-            // Obtiene dónde termina realmente el contenido de esta página.
+
             for (JRPrintElement elemento : pagina.getElements()) {
                 if (elemento.getOrigin() != null
                         && elemento.getOrigin().getBandTypeValue()
@@ -638,7 +638,7 @@ public class ReporteController implements Initializable, VistaModulo {
                 }
             }
 
-            // Completa únicamente el espacio libre con filas enteras.
+
             while (siguienteFila + altoFila <= limiteTabla) {
                 for (JRElement columna : detalle.getElements()) {
                     if (!(columna instanceof JRTextField)) {
@@ -670,13 +670,13 @@ public class ReporteController implements Initializable, VistaModulo {
 
     private File generarPdf(int nroPecosa, String entregarA, String centro, String destino, String just, String fecha, List<FilaReporte> filas, boolean esEdicion) {
         try {
-            // 1. Restauramos todas las rutas de búsqueda que tenías originalmente
+
             InputStream reporteStream = getClass().getResourceAsStream("/org/eesppj/sistemareportesapp/pecosa_horizontal.jrxml");
             if (reporteStream == null) reporteStream = getClass().getResourceAsStream("/pecosa_horizontal.jrxml");
             if (reporteStream == null) reporteStream = getClass().getResourceAsStream("/org/eesppj/sistemareportesapp/pedido_salida.jrxml");
             if (reporteStream == null) reporteStream = getClass().getResourceAsStream("/pedido_salida.jrxml");
 
-            // 2. Seguro de vida para evitar el error "spec is null"
+
             if (reporteStream == null) {
                 System.err.println("CRÍTICO: No se encontró el diseño del PDF (pedido_salida.jrxml) en la carpeta resources.");
                 return null;
@@ -685,7 +685,7 @@ public class ReporteController implements Initializable, VistaModulo {
             JasperReport jasperReport = JasperCompileManager.compileReport(reporteStream);
             Map<String, Object> parametros = new HashMap<>();
 
-            // Búsqueda del logo
+
             try {
                 InputStream imgStream = getClass().getResourceAsStream("/org/eesppj/sistemareportesapp/images/logo_eesppj.png");
                 if (imgStream == null) imgStream = getClass().getResourceAsStream("/images/logo_eesppj.png");
@@ -700,7 +700,7 @@ public class ReporteController implements Initializable, VistaModulo {
             parametros.put("destino", destino);
             parametros.put("justificacion", just);
             String[] pf = fecha.split("-");
-            parametros.put("fecha", pf[2] + "-" + pf[1] + "-" + pf[0]); // Formato DD-MM-YYYY
+            parametros.put("fecha", pf[2] + "-" + pf[1] + "-" + pf[0]);
             parametros.put("lugar", "EESPPJ");
             parametros.put("numeroPecosa", String.format("%04d", nroPecosa));
 

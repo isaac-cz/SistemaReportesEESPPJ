@@ -2,10 +2,10 @@ package org.eesppj.sistemareportesapp.model;
 
 import java.util.List;
 
-/**
- * Contenedor de la cabecera + detalle de un Pedido-Comprobante de Salida (PECOSA)
- * ya guardado, usado para precargar la pantalla de generación en modo edición.
- */
+
+
+
+
 public class ReporteData {
     public int id;
     public String entregarA;

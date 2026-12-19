@@ -7,7 +7,7 @@ import java.sql.*;
 import java.time.LocalDate;
 import java.util.*;
 
-/** Persistencia exclusiva del módulo. Los catálogos existentes se consultan sin modificarlos. */
+
 public final class EncargosDAO {
     public static final List<String> COMPROBANTES = List.of("Factura", "Boleta de Venta", "Recibo por Honorarios", "Ticket autorizado");
     public EncargosDAO() throws SQLException { org.eesppj.sistemareportesapp.db.FinanzasSchema.inicializar(); EncargosSchema.inicializar(); }
@@ -26,7 +26,7 @@ public final class EncargosDAO {
             return lista;
         }
     }
-    /** Solo completa el nuevo dato opcional; conserva todos los campos originales. */
+
     public void actualizarOficina(int id, String oficina) throws SQLException {
         texto(oficina,"Oficina",150,false);
         escribir(c -> {
@@ -74,7 +74,7 @@ public final class EncargosDAO {
             catch(SQLException | RuntimeException e) { c.rollback(); throw e; }
         }
     }
-    /** Todas las hojas del Excel se obtienen con la misma lectura de la base de datos. */
+
     public List<EncargoRendicion> rendiciones() throws SQLException {
         try(Connection c=EncargosSchema.conexion()) {
             c.setAutoCommit(false);
@@ -89,7 +89,7 @@ public final class EncargosDAO {
             }catch(SQLException|RuntimeException e){c.rollback();throw e;}
         }
     }
-    /** El nombre, DNI, cargo y oficina siempre se leen del personal elegido en la BD. */
+
     public long guardarEncargo(long id, int personalId, String actividad, LocalDate fecha,
             long recibido, LocalDate rendicion, String documento) throws SQLException {
         texto(actividad,"Actividad / evento",250,true); texto(documento,"Documento de encargo",150,false);
@@ -98,7 +98,7 @@ public final class EncargosDAO {
         return escribir(c -> {
             if(id!=0) {
                 EncargoInterno anterior = obtener(c,id); exigirAbierto(anterior);
-                // La identidad histórica del responsable se conserva si no se cambia la selección.
+
                 if(anterior.personalId()==personalId) {
                     actualizar(c,id,personalId,anterior.responsable(),anterior.dni(),anterior.cargo(),anterior.oficina(),actividad,fecha,recibido,rendicion,documento);
                     return id;

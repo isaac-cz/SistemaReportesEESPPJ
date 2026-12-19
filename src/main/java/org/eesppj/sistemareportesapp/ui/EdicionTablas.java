@@ -12,7 +12,7 @@ import java.util.Locale;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 
-/** Edición de interfaz con commit único, identidad de fila y cancelación explícita. */
+
 public final class EdicionTablas {
     private static final String EDITOR = "eesppj.editorActivo";
     private EdicionTablas() { }
@@ -72,8 +72,7 @@ public final class EdicionTablas {
             activa = false; cerrarSugerencias(); desregistrar();
             int indice = getTableView().getItems().indexOf(filaEditada);
             if (indice < 0) { cancelEdit(); return; }
-            // JavaFX puede cancelar la celda antes del listener de pérdida de foco.
-            // Emitir por la fila capturada evita perder el cambio o escribir en otra fila.
+
             TablePosition<S, V> posicion = new TablePosition<>(getTableView(), indice, getTableColumn());
             TableColumn.CellEditEvent<S, V> evento = new TableColumn.CellEditEvent<>(
                     getTableView(), posicion, TableColumn.editCommitEvent(), valor);
@@ -131,7 +130,7 @@ public final class EdicionTablas {
             if (!activa) return;
             try { guardar(Double.parseDouble(editor.getText().replace(",", "."))); }
             catch (NumberFormatException error) {
-                // Mismo criterio anterior: el texto no numérico conserva el valor previo.
+
                 guardar(getItem());
             }
         }
@@ -197,7 +196,7 @@ public final class EdicionTablas {
             V coincidencia = opciones.stream().filter(o -> o.toString().equalsIgnoreCase(escrito)).findFirst().orElse(null);
             if (coincidencia != null) guardar(coincidencia);
             else if (guardarLibre != null) { guardarLibre.accept(filaEditada, escrito); guardar(null); }
-            else revertir(); // PECOSA y presupuesto solo aceptan elementos de su catálogo.
+            else revertir();
         }
     }
 }

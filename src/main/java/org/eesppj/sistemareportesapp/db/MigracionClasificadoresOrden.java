@@ -4,7 +4,7 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-/** Tablas complementarias: no modifica ni reconstruye cabeceras o detalles existentes. */
+
 final class MigracionClasificadoresOrden {
     private MigracionClasificadoresOrden() { }
     static void aplicar(Connection conexion) throws SQLException {

@@ -51,7 +51,7 @@ public class InventarioController implements Initializable, VistaModulo {
         colUnidad.setCellValueFactory(new PropertyValueFactory<>("unidadMedida"));
         colMarca.setCellValueFactory(new PropertyValueFactory<>("marca"));
 
-        // Formateo de Precio
+
         colPrecio.setCellValueFactory(new PropertyValueFactory<>("precioUnitario"));
         colPrecio.setCellFactory(tc -> new TableCell<>() {
             @Override
@@ -65,7 +65,7 @@ public class InventarioController implements Initializable, VistaModulo {
             }
         });
 
-        // Formateo de Stock
+
         colStock.setCellValueFactory(new PropertyValueFactory<>("stock"));
         colStock.setCellFactory(tc -> new TableCell<>() {
             @Override
@@ -86,7 +86,7 @@ public class InventarioController implements Initializable, VistaModulo {
         Tablas.preparar(tablaInventario);
         Tablas.stock(colStock);
 
-        // Asegurar maximizado adaptable al abrir
+
         Platform.runLater(() -> {
             if (rootPane != null && rootPane.getScene() != null && rootPane.getScene().getWindow() != null) {
                 Stage stage = (Stage) rootPane.getScene().getWindow();
@@ -178,11 +178,11 @@ public class InventarioController implements Initializable, VistaModulo {
         a.setStock(stock);
 
         if (idSeleccionado == 0) {
-            // INSERTAR
+
             articuloDAO.insertar(a);
             mostrarAlerta("Éxito", "Artículo registrado correctamente en el inventario.", Alert.AlertType.INFORMATION);
         } else {
-            // ACTUALIZAR
+
             a.setId(idSeleccionado);
             articuloDAO.actualizar(a);
             mostrarAlerta("Éxito", "Artículo actualizado correctamente.", Alert.AlertType.INFORMATION);
@@ -232,11 +232,11 @@ public class InventarioController implements Initializable, VistaModulo {
         tablaInventario.getSelectionModel().clearSelection();
     }
 
-    // ================== NAVEGACIÓN AL MENÚ PRINCIPAL ==================
+
     @FXML
     public void regresarAlMenuPrincipal(ActionEvent event) {
         try {
-            limpiar(null); // <-- CAMBIAR AQUÍ (antes decía limpiarFormularioCompleto())
+            limpiar(null);
 
             Stage stage = null;
             if (event != null && event.getSource() instanceof javafx.scene.Node) {

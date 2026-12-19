@@ -2,7 +2,7 @@ package org.eesppj.sistemareportesapp.model;
 
 import java.util.List;
 
-/** Lectura consistente de cabecera y detalle, usada tanto por la vista como por los reportes. */
+
 public record EncargoRendicion(EncargoInterno encargo, List<EncargoGasto> gastos) {
     public EncargoRendicion { gastos = List.copyOf(gastos); }
     public long totalGasto() { return gastos.stream().mapToLong(EncargoGasto::importe).sum(); }

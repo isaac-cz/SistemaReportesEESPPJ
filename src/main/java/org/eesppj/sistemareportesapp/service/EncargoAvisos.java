@@ -8,7 +8,7 @@ import org.eesppj.sistemareportesapp.ui.Dialogos;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/** El 10 % es una advertencia de interfaz, nunca una condición para persistir. */
+
 public final class EncargoAvisos {
     private EncargoAvisos() {}
     public static boolean supera(EncargoRendicion r) { return r.totalDJ()>r.limiteDJ(); }

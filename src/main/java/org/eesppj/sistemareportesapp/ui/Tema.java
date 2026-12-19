@@ -7,7 +7,7 @@ import javafx.scene.Parent;
 import javafx.scene.Node;
 import java.util.Objects;
 
-/** Apariencia compartida. No contiene validaciones ni acceso a datos. */
+
 public final class Tema {
     private static boolean oscuro;
     private Tema() {}

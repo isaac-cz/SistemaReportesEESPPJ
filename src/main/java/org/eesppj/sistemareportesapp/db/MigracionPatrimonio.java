@@ -2,7 +2,7 @@ package org.eesppj.sistemareportesapp.db;
 import java.sql.*;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
-/** Extensión aditiva. La marca de inicialización evita resucitar oficinas renombradas o eliminadas. */
+
 final class MigracionPatrimonio {
     private MigracionPatrimonio() { }
     static void aplicar(Connection c) throws SQLException {

@@ -24,9 +24,9 @@ public class CajaChicaPeriodosController implements Initializable {
     @FXML private TableColumn<CajaChicaPeriodo, String> colPeriodo, colEstado, colResponsable;
     @FXML private TableColumn<CajaChicaPeriodo, Double> colMonto, colGastado, colSaldo;
 
-    // TODAS LAS COLUMNAS DE FECHA
+
     @FXML private TableColumn<CajaChicaPeriodo, String> colFechaApertura, colFechaCierre;
-    @FXML private TableColumn<CajaChicaPeriodo, String> colFechaReapertura, colFechaNuevoCierre; // <-- NUEVAS
+    @FXML private TableColumn<CajaChicaPeriodo, String> colFechaReapertura, colFechaNuevoCierre;
 
     private CajaChicaMainController mainController;
 
@@ -44,7 +44,7 @@ public class CajaChicaPeriodosController implements Initializable {
         colGastado.setCellValueFactory(new PropertyValueFactory<>("totalGastado"));
         colSaldo.setCellValueFactory(new PropertyValueFactory<>("saldoActual"));
 
-        // CONECTAR FECHAS AL MODELO
+
         colFechaApertura.setCellValueFactory(new PropertyValueFactory<>("fechaEmision"));
         colFechaCierre.setCellValueFactory(new PropertyValueFactory<>("fechaCierre"));
         colFechaReapertura.setCellValueFactory(new PropertyValueFactory<>("fechaReapertura"));

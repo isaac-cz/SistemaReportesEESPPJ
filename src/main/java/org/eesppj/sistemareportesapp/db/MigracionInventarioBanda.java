@@ -4,7 +4,7 @@ import java.sql.*;
 import java.util.HashSet;
 import java.util.Set;
 
-/** Extensión idempotente; nunca reconstruye tablas ni modifica registros existentes. */
+
 final class MigracionInventarioBanda {
     private MigracionInventarioBanda() { }
     static void aplicar(Connection conexion) throws SQLException {

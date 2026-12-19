@@ -2,7 +2,7 @@ package org.eesppj.sistemareportesapp.model;
 
 import java.time.LocalDate;
 
-/** Todos los importes se expresan en céntimos; no se usa double para los cálculos. */
+
 public record EncargoGasto(long id, long encargoId, Tipo tipo, String comprobante,
         String naturaleza, String numero, LocalDate fecha, LocalDate fechaRegistro,
         String proveedorDocumento, String proveedor, String descripcion,
@@ -11,7 +11,7 @@ public record EncargoGasto(long id, long encargoId, Tipo tipo, String comprobant
     public EncargoGasto {
         tipoGasto = tipoGasto == null ? "" : tipoGasto.trim();
     }
-    /** Conserva la compatibilidad con registros y llamadas anteriores. */
+
     public EncargoGasto(long id, long encargoId, Tipo tipo, String comprobante,
             String naturaleza, String numero, LocalDate fecha, LocalDate fechaRegistro,
             String proveedorDocumento, String proveedor, String descripcion,

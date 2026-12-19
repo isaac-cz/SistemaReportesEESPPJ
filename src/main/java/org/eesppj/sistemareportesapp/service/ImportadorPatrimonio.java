@@ -7,7 +7,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.*;
 
-/** Lee el Anexo 007 sin escribir el archivo de origen; respeta columnas reales y formato de códigos. */
+
 public final class ImportadorPatrimonio {
     private ImportadorPatrimonio() { }
     public record Hoja(String nombre,String oficina,int registros) { @Override public String toString(){return nombre+" — "+oficina+" ("+registros+" bienes)";} }
@@ -27,13 +27,13 @@ public final class ImportadorPatrimonio {
     private static List<Importado> leer(Sheet s,int oficina,DataFormatter f,FormulaEvaluator e) throws Exception {
         List<Importado> lista=new ArrayList<>();
         for(int n=12;n<=s.getLastRowNum();n++) {Row r=s.getRow(n);if(r==null)continue;
-            // También se conservan bienes con N° ausente o erróneo: el Anexo contiene dos casos.
+
             String orden=celda(r,1,f,e);
             if(celda(r,3,f,e).isBlank()&&!orden.matches("\\d+(?:[.,]0+)?"))continue;
             String[] v=new String[14];for(int k=0;k<14;k++)v[k]=celda(r,k+1,f,e);
             if(Arrays.stream(v).skip(1).allMatch(String::isBlank))continue;
             BienPatrimonial b=new BienPatrimonial(0,oficina,v[1],v[2],v[3],v[4],v[6],v[7],v[8],v[10],v[11],v[12],v[13],v[9]);
-            // Longitudes explícitas evitan colisiones por delimitadores presentes en textos.
+
             StringBuilder identidad=new StringBuilder(s.getSheetName()).append(':').append(n+1);
             for(String texto:v)identidad.append(':').append(texto.length()).append(':').append(texto);
             String hash=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(identidad.toString().getBytes(StandardCharsets.UTF_8)));
@@ -43,7 +43,7 @@ public final class ImportadorPatrimonio {
     private static String celda(Row r,int c,DataFormatter f,FormulaEvaluator e) {
         if(r==null||r.getCell(c)==null)return "";
         Cell cell=r.getCell(c);String valor=f.formatCellValue(cell,e).strip();
-        // Los códigos y series son identificadores; General no debe reducirlos a notación científica.
+
         if((c==2||c==8)&&cell.getCellStyle().getDataFormatString().equalsIgnoreCase("General")) {
             CellValue numero=cell.getCellType()==CellType.FORMULA?e.evaluate(cell):null;
             if(cell.getCellType()==CellType.NUMERIC)valor=java.math.BigDecimal.valueOf(cell.getNumericCellValue()).stripTrailingZeros().toPlainString();

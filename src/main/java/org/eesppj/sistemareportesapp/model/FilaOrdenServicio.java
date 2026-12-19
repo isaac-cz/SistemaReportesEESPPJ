@@ -9,19 +9,19 @@ public class FilaOrdenServicio {
     private final ObjectProperty<Double> total;
 
     public FilaOrdenServicio() {
-        this.codigo = new SimpleStringProperty("-"); // Guión por defecto
+        this.codigo = new SimpleStringProperty("-");
         this.unidadMedida = new SimpleStringProperty("SERVICIO");
         this.descripcion = new SimpleStringProperty("");
         this.total = new SimpleObjectProperty<>(null);
     }
 
-    // Getters de Properties (Para JavaFX)
+
     public StringProperty codigoProperty() { return codigo; }
     public StringProperty unidadMedidaProperty() { return unidadMedida; }
     public StringProperty descripcionProperty() { return descripcion; }
     public ObjectProperty<Double> totalProperty() { return total; }
 
-    // Getters y Setters normales
+
     public String getCodigo() { return codigo.get(); }
     public void setCodigo(String c) { this.codigo.set(c); }
 

@@ -8,7 +8,7 @@ import org.eesppj.sistemareportesapp.service.PatrimonioExcelService;
 
 import java.util.*;
 
-/** Lista acotada de oficinas; las acciones están fuera del área desplazable. */
+
 public final class ExportacionPatrimonio {
     private ExportacionPatrimonio() { }
     public static void abrir(List<OficinaPatrimonial> oficinas) { crear(oficinas).showAndWait(); }

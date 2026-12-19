@@ -24,9 +24,9 @@ public class FilaReporte {
         this.total = new SimpleObjectProperty<>(null);
         this.documentoFuente = new SimpleStringProperty("EXP. ");
     }
-    // Constructor vacío para rellenar el PDF
+
     public FilaReporte() {
-        this.numero = new SimpleIntegerProperty(0); // 0 servirá como bandera de fila vacía
+        this.numero = new SimpleIntegerProperty(0);
         this.cantidadSolicitada = new SimpleStringProperty("");
         this.unidadMedida = new SimpleStringProperty("");
         this.articulo = new SimpleObjectProperty<>(null);
@@ -34,10 +34,10 @@ public class FilaReporte {
         this.cantidadDespachada = new SimpleStringProperty("");
         this.precioUnitario = new SimpleObjectProperty<>(null);
         this.total = new SimpleObjectProperty<>(null);
-        this.documentoFuente = new SimpleStringProperty(""); // Completamente vacío
+        this.documentoFuente = new SimpleStringProperty("");
     }
 
-    // Getters para las Properties (necesario para JavaFX)
+
     public IntegerProperty numeroProperty() { return numero; }
     public StringProperty cantidadSolicitadaProperty() { return cantidadSolicitada; }
     public StringProperty unidadMedidaProperty() { return unidadMedida; }
@@ -48,7 +48,7 @@ public class FilaReporte {
     public ObjectProperty<Double> totalProperty() { return total; }
     public StringProperty documentoFuenteProperty() { return documentoFuente; }
 
-    // Getters y Setters normales
+
     public Articulo getArticulo() { return articulo.get(); }
     public void setArticulo(Articulo a) { this.articulo.set(a); }
 
@@ -57,7 +57,7 @@ public class FilaReporte {
     public void setPrecioUnitario(Double p) { this.precioUnitario.set(p); }
     public String getCantidadDespachada() { return cantidadDespachada.get(); }
     public void setTotal(Double t) { this.total.set(t); }
-    // --- GETTERS ESTÁNDAR PARA JASPER REPORTS ---
+
     public Integer getNumero() {
         return numero.get() == 0 ? null : numero.get();
     }
@@ -65,7 +65,7 @@ public class FilaReporte {
     public String getUnidadMedida() { return unidadMedida.get(); }
     public String getDescripcionArticulo() { return articulo.get() != null ? articulo.get().getDescripcion() : ""; }
     public String getMarca() { return marca.get(); }
-    // getCantidadDespachada() ya lo tenías creado arriba
+
     public Double getPrecioUnitario() { return precioUnitario.get(); }
     public Double getTotal() { return total.get(); }
     public String getDocumentoFuente() { return documentoFuente.get(); }

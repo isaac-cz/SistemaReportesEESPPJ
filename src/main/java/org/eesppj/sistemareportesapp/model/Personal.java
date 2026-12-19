@@ -9,7 +9,7 @@ public class Personal {
     private String situacion;
     private String tipoContrato;
     private String oficina = "";
-    /** Constructor del módulo financiero: no sustituye el constructor original. */
+
     public Personal(int id, String dni, String nombres, String cargo, String oficina) {
         this(id, dni, nombres, cargo, null, null, null);
         this.oficina = oficina == null ? "" : oficina;

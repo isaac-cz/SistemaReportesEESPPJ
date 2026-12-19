@@ -4,7 +4,7 @@ import java.awt.Desktop;
 import java.io.File;
 import java.io.IOException;
 
-/** Abre archivos/carpetas existentes sin modificar su contenido. */
+
 public final class ArchivosGenerados {
     private ArchivosGenerados() { }
 

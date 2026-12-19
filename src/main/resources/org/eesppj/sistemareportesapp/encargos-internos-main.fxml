@@ -12,7 +12,7 @@
       stylesheets="@css/app.css,@css/encargos.css"
       style="-fx-padding: 16; -fx-spacing: 10;">
 
-    <!-- TÍTULO CENTRADO -->
+
     <StackPane minHeight="54" prefHeight="54">
 
         <VBox alignment="CENTER"
@@ -45,14 +45,14 @@
           minHeight="0"
           VBox.vgrow="ALWAYS">
 
-        <!-- COLUMNA PRINCIPAL -->
+
         <VBox minWidth="0"
               minHeight="0"
               maxWidth="Infinity"
               HBox.hgrow="ALWAYS"
               style="-fx-spacing: 6;">
 
-            <!-- DATOS DEL ENCARGO -->
+
             <VBox styleClass="tarjeta"
                   style="-fx-padding: 10; -fx-spacing: 6;">
 
@@ -120,7 +120,7 @@
                        styleClass="campo-ayuda"/>
             </VBox>
 
-            <!-- REGISTRO DE MOVIMIENTOS -->
+
             <VBox fx:id="gastosPanel"
                   minWidth="0"
                   minHeight="0"
@@ -184,7 +184,7 @@
                 </TableView>
             </VBox>
 
-            <!-- TOTALES CON COLORES -->
+
             <GridPane hgap="10">
                 <columnConstraints>
                     <ColumnConstraints percentWidth="33.333"
@@ -262,7 +262,7 @@
                 </VBox>
             </GridPane>
 
-            <!-- REFERENCIA DEL 10 % EN UNA SOLA LÍNEA -->
+
             <Label fx:id="lblDJ"
                    text="RECOMENDACIÓN 10 % del monto: S/ 0.00 DJ"
                    wrapText="false"
@@ -285,7 +285,7 @@
                    styleClass="campo-ayuda"/>
         </VBox>
 
-        <!-- COLUMNA DE GESTIÓN COMPLETA -->
+
         <VBox fx:id="gestionPanel"
               minWidth="235"
               prefWidth="235"

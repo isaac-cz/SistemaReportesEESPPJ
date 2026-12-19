@@ -98,10 +98,10 @@ public class ProveedorDAO {
         }
     }
 
-    /**
-     * Guarda el proveedor: si ya existe el RUC lo actualiza; si es nuevo lo inserta.
-     * Es el método que llama directamente el BuscadorProveedorController.
-     */
+
+
+
+
     public boolean guardar(Proveedor proveedor) {
         Proveedor existente = buscarPorRuc(proveedor.getRuc());
         if (existente != null) {

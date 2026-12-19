@@ -55,7 +55,7 @@ public class MenuController implements Initializable, Refrescable {
     @FXML private ImageView imgLogoMenu;
     @FXML private Label lblFechaActual, lblTotalServicio, lblTotalCompra, lblTotalPecosa, lblStockCritico;
 
-    // Tabla de Alertas
+
     @FXML private TableView<Articulo> tablaAlertasStock;
     @FXML private TableColumn<Articulo, Integer> colAlertaId;
     @FXML private TableColumn<Articulo, String> colAlertaDesc, colAlertaUnidad, colAlertaEstado;
@@ -65,7 +65,7 @@ public class MenuController implements Initializable, Refrescable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        // Guardia de seguridad: el Menú Principal solo debe ser accesible con sesión iniciada.
+
         if (!SesionActual.haySesionActiva()) {
             Platform.runLater(this::irALoginPorSeguridad);
             return;
@@ -78,7 +78,7 @@ public class MenuController implements Initializable, Refrescable {
         Tablas.estado(colAlertaEstado);
         actualizarDashboard(null);
 
-        // Maximizar al iniciar sin tapar barra de tareas
+
         Platform.runLater(() -> {
             if (rootPane != null && rootPane.getScene() != null && rootPane.getScene().getWindow() != null) {
                 Stage stage = (Stage) rootPane.getScene().getWindow();
@@ -87,10 +87,10 @@ public class MenuController implements Initializable, Refrescable {
         });
     }
 
-    /**
-     * Redirige a la pantalla de login si se intenta acceder al menú principal sin haber
-     * iniciado sesión (por ejemplo, si se recarga esta vista directamente).
-     */
+
+
+
+
     private void irALoginPorSeguridad() {
         try {
             if (rootPane == null || rootPane.getScene() == null || rootPane.getScene().getWindow() == null) return;
@@ -114,13 +114,13 @@ public class MenuController implements Initializable, Refrescable {
         try {
             Image imagenCargada = null;
 
-            // 1. Búsqueda relativa a la clase
+
             InputStream is = getClass().getResourceAsStream("/org/eesppj/sistemareportesapp/images/logo_eesppj.png");
             if (is == null) is = getClass().getResourceAsStream("/images/logo_eesppj.png");
             if (is == null) is = getClass().getResourceAsStream("/org/eesppj/sistemareportesapp/logo_eesppj.png");
             if (is == null) is = getClass().getResourceAsStream("/logo_eesppj.png");
 
-            // 2. Búsqueda relativa al ClassLoader
+
             if (is == null) {
                 ClassLoader cl = getClass().getClassLoader();
                 is = cl.getResourceAsStream("org/eesppj/sistemareportesapp/images/logo_eesppj.png");
@@ -132,7 +132,7 @@ public class MenuController implements Initializable, Refrescable {
             if (is != null) {
                 imagenCargada = new Image(is);
             } else {
-                // 3. Respaldo directo en disco para desarrollo en IntelliJ
+
                 File[] posiblesRutas = new File[] {
                         new File("src/main/resources/org/eesppj/sistemareportesapp/images/logo_eesppj.png"),
                         new File("src/main/resources/images/logo_eesppj.png"),
@@ -216,7 +216,7 @@ public class MenuController implements Initializable, Refrescable {
         catch(Exception e) { org.eesppj.sistemareportesapp.ui.Errores.mostrar("No se pudo iniciar el periodo", e); }
     }
 
-    // ================== DIÁLOGO EXPORTAR A EXCEL (CON PLANTILLA Y SELECCIÓN) ==================
+
     @FXML
     void abrirModalExportarExcel(ActionEvent event) {
         Dialog<Void> dialog = Dialogos.dialogo();
@@ -307,7 +307,7 @@ public class MenuController implements Initializable, Refrescable {
                     servicio.id(), compra.id(), pecosa.id()));
     }
 
-    // ================== HISTORIAL DE PDFS CON CIERRE INTELIGENTE ==================
+
     @FXML
     void abrirModalVisorPdfs(ActionEvent event) {
         Dialog<Void> dialog = Dialogos.dialogo();
@@ -342,22 +342,22 @@ public class MenuController implements Initializable, Refrescable {
         Paginador<File> paginasPdf = new Paginador<>();
         listaPdfs.setItems(paginasPdf.visibles());
 
-        // === EL ÚNICO CAMBIO ESTÁ AQUÍ ADENTRO ===
+
         Runnable recargarPdfs = () -> {
             List<File> todosLosPdfs = new ArrayList<>();
             File carpetaReportes = org.eesppj.sistemareportesapp.service.RutasPeriodo.pdf(cmbPeriodoPdf.getValue().id()).toFile();
 
-            // 1. Entramos a la carpeta Reportes y escaneamos sus subcarpetas
+
             if (carpetaReportes.exists() && carpetaReportes.isDirectory()) {
                 File[] contenidos = carpetaReportes.listFiles();
                 if (contenidos != null) {
                     for (File f : contenidos) {
                         if (f.isDirectory()) {
-                            // Si encuentra subcarpetas (ej. Orden_Compra), busca los PDFs adentro
+
                             File[] pdfs = f.listFiles((dir, name) -> name.toLowerCase().endsWith(".pdf"));
                             if (pdfs != null) todosLosPdfs.addAll(Arrays.asList(pdfs));
                         } else if (f.getName().toLowerCase().endsWith(".pdf")) {
-                            // Por si algún PDF se guardó suelto en la raíz de Reportes
+
                             todosLosPdfs.add(f);
                         }
                     }
@@ -368,7 +368,7 @@ public class MenuController implements Initializable, Refrescable {
             String f = cmbFiltro.getValue();
             String busqueda = txtBuscarPdf.getText().trim().toLowerCase();
 
-            // 2. Filtramos la lista consolidada de PDFs
+
             for (File a : todosLosPdfs) {
                 String name = a.getName().toLowerCase();
                 boolean coincideTipo = "Todos".equals(f) ||
@@ -385,7 +385,7 @@ public class MenuController implements Initializable, Refrescable {
             }
             paginasPdf.datos(list);
         };
-        // === FIN DEL CAMBIO ===
+
 
         cmbPeriodoPdf.setOnAction(e -> recargarPdfs.run());
         cmbFiltro.setOnAction(e -> recargarPdfs.run());
@@ -429,7 +429,7 @@ public class MenuController implements Initializable, Refrescable {
         dialog.showAndWait();
     }
 
-    // ================== RUTAS DE NAVEGACIÓN (TRANSICIÓN SIN PARPADEO) ==================
+
     @FXML
     void abrirGeneradorOrdenServicio(ActionEvent event) {
         cambiarEscenaSuave(event, "/org/eesppj/sistemareportesapp/generador-orden-servicio.fxml", "Sistema de Reportes - Generar Orden de Servicio");
@@ -479,9 +479,9 @@ public class MenuController implements Initializable, Refrescable {
         }
     }
 
-    /**
-     * Reemplaza el root de la escena activa sin destruir el Stage ni alterar el estado maximizado.
-     */
+
+
+
     private void cambiarEscenaSuave(ActionEvent event, String rutaFxml, String titulo) {
         if (Navegacion.abrir(rutaFxml, titulo)) return;
         try {
@@ -501,7 +501,7 @@ public class MenuController implements Initializable, Refrescable {
             FXMLLoader loader = new FXMLLoader(fxmlUrl);
             Parent nuevaVista = loader.load();
 
-            // Reemplazo limpio de root en la misma escena (Cero parpadeos)
+
             Scene escenaActual = stage.getScene();
             if (escenaActual != null) {
                 escenaActual.setRoot(nuevaVista);

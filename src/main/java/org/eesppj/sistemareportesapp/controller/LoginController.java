@@ -38,7 +38,7 @@ import java.util.ResourceBundle;
 
 public class LoginController implements Initializable {
 
-    // Contenedores y elementos visuales 3D
+
     @FXML private StackPane rootPane;
     @FXML private HBox loginCard;
     @FXML private StackPane leftBanner;
@@ -52,7 +52,7 @@ public class LoginController implements Initializable {
     @FXML private Circle orb2;
     @FXML private Button btnIngresar;
 
-    // Fondo y campos del formulario
+
     @FXML private ImageView imgLoginLateral;
     @FXML private TextField txtUsuario;
     @FXML private PasswordField txtPassword;
@@ -63,12 +63,12 @@ public class LoginController implements Initializable {
 
     private final UsuarioDAO usuarioDAO = new UsuarioDAO();
 
-    // Transformación exclusiva para el logo (evita recalcular la sombra de loginCard)
+
     private final Shear logoShear = new Shear(0, 0);
     private AnimationTimer motor3DTimer;
     private boolean passwordVisible = false;
 
-    // Coordenadas suavizadas del mouse para evitar saturar el hilo de JavaFX
+
     private double targetDeltaX = 0.0;
     private double targetDeltaY = 0.0;
     private double smoothDeltaX = 0.0;
@@ -84,7 +84,7 @@ public class LoginController implements Initializable {
 
         if (lblError != null) lblError.setText("");
 
-        // Activar aceleración por hardware (GPU) y motor unificado 3D
+
         activarCacheGPU();
         configurarRecorteBanner();
         iniciarMotorUnificado3D();
@@ -93,10 +93,10 @@ public class LoginController implements Initializable {
         configurarHoverBoton();
     }
 
-    /**
-     * Guarda en la memoria de la tarjeta gráfica (VRAM) los nodos con efectos pesados
-     * para que nunca se recalculen al mover el mouse ni al escribir.
-     */
+
+
+
+
     private void activarCacheGPU() {
         if (haloLogo != null) {
             haloLogo.setCache(true);
@@ -234,11 +234,11 @@ public class LoginController implements Initializable {
         return null;
     }
 
-    /**
-     * MOTOR UNIFICADO 3D (60 FPS constantes):
-     * El mouse solo actualiza variables ligeras y este único reloj mueve el logo,
-     * los anillos y el efecto Parallax sin bloquear jamás el formulario.
-     */
+
+
+
+
+
     private void iniciarMotorUnificado3D() {
         if (imgLogo != null) {
             logoShear.pivotXProperty().bind(imgLogo.fitWidthProperty().divide(2));
@@ -247,7 +247,7 @@ public class LoginController implements Initializable {
         }
 
         if (rootPane != null) {
-            // El evento del mouse NO modifica nodos directamente (0% lag al pasar por los TextField)
+
             rootPane.setOnMouseMoved(event -> {
                 double w = rootPane.getWidth();
                 double h = rootPane.getHeight();
@@ -271,11 +271,11 @@ public class LoginController implements Initializable {
                 if (startNanoTime < 0) startNanoTime = now;
                 double elapsedSeconds = (now - startNanoTime) / 1_000_000_000.0;
 
-                // 1. Interpolación suave (Lerp) del puntero del mouse
+
                 smoothDeltaX += (targetDeltaX - smoothDeltaX) * 0.10;
                 smoothDeltaY += (targetDeltaY - smoothDeltaY) * 0.10;
 
-                // 2. Giro 3D continuo del logo + reacción a la posición del mouse
+
                 if (imgLogo != null) {
                     double angle = (elapsedSeconds * 1.45) + (smoothDeltaX * 0.35);
                     double cos = Math.cos(angle);
@@ -286,7 +286,7 @@ public class LoginController implements Initializable {
                     logoShear.setX(smoothDeltaX * 0.05);
                 }
 
-                // 3. Rotación fluida de los anillos orbitales
+
                 if (ringOuter != null) {
                     ringOuter.setRotate((elapsedSeconds * 26.0) % 360.0);
                 }
@@ -294,13 +294,13 @@ public class LoginController implements Initializable {
                     ringInner.setRotate(-(elapsedSeconds * 40.0) % 360.0);
                 }
 
-                // 4. Levitación del contenedor del logo + Parallax profundo
+
                 if (logo3DContainer != null) {
                     logo3DContainer.setTranslateX(smoothDeltaX * 14.0);
                     logo3DContainer.setTranslateY((Math.sin(elapsedSeconds * 2.2) * 8.0) + (smoothDeltaY * 14.0));
                 }
 
-                // 5. Desplazamiento Parallax de la tarjeta principal (sin recalcular su sombra)
+
                 if (loginCard != null) {
                     loginCard.setTranslateX(-smoothDeltaX * 9.0);
                     loginCard.setTranslateY(-smoothDeltaY * 9.0);

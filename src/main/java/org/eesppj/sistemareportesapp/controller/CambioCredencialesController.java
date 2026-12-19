@@ -38,8 +38,7 @@ public class CambioCredencialesController implements Initializable {
         Usuario actual = SesionActual.getUsuarioActual();
 
         if (actual == null) {
-            // Medida de seguridad: si por algún motivo se llega aquí sin sesión activa,
-            // se regresa a la pantalla de inicio de sesión.
+
             Platform.runLater(() -> irALogin(null));
             return;
         }
@@ -69,7 +68,7 @@ public class CambioCredencialesController implements Initializable {
             return;
         }
 
-        // Verificamos que la contraseña actual sea correcta antes de permitir cualquier cambio
+
         Usuario verificado = usuarioDAO.autenticar(actual.getUsuario(), passwordActual);
         if (verificado == null) {
             mostrarAlerta("Atención", "La contraseña actual ingresada es incorrecta.", Alert.AlertType.WARNING);
@@ -138,7 +137,7 @@ public class CambioCredencialesController implements Initializable {
         txtConfirmarPassword.clear();
     }
 
-    // ================== NAVEGACIÓN AL MENÚ PRINCIPAL ==================
+
     @FXML
     public void regresarAlMenuPrincipal(ActionEvent event) {
         try {

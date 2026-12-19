@@ -2,9 +2,9 @@ package org.eesppj.sistemareportesapp.util;
 
 import org.eesppj.sistemareportesapp.model.Usuario;
 
-/**
- * Mantiene en memoria el usuario que inició sesión mientras la aplicación está abierta.
- */
+
+
+
 public class SesionActual {
 
     private static Usuario usuarioActual;

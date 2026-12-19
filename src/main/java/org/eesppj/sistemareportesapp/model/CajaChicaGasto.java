@@ -27,12 +27,12 @@ public class CajaChicaGasto {
     private int esDeclaracionJurada;
     private String djDni;
     private String djNombres;
-    // Añade esta variable junto a las demás:
+
     private String fechaRegistro;
 
 
 
-    // Constructor, Getters y Setters completos
+
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
@@ -70,7 +70,7 @@ public class CajaChicaGasto {
     public void setDjDni(String djDni) { this.djDni = djDni; }
     public String getDjNombres() { return djNombres; }
     public void setDjNombres(String djNombres) { this.djNombres = djNombres; }
-    // Y añade sus métodos Getter y Setter al final:
+
     public String getFechaRegistro() {
         return fechaRegistro;
     }

@@ -10,7 +10,7 @@ import org.kordamp.ikonli.javafx.FontIcon;
 import java.io.File;
 import java.util.List;
 
-/** Resultado del lote: lista desplazable y acciones siempre fuera del desplazamiento. */
+
 public final class ResultadoPecosas {
     public record Pecosa(int numero, String destinatario, File pdf) { }
     @FunctionalInterface public interface Apertura { void abrir(File archivo) throws Exception; }

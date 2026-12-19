@@ -8,7 +8,7 @@ import java.time.*;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
-/** Reporte nuevo y autónomo. No mueve bienes, no toca stock ni modifica plantillas anteriores. */
+
 public final class FichaAsignacionService {
     public static final String DIRECCION="EESPPJ. UBICADO EN AV. INFANCIA No 303";
     public static final Path CARPETA=Path.of("Reportes_PDF","Ficha_Asignación");

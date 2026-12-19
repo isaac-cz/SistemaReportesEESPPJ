@@ -26,18 +26,18 @@ public class CajaChicaDashboardController implements Initializable {
 
     @FXML private TabPane tabPanePrincipal;
 
-    // Nodos de Estadísticas
+
     @FXML private BarChart<String, Number> barChartPeriodos;
     @FXML private PieChart pieChartIndicadores;
 
-    // Nodos de Gestión (Indicadores)
+
     @FXML private TableView<IndicadorDTO> tablaIndicadores;
     @FXML private TableColumn<IndicadorDTO, String> colCodigo;
     @FXML private TableColumn<IndicadorDTO, String> colDesc;
     @FXML private TextField txtCodigo;
     @FXML private TextField txtDesc;
 
-    // Nodos de Configuración
+
     @FXML private ColorPicker colorPickerFondo;
 
     private VBox mainRootPane;
@@ -53,22 +53,22 @@ public class CajaChicaDashboardController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        // 1. Asegurar que la tabla exista en la BD (Se autoconstruye si no existe)
+
         verificarYCrearTablaIndicadores();
 
-        // 2. Cargar Gráficos
+
         cargarGraficoBarras();
         cargarGraficoCircular();
 
-        // 3. Configurar y Cargar Tabla de Gestión
+
         colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         colDesc.setCellValueFactory(new PropertyValueFactory<>("descripcion"));
         cargarTablaIndicadores();
 
-        // 4. Configurar Evento del Color Picker
+
         colorPickerFondo.setOnAction(e -> {
             if (mainRootPane != null && !mainRootPane.getChildren().isEmpty()) {
-                // Obtenemos el HBox central del MainController para cambiar su color
+
                 Node areaTrabajo = mainRootPane.getChildren().get(0);
                 String hexColor = toHexString(colorPickerFondo.getValue());
                 areaTrabajo.setStyle("-fx-background-color: " + hexColor + ";");
@@ -76,9 +76,7 @@ public class CajaChicaDashboardController implements Initializable {
         });
     }
 
-    // =========================================================================
-    // LÓGICA DE ESTADÍSTICAS
-    // =========================================================================
+
     private void cargarGraficoBarras() {
         XYChart.Series<String, Number> series = new XYChart.Series<>();
         series.setName("Total Gastado (S/)");
@@ -110,15 +108,13 @@ public class CajaChicaDashboardController implements Initializable {
         pieChartIndicadores.setData(pieChartData);
     }
 
-    // =========================================================================
-    // LÓGICA DE GESTIÓN (INDICADORES)
-    // =========================================================================
+
     private void verificarYCrearTablaIndicadores() {
         String sqlCreate = "CREATE TABLE IF NOT EXISTS caja_chica_indicadores (id INTEGER PRIMARY KEY AUTOINCREMENT, codigo TEXT UNIQUE, descripcion TEXT);";
         try (Connection conn = DatabaseManager.getConnection(); Statement stmt = conn.createStatement()) {
             stmt.execute(sqlCreate);
 
-            // Insertar datos por defecto si está vacía para que no se vea feo la primera vez
+
             ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM caja_chica_indicadores");
             if (rs.next() && rs.getInt(1) == 0) {
                 stmt.execute("INSERT INTO caja_chica_indicadores (codigo, descripcion) VALUES " +
@@ -180,9 +176,7 @@ public class CajaChicaDashboardController implements Initializable {
         } catch (Exception e) { e.printStackTrace(); }
     }
 
-    // =========================================================================
-    // UTILIDADES
-    // =========================================================================
+
     private String toHexString(Color color) {
         return String.format("#%02X%02X%02X",
                 (int) (color.getRed() * 255),
@@ -196,7 +190,7 @@ public class CajaChicaDashboardController implements Initializable {
         alert.showAndWait();
     }
 
-    // Clase Interna (DTO) para la tabla
+
     public static class IndicadorDTO {
         private int id;
         private String codigo;

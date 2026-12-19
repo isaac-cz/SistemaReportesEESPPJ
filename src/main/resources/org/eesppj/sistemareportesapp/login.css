@@ -1,14 +1,14 @@
-/* Fondo de respaldo si no hay imagen */
+
 .root-background {
     -fx-background-color: linear-gradient(to bottom right, #0f172a, #1e1b4b, #090d16);
 }
 
-/* Capa oscura sobre la imagen de fondo para que el login resalte */
+
 .background-dimmer {
     -fx-background-color: linear-gradient(to bottom right, rgba(9, 13, 22, 0.72), rgba(30, 27, 75, 0.65), rgba(9, 13, 22, 0.82));
 }
 
-/* Tarjeta central tipo Glassmorphism */
+
 .login-card-3d {
     -fx-background-color: rgba(15, 23, 42, 0.65);
     -fx-background-radius: 24px;
@@ -18,7 +18,7 @@
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.7), 35, 0.12, 0, 16);
 }
 
-/* Panel izquierdo donde gira el logo en 3D */
+
 .left-banner {
     -fx-background-color: linear-gradient(to bottom right, rgba(79, 70, 229, 0.85), rgba(124, 58, 237, 0.85), rgba(219, 39, 119, 0.80));
     -fx-background-radius: 24px 0 0 24px;
@@ -43,7 +43,7 @@
     -fx-line-spacing: 3px;
 }
 
-/* Panel derecho del formulario */
+
 .right-card {
     -fx-background-color: rgba(15, 23, 42, 0.90);
     -fx-background-radius: 0 24px 24px 0;
@@ -74,7 +74,7 @@
     -fx-text-fill: #cbd5e1;
 }
 
-/* Campos de texto optimizados sin dropshadow dinámico para 0% lag */
+
 .input-group {
     -fx-background-color: rgba(30, 41, 59, 0.92);
     -fx-background-radius: 12px;
@@ -106,7 +106,7 @@
     -fx-padding: 10px 4px 10px 4px;
 }
 
-/* Botón del Ojito (Mostrar/Ocultar contraseña) */
+
 .eye-button {
     -fx-background-color: transparent;
     -fx-background-radius: 8px;
@@ -132,7 +132,7 @@
     -fx-font-weight: bold;
 }
 
-/* Botón Principal */
+
 .primary-button {
     -fx-background-color: linear-gradient(to right, #6366f1, #8b5cf6, #ec4899);
     -fx-background-radius: 12px;

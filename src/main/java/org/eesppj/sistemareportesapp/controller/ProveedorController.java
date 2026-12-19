@@ -56,7 +56,7 @@ public class ProveedorController implements Initializable, VistaModulo {
         Paginador.instalar(tablaProveedores);
         Tablas.preparar(tablaProveedores);
 
-        // Asegurar maximizado adaptable al abrir
+
         Platform.runLater(() -> {
             if (rootPane != null && rootPane.getScene() != null && rootPane.getScene().getWindow() != null) {
                 Stage stage = (Stage) rootPane.getScene().getWindow();
@@ -122,7 +122,7 @@ public class ProveedorController implements Initializable, VistaModulo {
         }
 
         if (proveedorSeleccionado == null) {
-            // INSERTAR NUEVO
+
             Proveedor nuevo = new Proveedor(0, ruc, senores, direccion, ciudad, telefono);
             if (proveedorDAO.insertar(nuevo)) {
                 mostrarAlerta("Éxito", "Proveedor registrado correctamente.", Alert.AlertType.INFORMATION);
@@ -133,7 +133,7 @@ public class ProveedorController implements Initializable, VistaModulo {
                 mostrarAlerta("Error", "No se pudo guardar. Verifique que el RUC no esté duplicado.", Alert.AlertType.ERROR);
             }
         } else {
-            // ACTUALIZAR EXISTENTE
+
             proveedorSeleccionado.setRuc(ruc);
             proveedorSeleccionado.setSenores(senores);
             proveedorSeleccionado.setDireccion(direccion);
@@ -198,11 +198,11 @@ public class ProveedorController implements Initializable, VistaModulo {
         tablaProveedores.getSelectionModel().clearSelection();
     }
 
-    // ================== NAVEGACIÓN AL MENÚ PRINCIPAL ==================
+
     @FXML
     public void regresarAlMenuPrincipal(ActionEvent event) {
         try {
-            limpiar(null); // <-- CAMBIAR AQUÍ (antes decía limpiarFormularioCompleto())
+            limpiar(null);
 
             Stage stage = null;
             if (event != null && event.getSource() instanceof javafx.scene.Node) {

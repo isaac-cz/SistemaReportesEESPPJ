@@ -21,7 +21,7 @@ public class CajaChicaDAO {
                 || responsable == null || responsable.isBlank() || fecha == null || fecha.isBlank()) return false;
         boolean esEdicion = (periodoId != null && periodoId > 0);
 
-        // Agregamos la fecha de hoy por si el sistema auto-cierra un periodo anterior
+
         String sqlCierre = "UPDATE caja_chica_periodos SET estado = 'CERRADA', fecha_cierre = ?, observaciones_cierre = 'Cierre automático por apertura de nuevo periodo' WHERE estado = 'ABIERTA'";
         String sqlInsert = "INSERT INTO caja_chica_periodos (periodo, monto_apertura, responsable, documento_encargo, fecha_emision, estado, saldo_actual, total_gastado) VALUES (?, ?, ?, ?, ?, 'ABIERTA', ?, 0)";
         String sqlUpdate = "UPDATE caja_chica_periodos SET periodo = ?, monto_apertura = ?, responsable = ?, documento_encargo = ?, fecha_emision = ?, saldo_actual = ? - total_gastado WHERE id = ?";
@@ -64,21 +64,19 @@ public class CajaChicaDAO {
         }
     }
 
-    // =========================================================================
-    // MÉTODO REABRIR (ACTUALIZADO: No borra la fecha de cierre original)
-    // =========================================================================
+
     public static boolean reabrirPeriodo(int periodoId) {
         Connection conn = null;
         try {
             conn = conexion();
             conn.setAutoCommit(false);
 
-            // Si hay otra caja abierta, la cerramos automáticamente
+
             try (Statement st = conn.createStatement()) {
                 st.executeUpdate("UPDATE caja_chica_periodos SET estado = 'CERRADA', observaciones_cierre = 'Auto-cierre por reapertura de otra caja' WHERE estado = 'ABIERTA'");
             }
 
-            // REABRIMOS LA CAJA: Estampamos cuándo se reabrió sin borrar el historial
+
             String sqlReabrir = "UPDATE caja_chica_periodos SET estado = 'ABIERTA', fecha_reapertura = ? WHERE id = ?";
             try (PreparedStatement pst = conn.prepareStatement(sqlReabrir)) {
                 pst.setString(1, java.time.LocalDate.now().toString());
@@ -122,9 +120,7 @@ public class CajaChicaDAO {
         return null;
     }
 
-    // =========================================================================
-    // MÉTODO OBTENER PERIODOS (ACTUALIZADO: Extrae las 4 fechas)
-    // =========================================================================
+
     public static List<CajaChicaPeriodo> obtenerTodosLosPeriodos() {
         List<CajaChicaPeriodo> lista = new ArrayList<>();
         try (Connection conn = conexion();
@@ -137,7 +133,7 @@ public class CajaChicaDAO {
                         rs.getDouble("saldo_actual"), rs.getString("responsable")
                 );
 
-                // Extraemos las 4 fechas de auditoría
+
                 cp.setFechaEmision(rs.getString("fecha_emision"));
                 cp.setFechaCierre(rs.getString("fecha_cierre") != null ? rs.getString("fecha_cierre") : "-");
                 cp.setFechaReapertura(rs.getString("fecha_reapertura") != null ? rs.getString("fecha_reapertura") : "-");
@@ -171,7 +167,7 @@ public class CajaChicaDAO {
                 pstmt.setString(7, gasto.getNaturalezaComprobante());
                 pstmt.setString(8, gasto.getNumeroComprobante());
                 pstmt.setString(9, gasto.getFechaEmision());
-                pstmt.setString(10, gasto.getFechaRegistro()); // <-- FECHA DE SISTEMA
+                pstmt.setString(10, gasto.getFechaRegistro());
                 pstmt.setString(11, gasto.getDescripcion());
                 pstmt.setDouble(12, gasto.getOpGravada());
                 pstmt.setDouble(13, gasto.getIgv());
@@ -198,11 +194,9 @@ public class CajaChicaDAO {
         }
     }
 
-    // =========================================================================
-    // MÉTODO CERRAR PERIODO (ACTUALIZADO: Lógica de 1er y 2do Cierre)
-    // =========================================================================
+
     public static boolean cerrarPeriodoActual(int periodoId, String fechaCierreIngresada, String observaciones) {
-        // 1. Revisamos si ya existe una fecha_cierre previa (Para saber si es el primer cierre o el definitivo)
+
         String checkSql = "SELECT fecha_cierre FROM caja_chica_periodos WHERE id = ?";
         boolean esRecierre = false;
 
@@ -211,18 +205,18 @@ public class CajaChicaDAO {
             checkPst.setInt(1, periodoId);
             try (ResultSet rs = checkPst.executeQuery()) {
                 if (rs.next() && rs.getString("fecha_cierre") != null && !rs.getString("fecha_cierre").isEmpty()) {
-                    esRecierre = true; // Significa que ya fue cerrada antes y la reabrieron
+                    esRecierre = true;
                 }
             }
         } catch (SQLException e) { e.printStackTrace(); return false; }
 
-        // 2. Ejecutamos el guardado dependiendo de si es primer cierre o segundo
+
         String sql;
         if (!esRecierre) {
-            // PRIMER CIERRE
+
             sql = "UPDATE caja_chica_periodos SET estado = 'CERRADA', fecha_cierre = ?, observaciones_cierre = ? WHERE id = ?";
         } else {
-            // SEGUNDO CIERRE (Definitivo) - Anexamos las observaciones
+
             sql = "UPDATE caja_chica_periodos SET estado = 'CERRADA', fecha_nuevo_cierre = ?, observaciones_cierre = observaciones_cierre || ' | 2DO CIERRE: ' || ? WHERE id = ?";
         }
 
@@ -329,9 +323,7 @@ public class CajaChicaDAO {
         return "01" + sufijo;
     }
 
-// =========================================================================
-// MÉTODOS PARA RENDICIÓN Y REPOSICIÓN
-// =========================================================================
+
 
     public static boolean guardarReposicion(
             int periodoId,
@@ -373,9 +365,7 @@ public class CajaChicaDAO {
 
             boolean existe = false;
 
-            // ================================================================
-            // VERIFICAR SI YA EXISTE UNA REPOSICIÓN
-            // ================================================================
+
 
             try (PreparedStatement pstmtCheck =
                          conn.prepareStatement(checkSql)) {
@@ -390,9 +380,7 @@ public class CajaChicaDAO {
                 }
             }
 
-            // ================================================================
-            // ACTUALIZAR
-            // ================================================================
+
 
             if (existe) {
 
@@ -413,9 +401,7 @@ public class CajaChicaDAO {
 
             } else {
 
-                // ============================================================
-                // INSERTAR
-                // ============================================================
+
 
                 try (PreparedStatement pstmt =
                              conn.prepareStatement(insertSql)) {
@@ -470,9 +456,7 @@ public class CajaChicaDAO {
             }
         }
     }
-    // =========================================================================
-    // MÉTODO ACTUALIZAR GASTO
-    // =========================================================================
+
     public static boolean actualizarGasto(CajaChicaGasto gasto) {
         String sqlGasto = "UPDATE caja_chica_gastos SET indicador = ?, clasificador = ?, situacion = ?, proveedor_id = ?, tipo_comprobante = ?, naturaleza_comprobante = ?, numero_comprobante = ?, fecha_emision = ?, fecha_registro = ?, descripcion = ?, op_gravada = ?, igv = ?, importe_total = ?, es_declaracion_jurada = ?, dj_dni = ?, dj_nombres = ?, dj_personal_id = ?, dj_cargo = ?, dj_oficina = ? WHERE id = ?";
         Connection conn = null;
@@ -504,7 +488,7 @@ public class CajaChicaDAO {
                 pstmt.setString(15, gasto.getDjDni());
                 pstmt.setString(16, gasto.getDjNombres());
 
-                // Se utiliza el ID del gasto para el WHERE
+
                 pstmt.setInt(17, gasto.getDjPersonalId());
                 pstmt.setString(18, gasto.getDjCargo());
                 pstmt.setString(19, gasto.getDjOficina());
@@ -512,7 +496,7 @@ public class CajaChicaDAO {
                 pstmt.executeUpdate();
             }
 
-            // Recalcular los montos (Total Gastado y Saldo Actual) en la tabla del periodo
+
             String sqlUpdateTotales = "UPDATE caja_chica_periodos SET total_gastado = (SELECT COALESCE(SUM(importe_total), 0) FROM caja_chica_gastos WHERE periodo_id = ?), saldo_actual = monto_apertura - (SELECT COALESCE(SUM(importe_total), 0) FROM caja_chica_gastos WHERE periodo_id = ?) WHERE id = ?";
             try (PreparedStatement pstmt = conn.prepareStatement(sqlUpdateTotales)) {
                 pstmt.setInt(1, gasto.getPeriodoId());
@@ -532,16 +516,14 @@ public class CajaChicaDAO {
         }
     }
 
-    // =========================================================================
-    // MÉTODO ELIMINAR GASTO
-    // =========================================================================
+
     public static boolean eliminarGasto(int idGasto) {
         Connection conn = null;
         try {
             conn = conexion();
             conn.setAutoCommit(false);
 
-            // 1. Obtener el periodo_id antes de eliminar el gasto para poder recalcular los totales
+
             int periodoId = -1;
             String sqlSelectPeriodo = "SELECT periodo_id FROM caja_chica_gastos WHERE id = ?";
             try (PreparedStatement pstSelect = conn.prepareStatement(sqlSelectPeriodo)) {
@@ -554,14 +536,14 @@ public class CajaChicaDAO {
             }
 
             if (periodoId != -1) {
-                // 2. Eliminar el gasto
+
                 String sqlDelete = "DELETE FROM caja_chica_gastos WHERE id = ?";
                 try (PreparedStatement pstDelete = conn.prepareStatement(sqlDelete)) {
                     pstDelete.setInt(1, idGasto);
                     pstDelete.executeUpdate();
                 }
 
-                // 3. Recalcular los montos del periodo
+
                 String sqlUpdateTotales = "UPDATE caja_chica_periodos SET total_gastado = (SELECT COALESCE(SUM(importe_total), 0) FROM caja_chica_gastos WHERE periodo_id = ?), saldo_actual = monto_apertura - (SELECT COALESCE(SUM(importe_total), 0) FROM caja_chica_gastos WHERE periodo_id = ?) WHERE id = ?";
                 try (PreparedStatement pstmt = conn.prepareStatement(sqlUpdateTotales)) {
                     pstmt.setInt(1, periodoId);
@@ -581,9 +563,7 @@ public class CajaChicaDAO {
             if (conn != null) try { conn.setAutoCommit(true); conn.close(); } catch (SQLException ex) {}
         }
     }
-// =========================================================================
-// OBTENER REPOSICIÓN POR PERÍODO
-// =========================================================================
+
 
     public static String[] obtenerReposicionPorPeriodo(int periodoId) {
 

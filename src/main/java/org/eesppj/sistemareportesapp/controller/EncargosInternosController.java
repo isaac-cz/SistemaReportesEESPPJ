@@ -18,9 +18,9 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Gestión de encargos internos y rendición por actividad.
- */
+
+
+
 public class EncargosInternosController {
 
     @FXML private VBox rootPane;
@@ -302,7 +302,7 @@ public class EncargosInternosController {
                 lblGasto.setText("S/ 0.00");
                 lblSaldo.setText("S/ 0.00");
 
-                // Una sola línea, sin información adicional.
+
                 lblDJ.setText("RECOMENDACIÓN 10 % del monto: S/ 0.00 DJ");
 
             } else {
@@ -347,7 +347,7 @@ public class EncargosInternosController {
                         EncargoImportes.soles(actual.saldo())
                 );
 
-// Referencia del 10 % del monto recibido.
+
                 lblDJ.setText(
                         "RECOMENDACIÓN 10 % del monto: "
                                 + EncargoImportes.soles(actual.limiteDJ()) + " DJ"

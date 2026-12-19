@@ -94,7 +94,7 @@ public class ArticuloDAO {
         }
     }
 
-    /** Necesario para reconstruir las filas de detalle al cargar una orden en modo edición. */
+
     public Articulo obtenerPorId(int id) {
         String sql = "SELECT * FROM inventario_articulos WHERE id = ?";
         try (Connection conn = DatabaseManager.getConnection();
@@ -120,7 +120,7 @@ public class ArticuloDAO {
         return null;
     }
 
-    // Este método es crucial para cuando generemos el reporte "Pedido Comprobante Salida"
+
     public void descontarStock(int idArticulo, double cantidadADescontar) {
         String sql = "UPDATE inventario_articulos SET stock = stock - ? WHERE id = ?";
         try (Connection conn = DatabaseManager.getConnection();

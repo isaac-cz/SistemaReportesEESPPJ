@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Locale;
 
-/** Editor monetario que conserva el indicador existente y permite volver al cálculo automático. */
+
 public final class ImporteEditable {
     private final Label indicador;
     private final TextField campo = new TextField("0.00");
@@ -42,7 +42,7 @@ public final class ImporteEditable {
             try {
                 valorManual = leer(nuevo);
             } catch (IllegalArgumentException e) {
-                // Permite terminar de escribir. Guardar valida y explica el dato incorrecto.
+
                 return;
             }
             alCambiar.run();
@@ -57,7 +57,7 @@ public final class ImporteEditable {
         campo.focusedProperty().addListener((obs, anterior, enfocado) -> {
             if (!enfocado) {
                 try { confirmar(); }
-                catch (IllegalArgumentException ignored) { /* Se informa al guardar o pulsar Enter. */ }
+                catch (IllegalArgumentException ignored) {   }
             }
         });
     }

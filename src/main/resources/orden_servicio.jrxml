@@ -42,7 +42,7 @@
     <field name="descripcion" class="java.lang.String"/>
     <field name="total" class="java.lang.Double"/>
 
-    <!-- ==================== CUADRÍCULA DE FONDO FIJA (22 FILAS) ==================== -->
+
     <background>
         <band height="812" splitType="Stretch">
             <rectangle>
@@ -76,7 +76,7 @@
         </band>
     </background>
 
-    <!-- ==================== ENCABEZADO REPETITIVO ==================== -->
+
     <pageHeader>
         <band height="142">
             <image scaleImage="RetainShape" vAlign="Middle" hAlign="Left" onErrorType="Blank">
@@ -131,7 +131,7 @@
         </band>
     </pageHeader>
 
-    <!-- ==================== CABECERA DE TABLA ==================== -->
+
     <columnHeader>
         <band height="20">
             <rectangle><reportElement x="0" y="0" width="555" height="20" backcolor="#E0E0E0"/></rectangle>
@@ -142,7 +142,7 @@
         </band>
     </columnHeader>
 
-    <!-- ==================== FILAS DE DETALLE (DINÁMICAS OPACAS) ==================== -->
+
     <detail>
         <band height="18" splitType="Prevent">
             <textField textAdjust="StretchHeight" isBlankWhenNull="true">
@@ -172,7 +172,7 @@
         </band>
     </detail>
 
-    <!-- ==================== PIE DE PÁGINA (TOTALES Y FIRMAS FIJAS) ==================== -->
+
     <pageFooter>
         <band height="255">
             <rectangle><reportElement x="0" y="4" width="380" height="64"/></rectangle>

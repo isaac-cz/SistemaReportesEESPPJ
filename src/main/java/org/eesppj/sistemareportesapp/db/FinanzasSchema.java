@@ -2,7 +2,7 @@ package org.eesppj.sistemareportesapp.db;
 import java.sql.*;
 import java.nio.charset.StandardCharsets;
 import java.io.IOException;
-/** Migración aditiva y atómica. No reemplaza tablas ni datos del sistema original. */
+
 public final class FinanzasSchema {
     private FinanzasSchema() {}
     public static void inicializar() throws SQLException {
@@ -24,7 +24,7 @@ public final class FinanzasSchema {
                 c.setAutoCommit(false);
                 try {
                     columna(c,"personal","oficina","TEXT NOT NULL DEFAULT ''");
-                    for (String sentencia : sql.split("-- @statement")) if (!sentencia.isBlank()) s.execute(sentencia.trim());
+                    for (String sentencia : sql.replace("\r\n", "\n").split("\n[\\t ]*\n+")) if (!sentencia.isBlank()) s.execute(sentencia.trim());
                     columna(c,"caja_chica_periodos","fecha_cierre","TEXT");
                     columna(c,"caja_chica_periodos","observaciones_cierre","TEXT");
                     columna(c,"caja_chica_periodos","fecha_reapertura","TEXT");

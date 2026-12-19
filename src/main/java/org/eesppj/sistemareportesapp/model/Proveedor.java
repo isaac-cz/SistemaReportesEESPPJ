@@ -17,7 +17,7 @@ public class Proveedor {
         this.telefono = telefono;
     }
 
-    public Proveedor() {} // Constructor vacío
+    public Proveedor() {}
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }

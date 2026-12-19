@@ -26,7 +26,7 @@ public class OrdenCompraDAO {
         } catch (SQLException e) { throw new IllegalStateException("No se pudo consultar la numeración del periodo.",e); }
     }
 
-    /** Crea (INSERT) una nueva Orden de Compra y suma el stock comprado. */
+
     public int guardarOrdenYActualizarStock(int idManual, Proveedor proveedor, String concepto, String fecha, String tipoComprobante,
                                             String numeroComprobante, String tipoEmision, String fechaEmision,
                                             double subTotal, double igv, double totalNeto, List<FilaOrdenCompra> detalles) {
@@ -39,7 +39,7 @@ public class OrdenCompraDAO {
 
         int aplicaIgv = "FACTURA".equals(tipoComprobante) ? 1 : 0;
 
-        // 1. Añadimos la columna 'id' al INSERT y un '?' extra
+
         String sqlOrden = "INSERT INTO ordenes_compra (id, proveedor_id, concepto, fecha, aplica_igv, tipo_comprobante, numero_comprobante, tipo_emision, fecha_emision, sub_total, igv, total) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         Connection conn = null;
@@ -49,13 +49,13 @@ public class OrdenCompraDAO {
 
             int proveedorId = gestionarProveedor(conn, proveedor);
 
-            // Ya no esperamos a que la BD nos dé el ID, usamos el que mandó la interfaz
+
             int ordenId = numeracion.reservarId(conn, idManual);
 
-            // 2. Quitamos el Statement.RETURN_GENERATED_KEYS porque ya sabemos el ID
+
             try (PreparedStatement pstOrden = conn.prepareStatement(sqlOrden)) {
-                pstOrden.setInt(1, ordenId); // Se inserta el ID manual en la posición 1
-                pstOrden.setInt(2, proveedorId); // Se desplazaron todos +1
+                pstOrden.setInt(1, ordenId);
+                pstOrden.setInt(2, proveedorId);
                 pstOrden.setString(3, concepto.trim().toUpperCase());
                 pstOrden.setString(4, fecha);
                 pstOrden.setInt(5, aplicaIgv);
@@ -69,7 +69,7 @@ public class OrdenCompraDAO {
                 pstOrden.executeUpdate();
             }
 
-            // 3. Procesamos los detalles usando el mismo ordenId manual
+
             procesarDetallesYSumarStock(conn, ordenId, detalles);
 
             ClasificadoresOrdenDAO.guardar(conn, ClasificadoresOrdenDAO.Tipo.COMPRA, ordenId, presupuesto);
@@ -86,11 +86,11 @@ public class OrdenCompraDAO {
         }
     }
 
-    /**
-     * Actualiza (UPDATE) una Orden de Compra ya existente conservando el mismo número (id).
-     * Revierte el efecto de stock del detalle anterior, lo reemplaza por el nuevo y vuelve
-     * a aplicar el stock correspondiente. Todo dentro de una única transacción atómica.
-     */
+
+
+
+
+
     public boolean actualizarOrdenYAjustarStock(int ordenId, Proveedor proveedor, String concepto, String fecha,
                                                 String tipoComprobante, String numeroComprobante, String tipoEmision, String fechaEmision,
                                                 double subTotal, double igv, double totalNeto, List<FilaOrdenCompra> detalles) {
@@ -115,16 +115,16 @@ public class OrdenCompraDAO {
 
             int proveedorId = gestionarProveedor(conn, proveedor);
 
-            // 1. Revertir el stock que había sumado la versión anterior de esta orden
+
             revertirStockDeDetalles(conn, "detalles_orden_compra", ordenId, true);
 
-            // 2. Borrar el detalle anterior
+
             try (PreparedStatement pstDel = conn.prepareStatement("DELETE FROM detalles_orden_compra WHERE orden_id = ?")) {
                 pstDel.setInt(1, ordenId);
                 pstDel.executeUpdate();
             }
 
-            // 3. Actualizar la cabecera (conserva el mismo id / número de orden)
+
             try (PreparedStatement pstUpd = conn.prepareStatement(sqlUpdateOrden)) {
                 pstUpd.setInt(1, proveedorId);
                 pstUpd.setString(2, concepto.trim().toUpperCase());
@@ -145,7 +145,7 @@ public class OrdenCompraDAO {
                 }
             }
 
-            // 4. Insertar el nuevo detalle y volver a sumar el stock correspondiente
+
             procesarDetallesYSumarStock(conn, ordenId, detalles);
 
             ClasificadoresOrdenDAO.guardar(conn, ClasificadoresOrdenDAO.Tipo.COMPRA, ordenId, presupuesto);
@@ -161,7 +161,7 @@ public class OrdenCompraDAO {
         }
     }
 
-    /** Recupera la cabecera + detalle de una orden para precargarla en la pantalla de edición. */
+
     public OrdenCompraData obtenerPorId(int ordenId) {
         String sqlCab = "SELECT * FROM ordenes_compra WHERE id = ?";
         String sqlDet = "SELECT * FROM detalles_orden_compra WHERE orden_id = ?";
@@ -232,7 +232,7 @@ public class OrdenCompraDAO {
         }
     }
 
-    /** Lista resumida de todas las Órdenes de Compra guardadas, para el buscador de edición. */
+
     public List<OrdenResumen> obtenerResumenes() {
         List<OrdenResumen> lista = new ArrayList<>();
         String sql = "SELECT oc.numero AS id, oc.fecha, oc.concepto, oc.total, p.senores, p.ruc " +
@@ -253,7 +253,7 @@ public class OrdenCompraDAO {
         return lista;
     }
 
-    // ================== HELPERS PRIVADOS COMPARTIDOS (INSERT y UPDATE) ==================
+
 
     private int gestionarProveedor(Connection conn, Proveedor proveedor) throws SQLException {
         String sqlBuscarPorRuc = "SELECT id FROM proveedores_compra WHERE ruc = ?";
@@ -301,10 +301,10 @@ public class OrdenCompraDAO {
         return proveedorId;
     }
 
-    /**
-     * Revierte (resta) el stock que se había sumado con el detalle previo de una orden, antes
-     * de borrarlo, para que el UPDATE no duplique el efecto sobre el inventario.
-     */
+
+
+
+
     private void revertirStockDeDetalles(Connection conn, String tablaDetalle, int ordenId, boolean sumaba) throws SQLException {
         String sqlLeer = "SELECT articulo_id, cantidad FROM " + tablaDetalle + " WHERE orden_id = ?";
         String sqlRevertir = "UPDATE inventario_articulos SET stock = stock " + (sumaba ? "- ?" : "+ ?") + " WHERE id = ?";
@@ -316,7 +316,7 @@ public class OrdenCompraDAO {
                 while (rs.next()) {
                     pstRevertir.setDouble(1, rs.getDouble("cantidad"));
                     pstRevertir.setInt(2, rs.getInt("articulo_id"));
-                    pstRevertir.executeUpdate(); // Si el artículo ya no existe, simplemente no afecta filas
+                    pstRevertir.executeUpdate();
                 }
             }
         }

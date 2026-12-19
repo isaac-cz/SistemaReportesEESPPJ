@@ -1,6 +1,6 @@
 package org.eesppj.sistemareportesapp.util;
 
-/** Validaciones de entrada compartidas; conserva los ceros iniciales del documento. */
+
 public final class ValidacionDatos {
     private ValidacionDatos() { }
     public static String texto(String valor) { return valor == null ? "" : valor.trim(); }

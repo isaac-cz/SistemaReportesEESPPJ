@@ -4,7 +4,7 @@ import org.eesppj.sistemareportesapp.model.*;
 import java.sql.*;
 import java.util.*;
 
-/** Todas las operaciones patrimoniales quedan aisladas de artículos, PECOSA y Banda Sinfónica. */
+
 public final class PatrimonioDAO {
     private static final String CAMPOS="codigo,denominacion,marca,modelo,color,serie,dimensiones,situacion,estado,observaciones,procedimiento,otros";
     private static final String INSERT="INSERT INTO patrimonio_bienes(oficina_id,"+CAMPOS+",huella_importacion) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
@@ -24,7 +24,7 @@ public final class PatrimonioDAO {
             s.setString(1,nombre(nombre));s.setInt(2,id);exigir(s.executeUpdate());
         }
     }
-    /** La UI confirma expresamente el número de bienes que se eliminarán junto con la oficina. */
+
     public void eliminarOficina(int id) throws SQLException {
         try(Connection c=DatabaseManager.getConnection()) {c.setAutoCommit(false);
             try(PreparedStatement b=c.prepareStatement("DELETE FROM patrimonio_bienes WHERE oficina_id=?");PreparedStatement o=c.prepareStatement("DELETE FROM patrimonio_oficinas WHERE id=?")) {
@@ -57,7 +57,7 @@ public final class PatrimonioDAO {
     public void eliminarBien(int id,int oficina) throws SQLException {
         try(Connection c=DatabaseManager.getConnection();PreparedStatement s=c.prepareStatement("DELETE FROM patrimonio_bienes WHERE id=? AND oficina_id=?")){s.setInt(1,id);s.setInt(2,oficina);exigir(s.executeUpdate());}
     }
-    /** Traslado atómico: si falta un bien o su origen cambió, ninguno se mueve. */
+
     public void trasladar(int origen,int destino,List<Integer> ids) throws SQLException {
         if(origen==destino||ids.isEmpty())throw new SQLException("Seleccione bienes y una oficina de destino diferente.");
         try(Connection c=DatabaseManager.getConnection()) {c.setAutoCommit(false);
@@ -69,7 +69,7 @@ public final class PatrimonioDAO {
         }
     }
     public record Importado(BienPatrimonial bien,String huella) { }
-    /** Importación aditiva; la huella de hoja, fila y contenido evita repetir la misma importación. */
+
     public int importar(int oficina,List<Importado> datos) throws SQLException {
         try(Connection c=DatabaseManager.getConnection()) {c.setAutoCommit(false);int nuevos=0;
             try {comprobarOficina(c,oficina);

@@ -57,7 +57,7 @@ public class PersonalController implements Initializable, VistaModulo {
         cmbSituacion.setItems(FXCollections.observableArrayList("Contratado", "Nombrado"));
         cmbTipoContrato.setItems(FXCollections.observableArrayList("Bolsa de horas", "Horas completas"));
 
-        // Lógica de visibilidad para "Tipo de contrato"
+
         cmbSituacion.valueProperty().addListener((obs, oldVal, newVal) -> {
             if ("Contratado".equals(newVal)) {
                 cmbTipoContrato.setVisible(true);

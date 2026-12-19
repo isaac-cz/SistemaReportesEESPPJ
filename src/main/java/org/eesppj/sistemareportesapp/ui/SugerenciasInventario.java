@@ -9,10 +9,10 @@ import javafx.scene.input.KeyCode;
 import java.util.List;
 import java.util.Locale;
 
-/** Catálogo de sugerencias definido en código. Nunca asigna stock ni persiste datos. */
+
 public final class SugerenciasInventario {
     public record Sugerencia(String descripcion, String unidad, String marca, Double precio) { }
-    // Sin precios ni marcas inventados: los valores opcionales permanecen editables.
+
     public static final List<Sugerencia> CATALOGO = List.of(
             new Sugerencia("PAPEL BOND A4 75GR", "MILLAR", "", null),
             new Sugerencia("PAPEL BOND A4 80GR", "MILLAR", "", null),

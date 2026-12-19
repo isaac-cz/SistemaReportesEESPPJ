@@ -10,7 +10,7 @@
 
 
 
-    <!-- Fuente por defecto para todo el reporte -->
+
 
     <style name="Base" isDefault="true" fontName="Arial" fontSize="10"/>
 
@@ -24,13 +24,13 @@
 
 
 
-    <!-- ==================== LOGO INSTITUCIONAL ==================== -->
+
 
     <parameter name="LOGO_PATH" class="java.awt.Image" isForPrompting="false"/>
 
 
 
-    <!-- ==================== PARÁMETROS DE CABECERA ==================== -->
+
 
     <parameter name="numeroPecosa" class="java.lang.String"/>
 
@@ -48,7 +48,7 @@
 
 
 
-    <!-- ==================== CAMPOS DE LA TABLA ==================== -->
+
 
     <field name="numero" class="java.lang.Integer"/>
 
@@ -70,17 +70,17 @@
 
 
 
-    <!-- La tabla se dibuja por filas; no se superpone una cuadrícula fija. -->
 
 
 
-    <!-- ==================== ENCABEZADO DE PÁGINA (SE REPITE EN CADA HOJA) ==================== -->
+
+
 
     <pageHeader>
 
         <band height="132">
 
-            <!-- LOGO INSTITUCIONAL -->
+
 
             <image scaleImage="RetainShape" vAlign="Middle" hAlign="Left" onErrorType="Blank">
 
@@ -92,7 +92,7 @@
 
 
 
-            <!-- TÍTULO PRINCIPAL -->
+
 
             <textField isBlankWhenNull="true">
 
@@ -110,7 +110,7 @@
 
 
 
-            <!-- ==================== RECUADRO 1: DATOS DE PERSONAL Y SOLICITUD ==================== -->
+
 
             <rectangle>
 
@@ -122,7 +122,7 @@
 
 
 
-            <!-- Centro de costo/oficina -->
+
 
             <staticText>
 
@@ -156,7 +156,7 @@
 
 
 
-            <!-- Entregar a -->
+
 
             <staticText>
 
@@ -190,7 +190,7 @@
 
 
 
-            <!-- Almacén -->
+
 
             <staticText>
 
@@ -224,7 +224,7 @@
 
 
 
-            <!-- Destino -->
+
 
             <staticText>
 
@@ -258,7 +258,7 @@
 
 
 
-            <!-- Justificación -->
+
 
             <staticText>
 
@@ -292,7 +292,7 @@
 
 
 
-            <!-- ==================== RECUADRO 2: FECHA Y LUGAR ==================== -->
+
 
             <rectangle>
 
@@ -350,7 +350,7 @@
 
 
 
-    <!-- ==================== CABECERA DE TABLA (SE REPITE EN CADA HOJA) ==================== -->
+
 
     <columnHeader>
 
@@ -508,15 +508,15 @@
 
 
 
-    <!-- ==================== DETALLE DE FILAS ==================== -->
+
 
     <detail>
 
-        <!-- splitType="Prevent" evita que una fila alta se corte por la mitad entre dos páginas -->
+
 
         <band height="18" splitType="Prevent">
 
-            <!-- Las celdas comparten la altura de la fila más alta. -->
+
 
             <textField textAdjust="StretchHeight" isBlankWhenNull="true">
 
@@ -632,7 +632,7 @@
 
 
 
-    <!-- ==================== GRUPO DE CORTE ESTRICTO CADA 15 FILAS ==================== -->
+
 
     <pageFooter>
 

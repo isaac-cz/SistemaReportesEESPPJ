@@ -2,7 +2,7 @@ package org.eesppj.sistemareportesapp.db;
 
 import java.sql.*;
 
-/** Mantiene los ID internos y todas sus relaciones; separa el número visible por periodo. */
+
 final class MigracionPeriodos {
     private MigracionPeriodos() { }
     static void aplicar(Connection c) throws SQLException {

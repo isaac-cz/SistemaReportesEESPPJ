@@ -4,9 +4,9 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
-/**
- * Utilidad simple para no almacenar contraseñas en texto plano en la base de datos.
- */
+
+
+
 public class PasswordUtil {
 
     public static String hash(String textoPlano) {

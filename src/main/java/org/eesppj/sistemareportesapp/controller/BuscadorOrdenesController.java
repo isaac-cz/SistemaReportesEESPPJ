@@ -15,17 +15,17 @@ import org.eesppj.sistemareportesapp.model.OrdenResumen;
 
 import java.util.List;
 
-/**
- * Buscador genérico y reutilizable para localizar una Orden de Compra, una Orden de
- * Servicio o un Pedido de Salida (PECOSA) ya guardado, y seleccionarlo para su edición.
- *
- * El controlador que abre este modal debe:
- *  1) Obtener la lista de {@link OrdenResumen} desde el DAO correspondiente
- *     (obtenerResumenes()).
- *  2) Llamar a setTitulo(...) y cargarDatos(...).
- *  3) Mostrar el modal con showAndWait().
- *  4) Leer getIdSeleccionado() al cerrar; si no es null, cargar esa orden para editar.
- */
+
+
+
+
+
+
+
+
+
+
+
 public class BuscadorOrdenesController {
 
     @FXML private Label lblTitulo;
@@ -83,7 +83,7 @@ public class BuscadorOrdenesController {
                 o.getNumeroFormateado().toLowerCase().contains(t) ||
                         (o.getReferencia() != null && o.getReferencia().toLowerCase().contains(t)) ||
                         (o.getDetalleExtra() != null && o.getDetalleExtra().toLowerCase().contains(t)) ||
-                        (o.getJustificacion() != null && o.getJustificacion().toLowerCase().contains(t)) // Permite buscar por justificación
+                        (o.getJustificacion() != null && o.getJustificacion().toLowerCase().contains(t))
         );
         tablaOrdenes.setItems(filtrados);
     }

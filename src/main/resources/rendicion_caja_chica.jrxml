@@ -33,7 +33,7 @@
         <field name="monto" class="java.math.BigDecimal"/>
     </subDataset>
 
-    <!-- Parámetros Caratula -->
+
     <parameter name="P_LOGO_1" class="java.lang.Object"/>
     <parameter name="P_LOGO_2" class="java.lang.Object"/>
     <parameter name="P_NUMERO_INFORME" class="java.lang.String"/>
@@ -55,7 +55,7 @@
     <parameter name="P_NORMALES_DATASOURCE" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
     <parameter name="P_ANIO_NOMBRE" class="java.lang.String"/>
 
-    <!-- Campos Dinámicos para la lista iterativa de Declaraciones Juradas -->
+
     <field name="apellidos" class="java.lang.String"/>
     <field name="nombres" class="java.lang.String"/>
     <field name="dni" class="java.lang.String"/>
@@ -64,9 +64,7 @@
     <field name="totalLetras" class="java.lang.String"/>
     <field name="detalleGastos" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 
-    <!-- ==========================================================
-         HOJA 1: CARATULA PRINCIPAL
-         ========================================================== -->
+
     <title>
         <band height="640" splitType="Stretch">
             <image scaleImage="RetainShape" isUsingCache="true" onErrorType="Blank">
@@ -100,14 +98,14 @@ PEDAGÓGICA PÚBLICA]]></text>
             <textField textAdjust="StretchHeight" isBlankWhenNull="true">
                 <reportElement x="0" y="70" width="495" height="15"/>
                 <textElement textAlignment="Center"><font size="10" isBold="true" isItalic="true"/></textElement>
-                <!-- Se cambia el texto estático por el parámetro que creamos en Java -->
+
                 <textFieldExpression><![CDATA[$P{P_ANIO_NOMBRE}]]></textFieldExpression>
             </textField>
 
             <textField textAdjust="StretchHeight" isBlankWhenNull="true">
                 <reportElement x="0" y="100" width="495" height="15"/>
                 <textElement><font size="10" isBold="true" isUnderline="true"/></textElement>
-                <!-- Se quita toda la concatenación manual, dejando solo la variable pura -->
+
                 <textFieldExpression><![CDATA[$P{P_NUMERO_INFORME}]]></textFieldExpression>
             </textField>
 
@@ -220,9 +218,7 @@ PEDAGÓGICA PÚBLICA]]></text>
         </band>
     </title>
 
-    <!-- ==========================================================
-         ENCABEZADO DE PÁGINA
-         ========================================================== -->
+
     <pageHeader>
         <band height="60">
             <image scaleImage="RetainShape" isUsingCache="true" onErrorType="Blank">
@@ -255,11 +251,9 @@ PEDAGÓGICA PÚBLICA]]></text>
         </band>
     </pageHeader>
 
-    <!-- ==========================================================
-         DETALLES DINÁMICOS
-         ========================================================== -->
+
     <detail>
-        <!-- BANDA 1: TABLAS DE GASTOS NORMALES (Imprime 1 sola vez) -->
+
         <band height="70" splitType="Stretch">
             <printWhenExpression><![CDATA[$V{REPORT_COUNT} == 1 && $P{P_HAS_NORMALES}]]></printWhenExpression>
 
@@ -329,11 +323,11 @@ PEDAGÓGICA PÚBLICA]]></text>
             </componentElement>
         </band>
 
-        <!-- BANDA 2: DECLARACIONES JURADAS (Se clona por cada trabajador) -->
+
         <band height="430" splitType="Stretch">
             <printWhenExpression><![CDATA[$F{apellidos} != null]]></printWhenExpression>
 
-            <!-- Salto de página para separar de las tablas y entre diferentes trabajadores -->
+
             <break>
                 <reportElement x="0" y="2" width="100" height="1">
                     <printWhenExpression><![CDATA[$P{P_HAS_NORMALES} || $V{REPORT_COUNT} > 1]]></printWhenExpression>
@@ -367,12 +361,12 @@ PEDAGÓGICA PÚBLICA]]></text>
                             <dataSourceExpression><![CDATA[$F{detalleGastos}]]></dataSourceExpression>
                         </datasetRun>
 
-                        <!-- COLUMNA 1: FECHA -->
+
                         <jr:column width="120">
                             <jr:columnHeader height="25">
                                 <staticText><reportElement mode="Opaque" backcolor="#EFEFEF" x="0" y="0" width="120" height="25"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement><text><![CDATA[FECHA]]></text></staticText>
                             </jr:columnHeader>
-                            <!-- AJUSTE VISUAL: Quitamos el borde derecho -->
+
                             <jr:columnFooter height="20">
                                 <staticText>
                                     <reportElement mode="Opaque" backcolor="#EFEFEF" x="0" y="0" width="120" height="20"/>
@@ -390,12 +384,12 @@ PEDAGÓGICA PÚBLICA]]></text>
                             </jr:detailCell>
                         </jr:column>
 
-                        <!-- COLUMNA 2: DESCRIPCIÓN -->
+
                         <jr:column width="250">
                             <jr:columnHeader height="25">
                                 <staticText><reportElement mode="Opaque" backcolor="#EFEFEF" x="0" y="0" width="250" height="25"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement><text><![CDATA[DESCRIPCIÓN]]></text></staticText>
                             </jr:columnHeader>
-                            <!-- AJUSTE VISUAL: Quitamos el borde izquierdo -->
+
                             <jr:columnFooter height="20">
                                 <staticText>
                                     <reportElement mode="Opaque" backcolor="#EFEFEF" x="0" y="0" width="250" height="20"/>
@@ -414,7 +408,7 @@ PEDAGÓGICA PÚBLICA]]></text>
                             </jr:detailCell>
                         </jr:column>
 
-                        <!-- COLUMNA 3: IMPORTE -->
+
                         <jr:column width="125">
                             <jr:columnHeader height="25">
                                 <staticText><reportElement mode="Opaque" backcolor="#EFEFEF" x="0" y="0" width="125" height="25"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement><text><![CDATA[IMPORTE TOTAL]]></text></staticText>

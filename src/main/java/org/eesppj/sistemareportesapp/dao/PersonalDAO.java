@@ -54,7 +54,7 @@ public class PersonalDAO {
         actualizar(personal, false);
     }
 
-    /** El formulario de Personal incluye oficina; los consumidores anteriores la conservan. */
+
     public void actualizar(Personal personal, boolean incluirOficina) {
         personal.setDni(org.eesppj.sistemareportesapp.util.ValidacionDatos.dni(personal.getDni()));
         String sql = "UPDATE personal SET dni = ?, nombres_apellidos = ?, centro_costo_oficina = ?, anio_ingreso = ?, situacion = ?, tipo_contrato = ?, oficina = COALESCE(?, oficina) WHERE id = ?";

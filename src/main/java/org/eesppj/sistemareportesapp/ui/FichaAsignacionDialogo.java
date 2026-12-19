@@ -11,7 +11,7 @@ import org.eesppj.sistemareportesapp.service.FichaAsignacionService;
 import java.io.File;
 import java.util.*;
 
-/** Datos y selección en una ventana modal; la acción Generar Nuevo permite preparar otra ficha. */
+
 public final class FichaAsignacionDialogo {
     private FichaAsignacionDialogo() { }
     public static void abrir(OficinaPatrimonial oficina,List<BienPatrimonial> bienes) {
@@ -45,7 +45,7 @@ public final class FichaAsignacionDialogo {
             }catch(Exception ex){e.consume();PatrimonioController.error(ex);}
         });d.showAndWait();
     }
-    /** Mantiene el mensaje abierto si falla el visor o la apertura de la carpeta. */
+
     private static boolean resultado(File pdf) {
         Alert a=Dialogos.alerta(Alert.AlertType.INFORMATION);a.setTitle("Ficha de asignación generada");a.setHeaderText(null);a.setContentText("¡Ficha de asignación generada!\n¿Qué desea hacer a continuación?");
         ButtonType ver=new ButtonType("Ver / Imprimir PDF"),nuevo=new ButtonType("Generar Nuevo"),carpeta=new ButtonType("Mostrar en carpeta");a.getButtonTypes().setAll(ver,nuevo,carpeta);

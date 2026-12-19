@@ -10,7 +10,7 @@ import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.*;
 
-/** Cierre explícito. Journal durable para recuperar movimientos interrumpidos sin restaurar la BD. */
+
 public final class CierrePeriodosService {
     private static final Path DIARIO=Path.of(".cierre-periodo.properties");
     private CierrePeriodosService() { }
@@ -55,7 +55,7 @@ public final class CierrePeriodosService {
         try(Connection c=DatabaseManager.getConnection()) {
             c.setAutoCommit(false);
             try {
-                // Adquirir el bloqueo SQLite antes de obtener la foto de cierre.
+
                 try(PreparedStatement s=c.prepareStatement("UPDATE periodos SET activo=activo WHERE id=? AND activo=1")) {
                     s.setInt(1,actual);if(s.executeUpdate()!=1)throw new IllegalStateException("El periodo activo cambió.");
                 }
@@ -89,7 +89,7 @@ public final class CierrePeriodosService {
                 throw e;
             }
         }
-        // Si limpiar el journal falla, el siguiente inicio reconoce el commit y lo termina.
+
         try { Files.deleteIfExists(DIARIO); }catch(IOException e){System.err.println("Cierre completado; journal pendiente: "+e.getMessage());}
         return new PeriodoDAO().activo();
     }
@@ -103,7 +103,7 @@ public final class CierrePeriodosService {
         } finally { Files.deleteIfExists(temp); }
     }
 
-    /** Revierte solo carpetas de un cierre que SQLite no confirmó; nunca restaura la base automáticamente. */
+
     public static synchronized void recuperar() throws Exception {
         if(!Files.exists(DIARIO))return;
         Properties p=new Properties();try(InputStream in=Files.newInputStream(DIARIO)){p.load(in);}
@@ -131,7 +131,7 @@ public final class CierrePeriodosService {
                     Files.move(origen,destino);
                 }
             }
-            Files.delete(viejo); // Solo borra un directorio vacío creado por este cierre.
+            Files.delete(viejo);
         }
         if(Files.exists(nuevoDir)) {
             for(String nombre:List.of("Reportes_PDF","Reportes_Excel"))Files.deleteIfExists(nuevoDir.resolve(nombre));

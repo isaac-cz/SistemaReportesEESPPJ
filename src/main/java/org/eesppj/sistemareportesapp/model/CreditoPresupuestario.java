@@ -15,7 +15,7 @@ public class CreditoPresupuestario {
     public String getClasificador() { return clasificador; }
     public String getDescripcion() { return descripcion; }
 
-    // Este toString es vital para el buscador inteligente
+
     @Override
     public String toString() {
         return clasificador + " - " + descripcion;

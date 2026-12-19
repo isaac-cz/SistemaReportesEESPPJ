@@ -27,14 +27,14 @@
             <version>20.0.1</version>
         </dependency>
 
-        <!-- SQLite JDBC Driver -->
+
         <dependency>
             <groupId>org.xerial</groupId>
             <artifactId>sqlite-jdbc</artifactId>
             <version>3.42.0.0</version>
         </dependency>
 
-        <!-- JasperReports (Para generar el PDF más adelante) -->
+
         <dependency>
             <groupId>net.sf.jasperreports</groupId>
             <artifactId>jasperreports</artifactId>
@@ -53,7 +53,7 @@
             <version>${junit.version}</version>
             <scope>test</scope>
         </dependency>
-        <!-- LIBRERÍAS PARA LEER EXCEL (APACHE POI) -->
+
         <dependency>
             <groupId>org.apache.poi</groupId>
             <artifactId>poi</artifactId>
@@ -70,7 +70,7 @@
             <version>2.18.0</version>
         </dependency>
 
-        <!-- Interfaz: mismo tema e iconografía que el proyecto de referencia -->
+
         <dependency><groupId>io.github.mkpaz</groupId><artifactId>atlantafx-base</artifactId><version>2.0.1</version></dependency>
         <dependency><groupId>org.kordamp.ikonli</groupId><artifactId>ikonli-javafx</artifactId><version>12.3.1</version></dependency>
         <dependency><groupId>org.kordamp.ikonli</groupId><artifactId>ikonli-feather-pack</artifactId><version>12.3.1</version></dependency>
@@ -95,7 +95,7 @@
                 <configuration>
                     <useModulePath>false</useModulePath>
                     <reuseForks>false</reuseForks>
-                    <!-- Las pruebas jamás se ejecutan junto a la base entregada. -->
+
                     <workingDirectory>${project.build.directory}/test-runtime-${maven.build.timestamp}</workingDirectory>
                     <systemPropertyVariables>
                         <proyecto.pruebas>${project.basedir}</proyecto.pruebas>
@@ -117,7 +117,7 @@
                 <version>0.0.8</version>
                 <executions>
                     <execution>
-                        <!-- Default configuration for running with: mvn clean javafx:run -->
+
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>org.eesppj.sistemareportesapp/org.eesppj.sistemareportesapp.HelloApplication
@@ -150,7 +150,7 @@
                                     <resource>jasperreports_extension.properties</resource>
                                 </transformer>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <!-- ESTA DEBE SER LA RUTA A LA NUEVA CLASE MAIN QUE CREASTE EN EL PASO 2 -->
+
                                     <mainClass>org.eesppj.sistemareportesapp.MainApp</mainClass>
                                 </transformer>
                             </transformers>

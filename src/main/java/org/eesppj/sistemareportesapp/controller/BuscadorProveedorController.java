@@ -35,7 +35,7 @@ public class BuscadorProveedorController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        // Mapeo seguro con los getters tradicionales de Proveedor
+
         colDoc.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getRuc()));
         colNombre.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getSenores()));
         colDireccion.setCellValueFactory(cellData -> new SimpleStringProperty(
@@ -47,7 +47,7 @@ public class BuscadorProveedorController implements Initializable {
 
         cargarProveedores();
 
-        // Filtro en tiempo real por documento o razón social
+
         listaFiltrada = new FilteredList<>(listaProveedores, p -> true);
         txtFiltro.textProperty().addListener((obs, oldVal, newVal) -> {
             listaFiltrada.setPredicate(prov -> {
@@ -61,7 +61,7 @@ public class BuscadorProveedorController implements Initializable {
 
         tablaProveedores.setItems(listaFiltrada);
 
-        // Doble clic para seleccionar directamente
+
         tablaProveedores.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2 && tablaProveedores.getSelectionModel().getSelectedItem() != null) {
                 seleccionarProveedorDeTabla(null);

@@ -11,7 +11,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.UUID;
 
-/** Flujo compartido de confirmación, guardado y apertura; no modifica los formatos de las hojas. */
+
 public final class ExportacionExcel {
     @FunctionalInterface public interface Generador { void exportar(File destino) throws Exception; }
     public enum Modulo {
@@ -30,7 +30,7 @@ public final class ExportacionExcel {
                 modulo == Modulo.PROVEEDORES, modulo == Modulo.BANDA));
     }
 
-    /** False mantiene abierto el selector en cancelación o error. */
+
     public static boolean generar(String descripcion, String prefijo, Generador generador) {
         Alert confirmar = Dialogos.alerta(Alert.AlertType.CONFIRMATION);
         confirmar.setTitle("Confirmar exportación Excel");
@@ -47,7 +47,7 @@ public final class ExportacionExcel {
         } catch (Exception e) { error("No se pudo generar el reporte Excel", e); return false; }
     }
 
-    /** Publica solo una exportación completada; nunca sobrescribe un archivo anterior. */
+
     public static File guardar(String prefijo, Generador generador) throws Exception {
         Path carpeta = Files.createDirectories(org.eesppj.sistemareportesapp.service.RutasPeriodo.excelActual());
         String fecha = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss_SSS"));

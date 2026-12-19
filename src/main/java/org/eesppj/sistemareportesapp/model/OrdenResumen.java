@@ -8,7 +8,7 @@ public class OrdenResumen {
     private final Double total;
     private final String justificacion;
 
-    // Constructor original (usado por Compras y Servicios)
+
     public OrdenResumen(int id, String fecha, String referencia, String detalleExtra, Double total) {
         this.id = id;
         this.fecha = fecha;
@@ -18,7 +18,7 @@ public class OrdenResumen {
         this.justificacion = "";
     }
 
-    // Nuevo constructor (usado por PECOSA)
+
     public OrdenResumen(int id, String fecha, String referencia, String detalleExtra, Double total, String justificacion) {
         this.id = id;
         this.fecha = fecha;

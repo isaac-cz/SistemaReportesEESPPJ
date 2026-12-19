@@ -10,9 +10,9 @@ import java.util.List;
 
 public class UsuarioDAO {
 
-    /**
-     * Valida usuario y contraseña. Devuelve el Usuario si las credenciales son correctas, o null si no lo son.
-     */
+
+
+
     public Usuario autenticar(String usuario, String passwordPlano) {
         if (usuario == null || passwordPlano == null) return null;
 
@@ -64,10 +64,10 @@ public class UsuarioDAO {
         return lista;
     }
 
-    /**
-     * Actualiza el nombre de usuario y/o la contraseña de un usuario existente.
-     * Pasar null (o cadena vacía) en cualquiera de los dos parámetros para no modificar ese dato.
-     */
+
+
+
+
     public boolean actualizarCredenciales(int id, String nuevoUsuario, String nuevaPasswordPlano) {
         boolean cambiaUsuario = nuevoUsuario != null && !nuevoUsuario.trim().isEmpty();
         boolean cambiaPassword = nuevaPasswordPlano != null && !nuevaPasswordPlano.trim().isEmpty();

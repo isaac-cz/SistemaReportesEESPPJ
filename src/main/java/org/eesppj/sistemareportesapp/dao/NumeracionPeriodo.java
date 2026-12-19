@@ -2,7 +2,7 @@ package org.eesppj.sistemareportesapp.dao;
 
 import java.sql.*;
 
-/** Contexto por instancia de DAO: elegir un periodo en una vista no cambia las otras. */
+
 public final class NumeracionPeriodo {
     public enum Tipo {
         COMPRA("ordenes_compra"), SERVICIO("ordenes_servicio"), PECOSA("reportes");
@@ -26,7 +26,7 @@ public final class NumeracionPeriodo {
         }
     }
     public int reservarId(Connection c,int numero) throws SQLException {
-        // Conserva la identidad previa cuando es posible; los periodos posteriores pueden repetir el número.
+
         try(PreparedStatement s=c.prepareStatement("SELECT 1 FROM "+tipo.tabla+" WHERE id=?")) {
             s.setInt(1,numero);try(ResultSet r=s.executeQuery()){if(!r.next())return numero;}
         }

@@ -6,7 +6,7 @@ import javafx.scene.control.cell.CheckBoxTableCell;
 import javafx.scene.layout.*;
 import org.eesppj.sistemareportesapp.model.BienPatrimonial;
 import java.util.*;
-/** Selección de todos los bienes de la oficina, independiente del filtro/página del inventario. */
+
 public final class SeleccionPatrimonial extends VBox {
     private record Fila(BienPatrimonial bien,BooleanProperty marcada) { }
     private final List<Fila> filas;

@@ -2,10 +2,10 @@ package org.eesppj.sistemareportesapp.model;
 
 import java.util.List;
 
-/**
- * Contenedor de la cabecera + detalle de una Orden de Compra ya guardada,
- * usado para precargar la pantalla de generación cuando se entra en modo edición.
- */
+
+
+
+
 public class OrdenCompraData {
     public int id;
     public Proveedor proveedor;

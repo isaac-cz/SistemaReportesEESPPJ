@@ -12,7 +12,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.util.*;
 
-/** Una hoja por oficina elegida; las once columnas visibles, con el estilo institucional existente. */
+
 public final class PatrimonioExcelService {
     private PatrimonioExcelService() { }
 
@@ -53,7 +53,7 @@ public final class PatrimonioExcelService {
                     Row registro = hoja.createRow(fila++);
                     for (int i = 0; i < columnas; i++) {
                         Cell celda = registro.createCell(i);
-                        // Todos son datos textuales: conservar códigos, ceros, series y anotaciones.
+
                         celda.setCellValue(bien.texto(i));
                         celda.setCellStyle(estilos.get("RowText"));
                     }

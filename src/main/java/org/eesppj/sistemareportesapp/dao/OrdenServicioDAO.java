@@ -23,7 +23,7 @@ public class OrdenServicioDAO {
         } catch (SQLException e) { throw new IllegalStateException("No se pudo consultar la numeración del periodo.",e); }
     }
 
-    /** Crea (INSERT) una nueva Orden de Servicio. */
+
     public int guardarOrdenServicio(int idManual, Proveedor proveedor, String referencia, String fecha,
                                     String tipoComprobante, int aplicaRetencion,
                                     String numeroComprobante, String tipoEmision, String fechaEmision, String ppd,
@@ -38,7 +38,7 @@ public class OrdenServicioDAO {
                                     double subTotal, double impuesto, double totalNeto,
                                     List<FilaOrdenServicio> detalles, List<FilaPresupuesto> presupuesto) {
 
-        // 1. Añadimos la columna 'id' al INSERT y un '?' extra
+
         String sqlOrden = "INSERT INTO ordenes_servicio (id, proveedor_id, referencia, fecha, tipo_comprobante, aplica_retencion, numero_comprobante, tipo_emision, fecha_emision, ppd, sub_total, impuesto, total) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         Connection conn = null;
         try {
@@ -47,13 +47,13 @@ public class OrdenServicioDAO {
 
             int proveedorId = gestionarProveedor(conn, proveedor);
 
-            // Ya no esperamos a que la BD nos dé el ID, usamos el que mandó la interfaz
+
             int ordenId = numeracion.reservarId(conn, idManual);
 
-            // 2. Quitamos el Statement.RETURN_GENERATED_KEYS porque ya sabemos el ID
+
             try (PreparedStatement pstOrden = conn.prepareStatement(sqlOrden)) {
-                pstOrden.setInt(1, ordenId); // Se inserta el ID manual en la posición 1
-                pstOrden.setInt(2, proveedorId); // Se desplazaron todos +1
+                pstOrden.setInt(1, ordenId);
+                pstOrden.setInt(2, proveedorId);
                 pstOrden.setString(3, referencia.trim().toUpperCase());
                 pstOrden.setString(4, fecha);
                 pstOrden.setString(5, tipoComprobante);
@@ -68,7 +68,7 @@ public class OrdenServicioDAO {
                 pstOrden.executeUpdate();
             }
 
-            // 3. Procesamos los detalles usando el mismo ordenId manual
+
             insertarDetalles(conn, ordenId, detalles);
 
             ClasificadoresOrdenDAO.guardar(conn, ClasificadoresOrdenDAO.Tipo.SERVICIO, ordenId, presupuesto);
@@ -85,9 +85,9 @@ public class OrdenServicioDAO {
         }
     }
 
-    /**
-     * Actualiza (UPDATE) una Orden de Servicio ya existente conservando el mismo número (id).
-     */
+
+
+
     public boolean actualizarOrdenServicio(int ordenId, Proveedor proveedor, String referencia, String fecha,
                                            String tipoComprobante, int aplicaRetencion, String numeroComprobante,
                                            String tipoEmision, String fechaEmision, String ppd, double subTotal, double impuesto, double totalNeto,
@@ -153,7 +153,7 @@ public class OrdenServicioDAO {
         }
     }
 
-    /** Recupera la cabecera + detalle de una orden para precargarla en la pantalla de edición. */
+
     public OrdenServicioData obtenerPorId(int ordenId) {
         String sqlCab = "SELECT * FROM ordenes_servicio WHERE id = ?";
         String sqlDet = "SELECT * FROM detalles_orden_servicio WHERE orden_id = ?";
@@ -219,7 +219,7 @@ public class OrdenServicioDAO {
         }
     }
 
-    /** Lista resumida de todas las Órdenes de Servicio guardadas, para el buscador de edición. */
+
     public List<OrdenResumen> obtenerResumenes() {
         List<OrdenResumen> lista = new ArrayList<>();
         String sql = "SELECT os.numero AS id, os.fecha, os.referencia, os.total, p.senores, p.ruc " +
@@ -240,7 +240,7 @@ public class OrdenServicioDAO {
         return lista;
     }
 
-    // ================== HELPERS PRIVADOS COMPARTIDOS (INSERT y UPDATE) ==================
+
 
     private int gestionarProveedor(Connection conn, Proveedor proveedor) throws SQLException {
         String sqlBuscarPorRuc = "SELECT id FROM proveedores_compra WHERE ruc = ?";

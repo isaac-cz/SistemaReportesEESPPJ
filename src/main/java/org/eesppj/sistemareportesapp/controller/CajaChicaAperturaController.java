@@ -22,7 +22,7 @@ public class CajaChicaAperturaController implements Initializable {
     @FXML private DatePicker dateFechaEmision;
 
     private CajaChicaMainController mainController;
-    private Integer periodoIdEdicion = null; // Null si es nuevo, con ID si es edición.
+    private Integer periodoIdEdicion = null;
 
     public void setMainController(CajaChicaMainController mainController) {
         this.mainController = mainController;
@@ -30,19 +30,18 @@ public class CajaChicaAperturaController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        // Bloquear el campo para que el usuario no pueda editar el código del periodo
+
         txtPeriodo.setEditable(false);
         txtPeriodo.getStyleClass().add("solo-lectura");
 
-        // Generamos el periodo automáticamente (Ej. 01-2026).
-        // Si es edición, el método cargarDatosParaEdicion sobreescribirá este valor más adelante.
+
         txtPeriodo.setText(CajaChicaDAO.obtenerSiguientePeriodo());
     }
 
-    // Método llamado desde la pantalla principal al hacer clic en "Editar Datos"
+
     public void cargarDatosParaEdicion(int id, String periodo, double monto, String resp, String doc, String fecha) {
         this.periodoIdEdicion = id;
-        txtPeriodo.setText(periodo); // Coloca el periodo existente (sigue estando bloqueado)
+        txtPeriodo.setText(periodo);
         txtMontoApertura.setText(String.valueOf(monto));
         txtResponsable.setText(resp);
         txtDocEncargo.setText(doc);

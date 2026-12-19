@@ -1,6 +1,6 @@
 package org.eesppj.sistemareportesapp.model;
 import java.util.List;
-/** Otros se conserva para la ficha, separado de las once columnas del inventario. */
+
 public record BienPatrimonial(int id, int oficinaId, String codigo, String denominacion,
     String marca, String modelo, String color, String serie, String dimensiones,
     String situacion, String estado, String observaciones, String procedimiento, String otros) {

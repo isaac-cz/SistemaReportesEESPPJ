@@ -6,9 +6,9 @@ import javafx.scene.layout.Region;
 import javafx.scene.text.Text;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-/** Conserva el resultado y la espera modal de los diálogos originales. */
+
 public final class Dialogos {
-    /** Sobrecarga usada por los módulos añadidos; conserva la fábrica original. */
+
     public static javafx.scene.control.Alert alerta(javafx.scene.control.Alert.AlertType tipo,
             String contenido, javafx.scene.control.ButtonType... botones) {
         javafx.scene.control.Alert alerta = alerta(tipo);
@@ -21,7 +21,7 @@ public final class Dialogos {
     public static Alert alerta(Alert.AlertType tipo) {
         Alert alerta = new Alert(tipo);
         preparar(alerta);
-        // Un nodo propio evita la altura inicial de una sola línea del Alert estándar.
+
         Label mensaje = new Label();
         mensaje.textProperty().bind(alerta.contentTextProperty());
         mensaje.setWrapText(true);
@@ -86,8 +86,7 @@ public final class Dialogos {
                 }
             }
             panel.applyCss();panel.layout();
-            // ButtonBar puede conservar el ancho calculado antes de aplicar la fuente/padding.
-            // Medir el texto ya estilizado impide recortar incluso «Aceptar».
+
             for (ButtonType tipo : panel.getButtonTypes()) {
                 if (panel.lookupButton(tipo) instanceof Button button) {
                     Text medida = new Text(button.getText());medida.setFont(button.getFont());

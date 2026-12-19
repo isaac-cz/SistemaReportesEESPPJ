@@ -5,7 +5,7 @@ import org.eesppj.sistemareportesapp.model.Periodo;
 import java.nio.file.*;
 import java.util.Locale;
 
-/** Antes del primer cierre mantiene las carpetas originales; luego utiliza la denominación. */
+
 public final class RutasPeriodo {
     private RutasPeriodo() { }
     public static String validarNombre(String valor) {

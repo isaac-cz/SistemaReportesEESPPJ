@@ -10,7 +10,7 @@ import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 
-/** Acciones sobre un reporte de Encargos Internos que ya se guardó. */
+
 public final class EncargosReporteVentana {
     private EncargosReporteVentana() {}
 
@@ -40,7 +40,7 @@ public final class EncargosReporteVentana {
         ventana.getButtonTypes().setAll(ver, imprimir, volver);
         for (ButtonType opcion : new ButtonType[]{ver, imprimir}) {
             ventana.getDialogPane().lookupButton(opcion).addEventFilter(ActionEvent.ACTION, evento -> {
-                evento.consume(); // Mantiene abierta la ventana hasta pulsar Volver.
+                evento.consume();
                 estado.setText("Procesando solicitud...");
                 for (ButtonType accion : new ButtonType[]{ver, imprimir}) {
                     ventana.getDialogPane().lookupButton(accion).setDisable(true);

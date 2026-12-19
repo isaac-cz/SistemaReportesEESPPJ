@@ -2,7 +2,7 @@ package org.eesppj.sistemareportesapp.controller;
 import javafx.fxml.FXML;
 import javafx.scene.control.TabPane;
 import org.eesppj.sistemareportesapp.ui.*;
-/** Tres inventarios independientes; Artículos es siempre la entrada desde el menú. */
+
 public final class InventariosController implements Refrescable,VistaModulo {
     @FXML private TabPane inventarios;
     @FXML private InventarioController articulosController;

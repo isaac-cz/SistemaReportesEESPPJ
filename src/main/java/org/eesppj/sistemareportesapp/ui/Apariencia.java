@@ -5,7 +5,7 @@ import atlantafx.base.theme.PrimerLight;
 import javafx.application.Application;
 import javafx.scene.Scene;
 
-/** Tema global; no interviene en formatos ni valores del dominio. */
+
 public final class Apariencia {
     private static boolean oscuro;
     private Apariencia() { }

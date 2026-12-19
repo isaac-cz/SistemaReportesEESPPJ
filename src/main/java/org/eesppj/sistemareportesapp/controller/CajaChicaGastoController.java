@@ -25,7 +25,7 @@ public class CajaChicaGastoController implements Initializable {
     @FXML private ComboBox<String> cmbIndicador;
     @FXML private TextField txtSituacion;
 
-    // Nodos Normales
+
     @FXML private Label lblProveedor;
     @FXML private TextField txtProveedor;
     @FXML private Label lblTipoComprobante;
@@ -35,7 +35,7 @@ public class CajaChicaGastoController implements Initializable {
     @FXML private Label lblNroComprobante;
     @FXML private TextField txtNroComprobante;
 
-    // Nodos DJ
+
     @FXML private Label lblTrabajador;
     @FXML private ComboBox<String> cmbPersonal;
     @FXML private Label lblCargoOficina;
@@ -57,7 +57,7 @@ public class CajaChicaGastoController implements Initializable {
     private boolean ignorarCambioFecha = false;
     private CajaChicaGasto gastoAEditar = null;
 
-    // Mapa temporal para guardar los datos del personal (Llave: Nombre, Valor: Objeto Personal)
+
     private Map<String, PersonalDTO> mapaPersonal = new HashMap<>();
 
     public void setPeriodoId(int periodoId) {
@@ -70,7 +70,7 @@ public class CajaChicaGastoController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        // Inicializar ComboBoxes
+
         cmbIndicador.getItems().addAll(
                 "A. COMBUSTIBLE PARA COMISIÓN DE SERVICIOS 2.3.1.3.1.1",
                 "B. ALIMENTOS PARA REUNIONES Y ATENCIONES OFICIALES 2.3.1.1.1.1",
@@ -90,11 +90,11 @@ public class CajaChicaGastoController implements Initializable {
         dateFecha.setValue(LocalDate.now());
         dateFechaRegistro.setValue(LocalDate.now());
 
-        // LISTENER DE INDICADOR: Cambia toda la UI si es Declaración Jurada
+
         cmbIndicador.valueProperty().addListener((obs, oldVal, newVal) -> {
             boolean isDJ = "Declaración Jurada".equals(newVal);
 
-            // Alternar Visibilidad de Nodos (El managed=false oculta el espacio en el GridPane)
+
             lblTrabajador.setVisible(isDJ); lblTrabajador.setManaged(isDJ);
             cmbPersonal.setVisible(isDJ); cmbPersonal.setManaged(isDJ);
             lblCargoOficina.setVisible(isDJ); lblCargoOficina.setManaged(isDJ);
@@ -109,14 +109,14 @@ public class CajaChicaGastoController implements Initializable {
             lblNroComprobante.setVisible(!isDJ); lblNroComprobante.setManaged(!isDJ);
             txtNroComprobante.setVisible(!isDJ); txtNroComprobante.setManaged(!isDJ);
 
-            // Cambiar la etiqueta de la fecha
+
             lblFecha.setText(isDJ ? "Fecha de Gasto:" : "Fecha Comprobante:");
         });
 
-        // Cargar Base de Datos de Personal
+
         cargarPersonalBD();
 
-        // Autocompletar Cargo y Oficina al seleccionar Personal
+
         cmbPersonal.valueProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal != null && mapaPersonal.containsKey(newVal)) {
                 PersonalDTO p = mapaPersonal.get(newVal);
@@ -128,7 +128,7 @@ public class CajaChicaGastoController implements Initializable {
             }
         });
 
-        // Alerta de Auditoría de Fecha de Registro
+
         dateFechaRegistro.valueProperty().addListener((obs, oldDate, newDate) -> {
             if (ignorarCambioFecha) return;
 
@@ -211,7 +211,7 @@ public class CajaChicaGastoController implements Initializable {
             List<String> camposFaltantes = new ArrayList<>();
             boolean isDJ = "Declaración Jurada".equals(cmbIndicador.getValue());
 
-            // Validaciones diferenciadas
+
             if (cmbIndicador.getValue() == null) camposFaltantes.add("Indicador");
 
             if (isDJ) {
@@ -241,9 +241,7 @@ public class CajaChicaGastoController implements Initializable {
             }
 
             double importeTotal = Double.parseDouble(txtImporteTotal.getText());
-            // ====================================================================
-            // NUEVA VALIDACIÓN: ALERTA DE PRECAUCIÓN CON EXPLICACIÓN DE LA UIT
-            // ====================================================================
+
             if (importeTotal > 900.0) {
                 Alert alert = Dialogos.alerta(Alert.AlertType.CONFIRMATION);
                 alert.setTitle("Precaución: Gasto Elevado");
@@ -257,13 +255,13 @@ public class CajaChicaGastoController implements Initializable {
                                 "al 20%% de una Unidad Impositiva Tributaria (UIT) vigente del año fiscal.\n\n" +
                                 "¿Está seguro de que este gasto cumple con la normativa y desea guardarlo?", importeTotal);
 
-                // SOLUCIÓN PARA QUE EL TEXTO NO SE CORTE Y LA VENTANA SEA MÁS CUADRADA:
+
                 Label labelTexto = new Label(mensaje);
-                labelTexto.setWrapText(true); // Permite que el texto baje a la siguiente línea
-                labelTexto.setPrefWidth(350); // <-- NUEVO: Limita el ancho para que crezca hacia abajo (más cuadrado)
+                labelTexto.setWrapText(true);
+                labelTexto.setPrefWidth(350);
 
                 alert.getDialogPane().setContent(labelTexto);
-                alert.getDialogPane().setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE); // Ajusta la altura automáticamente
+                alert.getDialogPane().setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
 
                 ButtonType btnContinuar = new ButtonType("Sí, guardar", ButtonBar.ButtonData.OK_DONE);
                 ButtonType btnCancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
@@ -271,11 +269,10 @@ public class CajaChicaGastoController implements Initializable {
 
                 Optional<ButtonType> resultado = alert.showAndWait();
                 if (resultado.isPresent() && resultado.get() == btnCancelar) {
-                    return; // Si el usuario presiona Cancelar, detenemos el guardado
+                    return;
                 }
             }
-            // ====================================================================
-            // Validar Saldo de Caja Chica
+
             Map<String, Object> datosPeriodo = CajaChicaDAO.obtenerPeriodoPorId(periodoId);
             if (datosPeriodo != null) {
                 double saldoDisponible = (Double) datosPeriodo.get("saldo_actual");
@@ -292,7 +289,7 @@ public class CajaChicaGastoController implements Initializable {
                 }
             }
 
-// Si estamos editando, usamos el objeto existente; si no, creamos uno nuevo
+
             CajaChicaGasto gasto = (gastoAEditar != null) ? gastoAEditar : new CajaChicaGasto();
 
             gasto.setPeriodoId(periodoId);
@@ -345,18 +342,17 @@ public class CajaChicaGastoController implements Initializable {
                 gasto.setDjPersonalId(0);gasto.setDjCargo("");gasto.setDjOficina("");
             }
 
-            // Aquí diferenciamos entre CREAR (INSERT) y EDITAR (UPDATE)
-            // Aquí diferenciamos entre CREAR (INSERT) y EDITAR (UPDATE)
+
             boolean exito;
             if (gastoAEditar == null) {
-                exito = CajaChicaDAO.registrarGasto(gasto); // INSERT
+                exito = CajaChicaDAO.registrarGasto(gasto);
             } else {
-                exito = CajaChicaDAO.actualizarGasto(gasto); // UPDATE
+                exito = CajaChicaDAO.actualizarGasto(gasto);
             }
 
             if (exito) {
                 if (mainController != null) {
-                    // AQUÍ ESTÁ EL CAMBIO: Llamamos a recalcularYActualizarUI() en lugar del anterior
+
                     mainController.recalcularYActualizarUI();
                 }
                 cerrarVentana();
@@ -398,14 +394,10 @@ public class CajaChicaGastoController implements Initializable {
         return 0;
     }
     public void cargarDatosParaEdicion(CajaChicaGasto gasto) {
-        // 1. ENCENDEMOS LA BANDERA: Evita que salte la alerta de cambio de fecha al cargar datos
+
         this.ignorarCambioFecha = true;
 
-        // =================================================================================
-        // CORRECCIÓN: Recuperar op_gravada e igv directamente desde la base de datos.
-        // Ya que el DAO que carga la tabla en el Main omitió estos campos (llegan como 0.0),
-        // aquí los volvemos a solicitar por el ID del gasto para mostrarlos en el formulario.
-        // =================================================================================
+
         String sqlConsultaMontos = "SELECT op_gravada, igv FROM caja_chica_gastos WHERE id = ?";
         try (Connection conn = DatabaseManager.getConnection();
              PreparedStatement pst = conn.prepareStatement(sqlConsultaMontos)) {
@@ -419,12 +411,12 @@ public class CajaChicaGastoController implements Initializable {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        // =================================================================================
+
 
         this.gastoAEditar = gasto;
         this.periodoId = gasto.getPeriodoId();
 
-        // Mapear el indicador corto ("A", "B", "DJ") al texto completo del ComboBox
+
         String ind = gasto.getIndicador();
         if ("DJ".equals(ind)) cmbIndicador.setValue("Declaración Jurada");
         else if ("A".equals(ind)) cmbIndicador.setValue("A. COMBUSTIBLE PARA COMISIÓN DE SERVICIOS 2.3.1.3.1.1");
@@ -437,12 +429,12 @@ public class CajaChicaGastoController implements Initializable {
         txtSituacion.setText(gasto.getSituacion());
         txtDescripcion.setText(gasto.getDescripcion());
 
-        // Asignación limpia y ordenada de los montos para que la UI los refleje correctamente
+
         txtOpGravada.setText(gasto.getOpGravada() > 0 ? String.valueOf(gasto.getOpGravada()) : "");
         txtIgv.setText(gasto.getIgv() > 0 ? String.valueOf(gasto.getIgv()) : "");
         txtImporteTotal.setText(String.valueOf(gasto.getImporteTotal()));
 
-        // Cargar fechas
+
         try {
             if (gasto.getFechaEmision() != null && gasto.getFechaEmision().length() >= 10) {
                 dateFecha.setValue(LocalDate.parse(gasto.getFechaEmision().substring(0, 10)));
@@ -452,7 +444,7 @@ public class CajaChicaGastoController implements Initializable {
             }
         } catch (Exception e) { e.printStackTrace(); }
 
-        // Cargar campos específicos según si es DJ o Normal
+
         if ("DJ".equals(ind)) {
             String nombreTrabajador = (gasto.getDjNombres() != null && !gasto.getDjNombres().isEmpty())
                     ? gasto.getDjNombres() : gasto.getProveedorNombre();
@@ -467,7 +459,7 @@ public class CajaChicaGastoController implements Initializable {
             txtNroComprobante.setText(gasto.getNumeroComprobante());
         }
 
-        // 2. APAGAMOS LA BANDERA: A partir de ahora, si el usuario cambia la fecha manualmente, SÍ saltará la alerta.
+
         this.ignorarCambioFecha = false;
     }
     @FXML
@@ -488,7 +480,7 @@ public class CajaChicaGastoController implements Initializable {
         alert.showAndWait();
     }
 
-    // Clase auxiliar interna para mapear al personal
+
     private static class PersonalDTO {
         int id;
         String dni;

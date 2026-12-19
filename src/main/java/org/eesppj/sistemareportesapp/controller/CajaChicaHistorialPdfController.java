@@ -26,10 +26,10 @@ public class CajaChicaHistorialPdfController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         cargarArchivos();
 
-        // Listener para el buscador en tiempo real (Filtra ambas listas a la vez)
+
         txtBuscar.textProperty().addListener((obs, oldVal, newVal) -> filtrarListas(newVal));
 
-        // Evento de Doble Clic para abrir el archivo más rápido
+
         listaPdfs.setOnMouseClicked(this::manejarDobleClic);
         listaExcels.setOnMouseClicked(this::manejarDobleClic);
     }
@@ -38,7 +38,7 @@ public class CajaChicaHistorialPdfController implements Initializable {
         todosLosPdfs.clear();
         todosLosExcels.clear();
 
-        // 1. Cargar documentos PDF
+
         File dirPdf = new File("Finanzas/Reportes_PDF/Caja_Chica");
         if (dirPdf.exists() && dirPdf.isDirectory()) {
             File[] archivosPdf = dirPdf.listFiles((dir, nombre) -> nombre.toLowerCase().endsWith(".pdf"));
@@ -49,7 +49,7 @@ public class CajaChicaHistorialPdfController implements Initializable {
             }
         }
 
-        // 2. Cargar documentos Excel
+
         File dirExcel = new File("Finanzas/Reportes_Excel/Caja_Chica");
         if (dirExcel.exists() && dirExcel.isDirectory()) {
             File[] archivosExcel = dirExcel.listFiles((dir, nombre) -> nombre.toLowerCase().endsWith(".xlsx"));
@@ -60,7 +60,7 @@ public class CajaChicaHistorialPdfController implements Initializable {
             }
         }
 
-        // Ordenar alfabéticamente (Los más recientes arriba por fecha)
+
         Collections.sort(todosLosPdfs, Collections.reverseOrder());
         Collections.sort(todosLosExcels, Collections.reverseOrder());
 
@@ -77,14 +77,14 @@ public class CajaChicaHistorialPdfController implements Initializable {
 
         String busqueda = texto.toLowerCase();
 
-        // Filtrar PDFs
+
         List<String> pdfsFiltrados = new ArrayList<>();
         for (String p : todosLosPdfs) {
             if (p.toLowerCase().contains(busqueda)) pdfsFiltrados.add(p);
         }
         listaPdfs.getItems().setAll(pdfsFiltrados);
 
-        // Filtrar Excels
+
         List<String> excelsFiltrados = new ArrayList<>();
         for (String e : todosLosExcels) {
             if (e.toLowerCase().contains(busqueda)) excelsFiltrados.add(e);
@@ -103,7 +103,7 @@ public class CajaChicaHistorialPdfController implements Initializable {
         String archivoSeleccionado = null;
         File archivoParaAbrir = null;
 
-        // Validamos en qué pestaña se encuentra el usuario (0 = PDF, 1 = Excel)
+
         if (tabPane.getSelectionModel().getSelectedIndex() == 0) {
             archivoSeleccionado = listaPdfs.getSelectionModel().getSelectedItem();
             if (archivoSeleccionado != null) {

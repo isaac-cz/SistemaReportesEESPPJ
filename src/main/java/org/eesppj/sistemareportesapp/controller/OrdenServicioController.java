@@ -81,7 +81,7 @@ public class OrdenServicioController implements Initializable, VistaModulo {
     private ObservableList<CreditoPresupuestario> listaCreditos = FXCollections.observableArrayList();
     private Proveedor proveedorActual = new Proveedor();
 
-    /** Si es null, estamos generando una orden NUEVA. Si tiene valor, estamos EDITANDO esa orden (mismo número). */
+
     private Integer ordenEnEdicionId = null;
 
     @Override
@@ -91,10 +91,10 @@ public class OrdenServicioController implements Initializable, VistaModulo {
 
         forzarMayusculas(txtRuc, txtSenores, txtDireccion, txtTelefono, txtReferencia);
 
-        // Búsqueda directa con Enter en RUC
+
         txtRuc.setOnAction(e -> buscarProveedor(null));
 
-        // Configuración Comprobantes y Retención
+
         cmbTipoComprobante.setItems(FXCollections.observableArrayList("FACTURA", "BOLETA", "TICKET", "RECIBO_POR_HONORARIOS"));
         cmbTipoComprobante.setValue("FACTURA");
         cmbTipoComprobante.setTooltip(new Tooltip("FACTURA: valores sin IGV; se añade 18%. BOLETA/TICKET: ingrese el importe final del comprobante, sin IGV adicional. Honorarios: SI aplica retención del 8%; NO no aplica retención."));
@@ -107,7 +107,7 @@ public class OrdenServicioController implements Initializable, VistaModulo {
         boxRetencion.setVisible(false);
         boxRetencion.managedProperty().bind(boxRetencion.visibleProperty());
 
-        // Configuración Tipo de Emisión
+
         cmbTipoEmision.setItems(FXCollections.observableArrayList("ELECTRÓNICO", "FÍSICO"));
         cmbTipoEmision.setValue("ELECTRÓNICO");
 
@@ -151,7 +151,7 @@ public class OrdenServicioController implements Initializable, VistaModulo {
         }
     }
 
-    // ================== MODO EDICIÓN: BUSCAR Y CARGAR ORDEN EXISTENTE ==================
+
     @FXML
     void abrirBuscadorEditar(ActionEvent event) {
         try {
@@ -185,7 +185,7 @@ public class OrdenServicioController implements Initializable, VistaModulo {
         }
     }
 
-    /** Precarga el formulario con los datos de una orden ya guardada y entra en modo edición. */
+
     private void cargarOrdenParaEditar(int ordenId) {
         OrdenServicioData data = ordenServicioDAO.obtenerPorId(ordenId);
         if (data == null) {
@@ -296,12 +296,12 @@ public class OrdenServicioController implements Initializable, VistaModulo {
         colCodigo.setOnEditCommit(e -> e.getRowValue().setCodigo(e.getNewValue()));
 
         colUniMed.setCellValueFactory(cellData -> cellData.getValue().unidadMedidaProperty());
-        // Opcional: Si también quieres forzar mayúsculas visualmente al teclear la unidad de medida, pon "true" aquí adentro
+
         colUniMed.setCellFactory(tc -> new CeldaTextoAutoCommit<>());
         colUniMed.setOnEditCommit(e -> e.getRowValue().setUnidadMedida(e.getNewValue().toUpperCase()));
 
         colDesc.setCellValueFactory(cellData -> cellData.getValue().descripcionProperty());
-        // --- CAMBIO AQUÍ: Pasamos 'true' para forzar mayúsculas en la descripción ---
+
         colDesc.setCellFactory(tc -> new CeldaTextoAutoCommit<>(true));
         colDesc.setOnEditCommit(e -> e.getRowValue().setDescripcion(e.getNewValue().toUpperCase()));
 
@@ -332,11 +332,11 @@ public class OrdenServicioController implements Initializable, VistaModulo {
         colCadena.setCellValueFactory(cellData -> cellData.getValue().cadenaFuncionalProperty());
         colFfRb.setCellValueFactory(cellData -> cellData.getValue().ffRbProperty());
 
-        // --- CÓDIGO ACTUALIZADO: Llama al buscador blindado ---
+
         colClasif.setCellValueFactory(cellData -> cellData.getValue().clasificadorProperty());
         colClasif.setCellFactory(tc -> crearBuscadorPresupuesto(listaCreditos));
 
-        // Lógica de Autorellenado para la Fila 1
+
         colClasif.setOnEditCommit(e -> {
             FilaPresupuesto fila = e.getRowValue();
             fila.setClasificador(e.getNewValue());
@@ -398,13 +398,13 @@ public class OrdenServicioController implements Initializable, VistaModulo {
             }
         }
 
-        // Honorarios conserva la presentación neto + retención = importe del recibo.
+
         double baseAutomatica = "RECIBO_POR_HONORARIOS".equals(tipo) ? sumaFilas - impuesto : sumaFilas;
         double subTotal = valorVentaEditable == null ? baseAutomatica : valorVentaEditable.resolver(baseAutomatica);
         if ("FACTURA".equals(tipo)) impuesto = ImporteEditable.porcentaje(subTotal, 18);
         impuesto = impuestoEditable == null ? impuesto : impuestoEditable.resolver(impuesto);
         double totalGeneral = subTotal + impuesto;
-        // El TOTAL manual se conserva aunque no coincida con Valor de venta + IGV.
+
         if (totalEditable != null) totalGeneral = totalEditable.resolver(totalGeneral);
 
         lblSubTotal.setText(String.format("%.2f", subTotal));
@@ -452,9 +452,9 @@ public class OrdenServicioController implements Initializable, VistaModulo {
 
         boolean esEdicion = (ordenEnEdicionId != null);
 
-        // Validar duplicados si es una orden nueva
+
         if (!esEdicion) {
-            // Usa ordenCompraDAO u ordenServicioDAO según corresponda
+
             if (ordenServicioDAO.obtenerPorId(nroOrdenManual) != null) {
                 mostrarAlerta("Número Duplicado", "La Orden N° " + String.format("%04d", nroOrdenManual) + " ya existe. Elija otro número.", Alert.AlertType.WARNING);
                 return;
@@ -472,37 +472,36 @@ public class OrdenServicioController implements Initializable, VistaModulo {
         }
 
 
-        if (listaServicios.isEmpty()) { // <-- AQUÍ USAMOS listaServicios
+        if (listaServicios.isEmpty()) {
             mostrarAlerta("Atención", "Debe agregar al menos un servicio en la tabla.", Alert.AlertType.WARNING);
             return;
         }
 
-        for (FilaOrdenServicio fila : listaServicios) { // <-- AQUÍ USAMOS listaServicios
+        for (FilaOrdenServicio fila : listaServicios) {
             String desc = fila.getDescripcion();
             Double total = fila.getTotal();
 
-            // Verificar que la Descripción no esté vacía
+
             if (desc == null || desc.trim().isEmpty()) {
                 mostrarAlerta("Atención", "Se encontró una fila sin descripción.\n\nTODOS LOS SERVICIOS DEBEN TENER DESCRIPCIÓN.", Alert.AlertType.WARNING);
                 return;
             }
 
-            // Verificar que no falte Código ni Unidad de Medida
+
             if (fila.getCodigo() == null || fila.getCodigo().trim().isEmpty() ||
                     fila.getUnidadMedida() == null || fila.getUnidadMedida().trim().isEmpty()) {
                 mostrarAlerta("Atención", "Debe llenar el Código y Uni. Med. para el servicio:\n" + desc, Alert.AlertType.WARNING);
                 return;
             }
 
-            // Verificar Valor Total
+
             if (total == null || total <= 0) {
                 mostrarAlerta("Atención", "Falta ingresar el Valor Total S/ para el servicio:\n" + desc + "\n\nTODOS LOS SERVICIOS DEBEN TENER VALOR TOTAL.", Alert.AlertType.WARNING);
                 return;
             }
         }
 
-        // Como ya revisamos todo listaServicios y está perfecto, ahora sí creamos filasValidas
-        // para que la base de datos y el PDF que están más abajo la puedan usar sin marcar error.
+
         List<FilaOrdenServicio> filasValidas = new ArrayList<>(listaServicios);
 
         FilaPresupuesto primeraFila = listaPresupuesto.get(0);
@@ -625,9 +624,7 @@ public class OrdenServicioController implements Initializable, VistaModulo {
                 JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(filasValidas);
                 JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, parametros, dataSource);
 
-                // =========================================================================
-                // CREACIÓN AUTOMÁTICA DE CARPETAS
-                // =========================================================================
+
                 File directorio = org.eesppj.sistemareportesapp.service.RutasPeriodo.pdf(ordenServicioDAO.periodoId()).resolve("Orden_Servicio").toFile();
                 if (!directorio.exists()) {
                     directorio.mkdirs();
@@ -752,12 +749,12 @@ public class OrdenServicioController implements Initializable, VistaModulo {
         }
     }
 
-    // ================== BUSCADOR DE PRESUPUESTO A PRUEBA DE REBOTES ==================
+
     private TableCell<FilaPresupuesto, CreditoPresupuestario> crearBuscadorPresupuesto(ObservableList<CreditoPresupuestario> creditos) {
         return new EdicionTablas.Sugerencias<>(creditos);
     }
 
-    // ================= CLASES AUTO-COMMIT ON FOCUS LOSS =================
+
     public static class CeldaTextoAutoCommit<T> extends EdicionTablas.Texto<T> {
         public CeldaTextoAutoCommit() { super(); }
         public CeldaTextoAutoCommit(boolean mayusculas) { super(mayusculas); }

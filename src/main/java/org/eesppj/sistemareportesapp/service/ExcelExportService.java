@@ -40,7 +40,7 @@ public class ExcelExportService {
                 periodo, periodo, periodo);
     }
 
-    /** Cada hoja documental puede utilizar un periodo independiente; los catálogos son compartidos. */
+
     public static void exportarReportePeriodos(File destino, boolean incServicio, boolean incCompra,
                                                boolean incPecosa, boolean incInventario, boolean incPersonal, boolean incProveedores, boolean incBanda,
                                                int periodoServicio, int periodoCompra, int periodoPecosa) throws Exception {
@@ -54,14 +54,14 @@ public class ExcelExportService {
 
         List<String> hojasConError = new ArrayList<>();
 
-        // 1. Crear el Libro de Trabajo XLSX real (Apache POI)
+
         try (XSSFWorkbook workbook = new XSSFWorkbook();
              Connection conn = DatabaseManager.getConnection()) {
 
-            // 2. Crear todos los estilos (Colores, Bordes, Fuentes, Moneda)
+
             Map<String, CellStyle> estilos = crearEstilos(workbook);
 
-            // 3. Generar las Hojas
+
             if (incInventario) {
                 exportarHojaDinamica(workbook, conn, "SELECT * FROM inventario_articulos", "Inventario de Artículos", "REPORTE CONSOLIDADO DE INVENTARIO Y STOCKS", estilos, hojasConError);
             }
@@ -117,7 +117,7 @@ public class ExcelExportService {
             if (incPersonal) exportarHojaDinamica(workbook, conn, "SELECT * FROM personal", "Personal", "DIRECTORIO DE PERSONAL INSTITUCIONAL", estilos, hojasConError);
             if (incProveedores) exportarHojaDinamica(workbook, conn, "SELECT * FROM proveedores_compra", "Proveedores", "DIRECTORIO DE PROVEEDORES DE COMPRA Y SERVICIO", estilos, hojasConError);
 
-            // 4. Guardar físicamente el archivo XLSX
+
             try (FileOutputStream fos = new FileOutputStream(destino)) {
                 workbook.write(fos);
             }
@@ -128,7 +128,7 @@ public class ExcelExportService {
         }
     }
 
-    // ==================== LÓGICA DE EXPORTACIÓN ====================
+
 
     private static void exportarHojaConMerge(XSSFWorkbook wb, Connection conn, String consultaSQL, String tituloHoja, String tituloEncabezado, Map<String, CellStyle> estilos, List<String> hojasConError) {
         try (Statement st = conn.createStatement();
@@ -140,7 +140,7 @@ public class ExcelExportService {
 
             Sheet sheet = wb.createSheet(tituloHoja);
 
-            // Configurar anchos de columna (POI usa 1/256 de carácter, multiplicamos x 36 aprox. para emular pixeles)
+
             for (int i = 1; i <= columnCount; i++) {
                 String colName = meta.getColumnName(i).toLowerCase();
                 int widthPix = 110;
@@ -152,17 +152,17 @@ public class ExcelExportService {
                 sheet.setColumnWidth(i - 1, widthPix * 36);
             }
 
-            // Fila de Título Principal
+
             Row rowTitle = sheet.createRow(0);
             rowTitle.setHeightInPoints(28);
             Cell titleCell = rowTitle.createCell(0);
             titleCell.setCellValue(tituloEncabezado);
             titleCell.setCellStyle(estilos.get("HeaderMain"));
             sheet.addMergedRegion(new CellRangeAddress(0, 0, 0, columnCount - 1));
-            // Rellenar las demás celdas ocultas con el estilo para que el borde se vea bien
+
             for (int i = 1; i < columnCount; i++) rowTitle.createCell(i).setCellStyle(estilos.get("HeaderMain"));
 
-            // Fila de Cabeceras
+
             Row rowHeader = sheet.createRow(2);
             rowHeader.setHeightInPoints(22);
             for (int i = 1; i <= columnCount; i++) {
@@ -173,13 +173,13 @@ public class ExcelExportService {
 
             int rowIndex = 3;
 
-            // Filas de Datos
+
             while (rs.next()) {
                 int filasExtra = 0;
                 List<String[]> desgloses = new ArrayList<>();
-                desgloses.add(null); // Índice 0 vacío para alinear con SQL (que empieza en 1)
+                desgloses.add(null);
 
-                // Analizar cuántas filas extra genera el " | "
+
                 for (int i = 1; i <= columnCount; i++) {
                     String val = rs.getString(i);
                     if (val != null && val.contains("|")) {
@@ -197,7 +197,7 @@ public class ExcelExportService {
                     blockRows.add(sheet.createRow(rowIndex++));
                 }
 
-                // Rellenar las celdas
+
                 for (int i = 1; i <= columnCount; i++) {
                     String colName = meta.getColumnName(i).toUpperCase();
                     int cellIndex = i - 1;
@@ -207,21 +207,21 @@ public class ExcelExportService {
                     String[] partes = desgloses.get(i);
 
                     if (partes != null) {
-                        // Desglosar artículos uno por fila
+
                         for (int j = 0; j <= filasExtra; j++) {
                             Cell c = blockRows.get(j).createCell(cellIndex);
                             String val = (j < partes.length) ? partes[j].trim() : "-";
                             aplicarValorYEstilo(c, val, isCurrency, isNumber, false, estilos);
                         }
                     } else {
-                        // Es un dato único (Ej: ID, Proveedor), se escribe en la primera fila y se combina (Merge) hacia abajo
+
                         String val = rs.getString(i) != null ? rs.getString(i) : "-";
                         Cell cTop = blockRows.get(0).createCell(cellIndex);
                         aplicarValorYEstilo(cTop, val, isCurrency, isNumber, true, estilos);
 
                         for (int j = 1; j <= filasExtra; j++) {
                             Cell cEmpty = blockRows.get(j).createCell(cellIndex);
-                            aplicarValorYEstilo(cEmpty, "", isCurrency, isNumber, true, estilos); // Celdas vacías para mantener bordes
+                            aplicarValorYEstilo(cEmpty, "", isCurrency, isNumber, true, estilos);
                         }
 
                         if (filasExtra > 0) {
@@ -287,7 +287,7 @@ public class ExcelExportService {
                         c.setCellValue("-");
                         c.setCellStyle(estilos.get("RowTextCenter"));
                     } else if (columnasTexto.contains(colName)) {
-                        // Banda admite texto opcional: preservar «01», fracciones y anotaciones.
+
                         c.setCellValue(rs.getString(i));
                         c.setCellStyle(estilos.get(colName.contains("cant") ? "RowNumber" : "RowText"));
                     } else if (colName.contains("total") || colName.contains("sub_total") || colName.contains("igv") || colName.contains("precio") || colName.contains("monto")) {
@@ -311,7 +311,7 @@ public class ExcelExportService {
         }
     }
 
-    // ==================== UTILIDADES (ESTILOS Y PARSEOS) ====================
+
 
     private static void aplicarValorYEstilo(Cell cell, String val, boolean isCurrency, boolean isNumber, boolean isMerged, Map<String, CellStyle> estilos) {
         if (isCurrency || isNumber) {
@@ -319,7 +319,7 @@ public class ExcelExportService {
             if (!val.trim().equals("-") && !val.trim().isEmpty()) {
                 try { num = Double.parseDouble(val.replace(",", ".")); } catch (Exception ignored) {}
             }
-            if (!val.isEmpty()) cell.setCellValue(num); // Se deja en blanco si es Merge fantasma
+            if (!val.isEmpty()) cell.setCellValue(num);
             cell.setCellStyle(estilos.get(isCurrency ? "RowCurrency" : "RowNumber"));
         } else {
             cell.setCellValue(val);
@@ -330,7 +330,7 @@ public class ExcelExportService {
     static Map<String, CellStyle> crearEstilos(XSSFWorkbook wb) {
         Map<String, CellStyle> estilos = new HashMap<>();
 
-        // Fuentes
+
         Font fBlanca13 = wb.createFont(); fBlanca13.setFontName("Segoe UI"); fBlanca13.setFontHeightInPoints((short)13); fBlanca13.setBold(true); fBlanca13.setColor(IndexedColors.WHITE.getIndex());
         Font fBlanca10 = wb.createFont(); fBlanca10.setFontName("Segoe UI"); fBlanca10.setFontHeightInPoints((short)10); fBlanca10.setBold(true); fBlanca10.setColor(IndexedColors.WHITE.getIndex());
         Font fNormal = wb.createFont(); fNormal.setFontName("Segoe UI"); fNormal.setFontHeightInPoints((short)10);
@@ -339,23 +339,23 @@ public class ExcelExportService {
         short moneda = formato.getFormat("\"S/\" #,##0.00");
         short numero = formato.getFormat("#,##0.00");
 
-        // 1. Título Principal (#1E293B Azul Oscuro)
+
         CellStyle sMain = wb.createCellStyle();
         sMain.setFont(fBlanca13); sMain.setAlignment(HorizontalAlignment.CENTER); sMain.setVerticalAlignment(VerticalAlignment.CENTER);
         sMain.setFillForegroundColor(new XSSFColor(new byte[]{(byte)30, (byte)41, (byte)59}, null)); sMain.setFillPattern(FillPatternType.SOLID_FOREGROUND);
         ponerBordes(sMain); estilos.put("HeaderMain", sMain);
 
-        // 2. Cabeceras Columnas (#2563EB Azul Vivo)
+
         CellStyle sHeader = wb.createCellStyle();
         sHeader.setFont(fBlanca10); sHeader.setAlignment(HorizontalAlignment.CENTER); sHeader.setVerticalAlignment(VerticalAlignment.CENTER);
         sHeader.setFillForegroundColor(new XSSFColor(new byte[]{(byte)37, (byte)99, (byte)235}, null)); sHeader.setFillPattern(FillPatternType.SOLID_FOREGROUND);
         ponerBordes(sHeader); estilos.put("TableHeader", sHeader);
 
-        // 3. Textos (Normal y Centrado)
+
         CellStyle sText = wb.createCellStyle(); sText.setFont(fNormal); sText.setVerticalAlignment(VerticalAlignment.CENTER); ponerBordes(sText); estilos.put("RowText", sText);
         CellStyle sTextCenter = wb.createCellStyle(); sTextCenter.setFont(fNormal); sTextCenter.setAlignment(HorizontalAlignment.CENTER); sTextCenter.setVerticalAlignment(VerticalAlignment.CENTER); ponerBordes(sTextCenter); estilos.put("RowTextCenter", sTextCenter);
 
-        // 4. Números y Moneda
+
         CellStyle sCurr = wb.createCellStyle(); sCurr.setFont(fNormal); sCurr.setAlignment(HorizontalAlignment.RIGHT); sCurr.setVerticalAlignment(VerticalAlignment.CENTER); sCurr.setDataFormat(moneda); ponerBordes(sCurr); estilos.put("RowCurrency", sCurr);
         CellStyle sNum = wb.createCellStyle(); sNum.setFont(fNormal); sNum.setAlignment(HorizontalAlignment.RIGHT); sNum.setVerticalAlignment(VerticalAlignment.CENTER); sNum.setDataFormat(numero); ponerBordes(sNum); estilos.put("RowNumber", sNum);
 

@@ -9,11 +9,11 @@ public class CajaChicaPeriodo {
     private double saldoActual;
     private String responsable;
 
-    // FECHAS DE AUDITORÍA
+
     private String fechaEmision;
     private String fechaCierre;
-    private String fechaReapertura;   // <-- NUEVO
-    private String fechaNuevoCierre;  // <-- NUEVO
+    private String fechaReapertura;
+    private String fechaNuevoCierre;
 
     public CajaChicaPeriodo() {}
 

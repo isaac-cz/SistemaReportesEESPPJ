@@ -50,7 +50,7 @@
             ]]></textFieldExpression>
         </textField>
 
-        <!-- Cuadro de fecha: borde exterior único -->
+
         <frame>
             <reportElement x="0" y="108"
                            width="126" height="40"/>
@@ -59,7 +59,7 @@
                 <pen lineWidth="0.5" lineColor="#000000"/>
             </box>
 
-            <!-- Única línea horizontal entre encabezados y valores -->
+
             <line>
                 <reportElement x="0" y="20"
                                width="126" height="0"/>
@@ -68,7 +68,7 @@
                 </graphicElement>
             </line>
 
-            <!-- Separadores verticales -->
+
             <line>
                 <reportElement x="42" y="0"
                                width="0" height="40"/>
@@ -85,7 +85,7 @@
                 </graphicElement>
             </line>
 
-            <!-- Encabezados sin bordes individuales ni estiramiento -->
+
             <staticText>
                 <reportElement style="Negrita"
                                x="0" y="0"
@@ -119,7 +119,7 @@
                 <text><![CDATA[AÑO]]></text>
             </staticText>
 
-            <!-- Valores obtenidos de los parámetros existentes -->
+
             <textField>
                 <reportElement style="Normal"
                                x="0" y="20"
@@ -160,7 +160,7 @@
             </textField>
         </frame>
 
-        <!-- Espacio de 20 puntos después del cuadro -->
+
         <textField textAdjust="StretchHeight">
             <reportElement style="Negrita"
                            positionType="Float"

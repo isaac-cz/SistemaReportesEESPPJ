@@ -18,20 +18,20 @@ public class ReporteDAO {
 
     private final ArticuloDAO articuloDAO = new ArticuloDAO();
 
-    /**
-     * Obtiene el siguiente número correlativo de la tabla de reportes.
-     */
+
+
+
     public int obtenerSiguienteNumeroReporte() {
         try (Connection conn = DatabaseManager.getConnection()) {
             return numeracion.siguiente(conn);
         } catch (SQLException e) { throw new IllegalStateException("No se pudo consultar la numeración del periodo.",e); }
     }
 
-    /** Crea (INSERT) un nuevo Pedido de Salida (PECOSA) forzando el ID manual y descuenta el stock despachado. */
+
     public int guardarReporteYDescontarStock(int idManual, String entregarA, String centroCosto, String destino,
                                              String justificacion, String fecha, List<FilaReporte> detalles) {
 
-        // 1. Añadimos la columna "id" a la consulta SQL y un "?" extra
+
         String sqlReporte = "INSERT INTO reportes (id, entregar_a, centro_costo, destino, justificacion, fecha) VALUES (?, ?, ?, ?, ?, ?)";
         String sqlDetalle = "INSERT INTO detalles_reporte (reporte_id, articulo_id, cant_solicitada, cant_despachada, precio, total, doc_fuente) VALUES (?, ?, ?, ?, ?, ?, ?)";
         String sqlStock = "UPDATE inventario_articulos SET stock = stock - ? WHERE id = ? AND stock >= ?";
@@ -42,7 +42,7 @@ public class ReporteDAO {
             conn.setAutoCommit(false);
 
             int idInterno = numeracion.reservarId(conn, idManual);
-            // 2. Insertamos el reporte usando el idManual proporcionado
+
             try (PreparedStatement pstmtRep = conn.prepareStatement(sqlReporte)) {
                 pstmtRep.setInt(1, idInterno);
                 pstmtRep.setString(2, entregarA);
@@ -53,10 +53,10 @@ public class ReporteDAO {
                 pstmtRep.executeUpdate();
             }
 
-            // Ya no necesitamos buscar el ID generado, usamos directamente idManual
+
             int reporteId = idInterno;
 
-            // 3. Guardar detalles y descontar stock
+
             try (PreparedStatement pstmtDet = conn.prepareStatement(sqlDetalle);
                  PreparedStatement pstmtStock = conn.prepareStatement(sqlStock)) {
 
@@ -102,15 +102,15 @@ public class ReporteDAO {
         }
     }
 
-    /**
-     * Actualiza (UPDATE) un Pedido de Salida (PECOSA) ya existente conservando el mismo número.
-     * Devuelve al stock lo que había descontado la versión anterior, reemplaza el detalle y
-     * vuelve a descontar el stock validando que haya existencias suficientes. Todo en una
-     * única transacción.
-     *
-     * @return el mismo reporteId si tuvo éxito, -1 si hubo un error general,
-     *         -2 si no hay stock suficiente para los nuevos datos.
-     */
+
+
+
+
+
+
+
+
+
     public int actualizarReporteYAjustarStock(int reporteId, String entregarA, String centroCosto, String destino,
                                               String justificacion, String fecha, List<FilaReporte> detalles) {
 
@@ -128,7 +128,7 @@ public class ReporteDAO {
             reporteId = numeracion.interno(conn, numeroVisible);
             if (reporteId < 0) { conn.rollback(); return -1; }
 
-            // 1. Devolver al stock lo que se había descontado con el detalle anterior
+
             try (PreparedStatement pstLeer = conn.prepareStatement(sqlLeerDetalleViejo)) {
                 pstLeer.setInt(1, reporteId);
                 try (ResultSet rs = pstLeer.executeQuery();
@@ -144,13 +144,13 @@ public class ReporteDAO {
                 }
             }
 
-            // 2. Borrar el detalle anterior
+
             try (PreparedStatement pstDel = conn.prepareStatement("DELETE FROM detalles_reporte WHERE reporte_id = ?")) {
                 pstDel.setInt(1, reporteId);
                 pstDel.executeUpdate();
             }
 
-            // 3. Actualizar la cabecera (conserva el mismo id / número de PECOSA)
+
             try (PreparedStatement pstUpd = conn.prepareStatement(sqlUpdateCab)) {
                 pstUpd.setString(1, entregarA);
                 pstUpd.setString(2, centroCosto);
@@ -165,7 +165,7 @@ public class ReporteDAO {
                 }
             }
 
-            // 4. Insertar el nuevo detalle y volver a descontar el stock (validando suficiencia)
+
             try (PreparedStatement pstmtDet = conn.prepareStatement(sqlDetalle);
                  PreparedStatement pstmtStock = conn.prepareStatement(sqlDescontar)) {
 
@@ -193,7 +193,7 @@ public class ReporteDAO {
                     int filasActualizadas = pstmtStock.executeUpdate();
                     if (filasActualizadas == 0) {
                         conn.rollback();
-                        return -2; // Stock insuficiente, incluso después de revertir la versión anterior
+                        return -2;
                     }
                 }
             }
@@ -210,7 +210,7 @@ public class ReporteDAO {
         }
     }
 
-    /** Recupera la cabecera + detalle de un PECOSA para precargarlo en la pantalla de edición. */
+
     public ReporteData obtenerPorId(int reporteId) {
         String sqlCab = "SELECT * FROM reportes WHERE id = ?";
         String sqlDet = "SELECT * FROM detalles_reporte WHERE reporte_id = ?";
@@ -265,10 +265,10 @@ public class ReporteDAO {
         }
     }
 
-    /** Lista resumida de todos los PECOSA guardados, para el buscador de edición. */
+
     public List<OrdenResumen> obtenerResumenes() {
         List<OrdenResumen> lista = new ArrayList<>();
-        // Incluimos 'justificacion' en la consulta SQL
+
         String sql = "SELECT numero AS id, fecha, entregar_a, destino, justificacion FROM reportes WHERE " + numeracion.filtro() + " ORDER BY numero DESC";
         try (Connection conn = DatabaseManager.getConnection();
              Statement stmt = conn.createStatement();
@@ -277,7 +277,7 @@ public class ReporteDAO {
                 String destino = rs.getString("destino");
                 String justificacion = rs.getString("justificacion");
 
-                // Usamos el nuevo constructor de 6 parámetros
+
                 lista.add(new OrdenResumen(
                         rs.getInt("id"),
                         rs.getString("fecha"),

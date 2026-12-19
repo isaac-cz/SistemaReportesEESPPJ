@@ -12,7 +12,7 @@ import org.eesppj.sistemareportesapp.ui.*;
 import java.sql.SQLException;
 import java.util.Locale;
 
-/** CRUD propio: no reutiliza las restricciones ni sugerencias del inventario de artículos. */
+
 public final class InventarioBandaController implements VistaModulo,Refrescable {
     @FXML private VBox editorFormulario;
     @FXML private TextField txtCantidad,txtBuscador;

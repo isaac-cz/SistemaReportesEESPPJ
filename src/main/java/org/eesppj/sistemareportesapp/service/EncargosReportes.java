@@ -16,7 +16,7 @@ import java.nio.file.*;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
-/** Exportadores nuevos. Obtienen una lectura consistente de la BD al generar cada archivo. */
+
 public final class EncargosReportes {
     private final EncargosDAO dao;
     public static final String TITULO_RENDICION="RENDICIÓN DE CUENTA DEL ENCARGO INTERNO OTORGADO";
@@ -24,16 +24,16 @@ public final class EncargosReportes {
     private static final DateTimeFormatter FECHA=DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final DateTimeFormatter FECHA_LARGA=DateTimeFormatter.ofPattern("d 'DE' MMMM 'DEL' yyyy",Locale.forLanguageTag("es-PE"));
     public EncargosReportes(EncargosDAO dao){this.dao=dao;}
-    /** Almacén privado y escribible aunque el ejecutable esté en Program Files. */
+
     private static Path almacen() {
         String configurado=System.getProperty("encargos.reportes.dir");
         if(configurado!=null && !configurado.isBlank())return Path.of(configurado).toAbsolutePath().normalize();
-        // Carpeta propia: el cierre de periodos del sistema original no mueve estos anexos.
+
         return Path.of("Finanzas").toAbsolutePath().normalize();
     }
     public static Path carpetaPDF() { return almacen().resolve(Path.of("Reportes_PDF","Encargos_Internos")); }
     public static Path carpetaExcel() { return almacen().resolve(Path.of("Reportes_Excel","Encargos_Internos")); }
-    /** Guarda en la misma estructura de carpetas que Caja Chica, sin selector de destino. */
+
     public Path guardarAutomatico(long id,boolean dj,boolean excel) throws Exception {
         Path carpeta=excel?carpetaExcel():carpetaPDF();Files.createDirectories(carpeta);
         String nombre="EI_"+String.format(Locale.ROOT,"%06d",id)+"_"+(excel?(dj?"Declaracion_Jurada":"Rendicion"):"Rendicion_Completa")+"_"+
@@ -54,7 +54,7 @@ public final class EncargosReportes {
     public static List<ArchivoReporte> historial(boolean excel) throws IOException {
         Set<Path> carpetas=new LinkedHashSet<>();
         carpetas.add(excel?carpetaExcel():carpetaPDF());
-        // Conserva la consulta de archivos generados por versiones anteriores.
+
         carpetas.add(Path.of(excel?"Reportes_Excel":"Reportes_PDF","Encargos_Internos").toAbsolutePath().normalize());
         List<ArchivoReporte> archivos=new ArrayList<>();
         for(Path carpeta:carpetas) {
@@ -66,7 +66,7 @@ public final class EncargosReportes {
                 try {
                     var atributos=Files.readAttributes(p,java.nio.file.attribute.BasicFileAttributes.class);
                     if(atributos.size()>0)archivos.add(new ArchivoReporte(p.toAbsolutePath().normalize(),atributos.size(),atributos.lastModifiedTime().toInstant()));
-                }catch(NoSuchFileException desaparecido){ /* Eliminado externamente durante la lectura. */ }
+                }catch(NoSuchFileException desaparecido){   }
             }
         }
         }
@@ -74,7 +74,7 @@ public final class EncargosReportes {
         return List.copyOf(archivos);
     }
     public static String parrafoLegal(EncargoInterno e) {
-        // Texto del Anexo 2 del Word; únicamente se sustituyen nombre, DNI y cargo.
+
         return "Yo, "+e.responsable()+"  identificado con  DNI N° "+e.dni()+", trabajador administrativo con cargo "+e.cargo()+" que presta servicios en la ESCUELA DE EDUCACION SUPERIOR PEDAGOGICA PÚBLICA JULIACA, en virtud del artículo 71 de la directiva de tesorería N° 001-2007-EF/77.15, aprobada por resolución directoral N° 002-2007-EF-77.15, declaro bajo juramento haber efectuado gastos que detallo a continuación, de los cuales no ha sido posible obtener comprobantes de pago autorizados por la SUNAT  del monto total.";
     }
     public void exportar(long id,boolean dj,boolean excel,Path destino) throws Exception {
@@ -94,7 +94,7 @@ public final class EncargosReportes {
             try{Files.move(temporal,archivo,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);}catch(AtomicMoveNotSupportedException e){Files.move(temporal,archivo,StandardCopyOption.REPLACE_EXISTING);}
         }finally{Files.deleteIfExists(temporal);}
     }
-    /** Un solo expediente: Anexo 1 y, únicamente si hay gastos DJ, Anexo 2. */
+
     public List<JasperPrint> pdfCompleto(EncargoRendicion r) throws Exception {
         List<JasperPrint> anexos=new ArrayList<>();
         anexos.add(pdf(r,false));
@@ -121,7 +121,7 @@ public final class EncargosReportes {
         p.put("TOTAL_DJ",EncargoImportes.numero(r.totalDJ()));p.put("LETRAS",EncargoImportes.letras(r.totalDJ()));p.put("LEGAL",parrafoLegal(e));
         try(InputStream in=recurso("/encargos/logo-anexos.png")){p.put("LOGO",javax.imageio.ImageIO.read(in));}return p;
     }
-    /** Un archivo .xlsx: una hoja por encargo, con ambos tipos de gasto y sin imágenes. */
+
     public Path guardarExcelCompleto() throws Exception {
         List<EncargoRendicion> datos=dao.rendiciones();
         if(datos.isEmpty())throw new IllegalArgumentException("No hay encargos internos para exportar.");

@@ -4,7 +4,7 @@ import javafx.scene.Node;
 import javafx.stage.Window;
 import org.eesppj.sistemareportesapp.controller.MainController;
 
-/** Puente de navegación para conservar los handlers de los módulos existentes. */
+
 public final class Navegacion {
     private static MainController principal;
     private Navegacion() { }

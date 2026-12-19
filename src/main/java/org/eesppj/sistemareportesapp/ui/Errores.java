@@ -5,7 +5,7 @@ import java.nio.file.*;
 import java.sql.SQLException;
 import java.util.*;
 
-/** Mensajes para el usuario, conservando la causa técnica en el registro. */
+
 public final class Errores {
     private Errores() { }
     public static String mensaje(Throwable error) {

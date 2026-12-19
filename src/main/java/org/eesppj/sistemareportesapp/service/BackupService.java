@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
-/** Copia coherente SQLite incluso con WAL; la conexión de origen es de solo lectura. */
+
 public final class BackupService {
     private BackupService() { }
     public static Path crear(Path origen, Path carpeta) throws Exception {

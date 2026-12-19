@@ -5,7 +5,7 @@ import java.nio.file.Path;
 import java.sql.*;
 import java.util.*;
 
-/** Completa únicamente DNI vacíos con números provisionales, sin cambiar IDs ni documentos históricos. */
+
 public final class MigracionDniPersonal {
     private MigracionDniPersonal() { }
     public static void aplicar(Connection c) throws SQLException {

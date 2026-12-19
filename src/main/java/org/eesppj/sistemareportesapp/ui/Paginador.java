@@ -8,7 +8,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-/** Páginas de una lista ya filtrada. No consulta ni altera la base de datos. */
+
 public final class Paginador<T> extends HBox {
     private ObservableList<T> origen = FXCollections.observableArrayList();
     private final ObservableList<T> visibles = FXCollections.observableArrayList();
@@ -75,9 +75,9 @@ public final class Paginador<T> extends HBox {
         Paginador<T> paginador = new Paginador<>();
         ObservableList<T> inicial = tabla.getItems();
         tabla.setItems(paginador.visibles()); paginador.datos(inicial);
-        // La ordenación se aplica al conjunto completo, antes de obtener la página.
+
         tabla.setSortPolicy(vista -> { paginador.ordenar(vista.getComparator()); return true; });
-        // Los controladores siguen aplicando exactamente sus filtros originales.
+
         tabla.itemsProperty().addListener((obs, anterior, nuevo) -> {
             if (nuevo != paginador.visibles()) {
                 paginador.datos(nuevo); tabla.setItems(paginador.visibles());

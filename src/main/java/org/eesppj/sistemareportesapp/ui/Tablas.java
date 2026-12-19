@@ -6,7 +6,7 @@ import org.kordamp.ikonli.javafx.FontIcon;
 
 public final class Tablas {
     private Tablas() { }
-    /** Adaptador exclusivo para los módulos añadidos; el paginador original se conserva. */
+
     public static <T> void paginar(TableView<T> tabla, VBox contenedor) {
         preparar(tabla);
         Paginador<T> paginador = Paginador.instalar(tabla);

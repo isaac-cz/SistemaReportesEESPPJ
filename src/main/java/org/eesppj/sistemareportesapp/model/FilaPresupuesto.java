@@ -10,7 +10,7 @@ public class FilaPresupuesto {
     private final ObjectProperty<Double> monto;
 
     public FilaPresupuesto() {
-        // Valores por defecto según tu imagen
+
         this.mnemonico = new SimpleStringProperty("");
         this.cadenaFuncional = new SimpleStringProperty("");
         this.ffRb = new SimpleStringProperty("");
@@ -18,14 +18,14 @@ public class FilaPresupuesto {
         this.monto = new SimpleObjectProperty<>(null);
     }
 
-    // Getters de Properties (Para JavaFX)
+
     public StringProperty mnemonicoProperty() { return mnemonico; }
     public StringProperty cadenaFuncionalProperty() { return cadenaFuncional; }
     public StringProperty ffRbProperty() { return ffRb; }
     public ObjectProperty<CreditoPresupuestario> clasificadorProperty() { return clasificador; }
     public ObjectProperty<Double> montoProperty() { return monto; }
 
-    // Getters y Setters normales
+
     public String getMnemonico() { return mnemonico.get(); }
     public void setMnemonico(String mn) { this.mnemonico.set(mn); }
     public String getCadenaFuncional() { return cadenaFuncional.get(); }
